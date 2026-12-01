@@ -1,0 +1,26 @@
+{
+  "name": "sturdy-ai-office",
+  "displayName": "Sturdy Ai · Office and admin",
+  "version": "0.1.0",
+  "description": "Work add-on: office managers, PAs and administrators: meeting minutes, procedure write-ups, travel plans and weekly admin reports, worked in the chat and not stored. Needs Sturdy Ai · Work (installed with it).",
+  "author": {
+    "name": "Sturdy Ai",
+    "url": "https://sturdyai.uk"
+  },
+  "homepage": "https://sturdyai.uk",
+  "icon": "./assets/icon.png",
+  "repository": "https://github.com/sturdyai/sturdy-ai",
+  "license": "PolyForm-Shield-1.0.0",
+  "keywords": [
+    "aios",
+    "office",
+    "admin",
+    "minutes",
+    "procedures",
+    "sturdy-ai"
+  ],
+  "dependencies": [
+    "sturdy-ai",
+    "sturdy-ai-work"
+  ]
+}

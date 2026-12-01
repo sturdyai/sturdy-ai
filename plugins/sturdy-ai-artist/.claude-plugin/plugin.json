@@ -1,0 +1,25 @@
+{
+  "name": "sturdy-ai-artist",
+  "displayName": "Sturdy Ai · Artist",
+  "version": "0.1.6",
+  "description": "Business add-on: work pages with NFC tags, a photo finder, social posts that never alter the work, collector replies and a studio interview. Installs Sturdy Ai · Foundation with it.",
+  "author": {
+    "name": "Sturdy Ai",
+    "url": "https://sturdyai.uk"
+  },
+  "homepage": "https://sturdyai.uk",
+  "icon": "./assets/icon.png",
+  "repository": "https://github.com/sturdyai/sturdy-ai",
+  "license": "PolyForm-Shield-1.0.0",
+  "keywords": [
+    "aios",
+    "artist",
+    "painter",
+    "portfolio",
+    "sturdy-ai"
+  ],
+  "dependencies": [
+    "sturdy-ai",
+    "sturdy-ai-business"
+  ]
+}

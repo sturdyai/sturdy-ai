@@ -1,0 +1,25 @@
+{
+  "name": "sturdy-ai-business",
+  "displayName": "Sturdy Ai · Business",
+  "version": "0.1.5",
+  "description": "Area pack for business owners on a Sturdy Ai AIOS: client invoices, proposals, client reports and call briefs, all kept in the business brain. Installs Sturdy Ai · Foundation with it.",
+  "author": {
+    "name": "Sturdy Ai",
+    "url": "https://sturdyai.uk"
+  },
+  "homepage": "https://sturdyai.uk",
+  "icon": "./assets/icon.png",
+  "repository": "https://github.com/sturdyai/sturdy-ai",
+  "license": "PolyForm-Shield-1.0.0",
+  "keywords": [
+    "aios",
+    "business",
+    "owner",
+    "invoices",
+    "proposals",
+    "sturdy-ai"
+  ],
+  "dependencies": [
+    "sturdy-ai"
+  ]
+}

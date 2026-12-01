@@ -1,0 +1,10 @@
+#!/bin/bash
+# Cloud environment setup script (paste into the environment's "Setup script" box).
+# Plain text: NO secrets in here, and never write a secret to disk (the cache snapshots the disk).
+# Runs as root on Ubuntu before Claude starts; must exit 0 and finish inside ~5 minutes.
+# Reference: os/references/cloud-environment.md
+
+# CLIs chosen at setup (npm globals). Node is on PATH by default.
+{{CLOUD_NPM_PACKAGES_LINE}}
+
+exit 0

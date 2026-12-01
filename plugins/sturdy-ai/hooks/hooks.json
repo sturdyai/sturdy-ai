@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/aios-autopull.sh",
+            "async": true,
+            "timeout": 90,
+            "statusMessage": "Catching your AIOS up…"
+          }
+        ]
+      },
+      {
+        "matcher": "startup|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/handoff-inject.sh",
+            "timeout": 10,
+            "statusMessage": "Loading the handoff…"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/guard-env-read.sh",
+            "timeout": 5,
+            "statusMessage": "Checking for secret file access…"
+          }
+        ]
+      }
+    ]
+  }
+}

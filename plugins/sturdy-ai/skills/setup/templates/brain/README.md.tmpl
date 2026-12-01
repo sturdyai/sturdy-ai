@@ -1,0 +1,26 @@
+# {{BRAIN_NAME}}
+
+A **brain**: a Karpathy-style LLM wiki. A compounding, interlinked set of markdown files an LLM maintains. Conventions: `os/references/brain-conventions.md` in the AIOS repo.
+
+- **Type:** {{BRAIN_TYPE}}
+- **Scope (what belongs here):** {{BRAIN_SCOPE}}
+- **Out of scope (never write here):** {{BRAIN_OUT_OF_SCOPE}}
+- **Visibility:** {{BRAIN_VISIBILITY}}
+
+**The rule that must never break:** only in-scope facts go in this brain. A fact that belongs to another stream goes in that brain. When unsure, ask before writing.
+
+## Structure
+
+- `raw/`: immutable sources (transcripts, exports, PDFs). Read, never edit.
+- `wiki/`: distilled knowledge. The AI owns this layer.
+- `outputs/`: finished deliverables for this stream.
+- `index.md`: the catalogue. Read first, update on every change.
+- `log.md`: append-only timeline, one line per event.
+- `wiki/active-work.md`: live tasks and status for this stream.
+
+## Rules
+
+- Interpreted facts only. Never paste raw email or transcripts into `wiki/`.
+- Link liberally with `[[wikilinks]]`. Frontmatter on every page (`created`, `type`, `tags`, `status`).
+- Supersede, don't delete: mark the old fact stale with a date.
+- No secrets, ever, even here.

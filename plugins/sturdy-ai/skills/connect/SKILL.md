@@ -1,0 +1,126 @@
+---
+name: connect
+description: Use to wire tools into the AIOS: the guided wizard ("connect my tools", "wire up my stack", "connect my connectors") or a single tool ("connect X", "add an API / CLI / MCP", or a docs URL), or tool to tool once they are connected ("wire my tools together", "connect Granola to Attio", "sync my CRM with my email"). Researches the official docs for new tools, picks the route by the integration rule (MCP first, CLI for control, API for automation), walks the key flow, verifies with a read-only call, and registers the tool in os/connections.md.
+---
+
+## What this skill does
+
+Three modes, one skill — built so a **non-technical person can wire up their whole stack themselves**:
+
+- **Wizard mode** (no specific tool — "set me up", "connect my tools") → shows a tick-box list of connectors, then walks them through each one, one at a time: get the key → paste it → Claude writes `.env`, runs the auth, **verifies it works**, flips `os/connections.md` to ✓.
+- **Tool-to-tool mode** (after the wizard, or "wire my tools together") → connects the tools to each other (meeting notes into the CRM, email and calendar into the CRM, the calendar into the note-taker), native integrations first, so the stack syncs itself without anyone asking Claude. See Step W3.
+- **Single-tool mode** ("connect Stripe", or a docs URL) → wires that one tool. If it's **new** (no reference doc yet), Claude researches the official docs, writes the reference doc, then continues the same auth flow.
+
+The human only ever does the one thing they must — log into *their own* account and create a key. Claude owns everything technical: where the key goes, formatting, auth, verification, and fixing errors. That division of labour is the whole point.
+
+## The integration rule (the whole point)
+
+**MCP first, CLI for control, API for automation.** **Connect every route a tool offers** (MCP, CLI and API), not just one. Route 1 is the default for each job, picked in this order; the others are the fallbacks:
+
+1. **Runs with nobody there** (routine, website, webhook) → **API**, through a script saved in the repo.
+2. **A CLI the model already knows well** (`gh`, `git`, `wrangler`, `stripe`) → **CLI**. Token-light, the vendor maintains it, login built in.
+3. **Everything else** (chat, one-offs, research) → **MCP** over OAuth, its tools deferred. The user can reconnect it themselves.
+4. **MCP can't do it** → CLI, then API, then the browser as a last resort. Say which route was used.
+
+**MCP: the connector directory first.** Before adding any MCP, look for the tool in Claude's connector directory (claude.ai → Settings → Connectors → Browse, or the in-app Plugins/Connectors list) and use the official entry. Add a custom connector by URL only when the directory has none, or its version lacks a tool the job needs: say which tool is missing and get the user's OK first. **Search hard before deciding there is none:** the directory is large and official entries are easy to miss. Search by the vendor name, the product name and the job (for example "GitHub", "ElevenLabs", "voice"), look in both lists, and check the vendor's own docs for an official connector. Only when all of those come up empty is it a custom connector. A tool with a CLI may still have an official connector (GitHub does): connect both. Record it in the route cell as `mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`.
+
+**Add every connector in both places.** A connector added on claude.ai in the browser does not appear in the Claude Desktop app by itself. Once it is connected on claude.ai, the owner opens Claude Desktop → Plugins → Connectors, finds the same connector, adds it there too and signs in if asked. It counts as connected only when it shows in both places and a read-only call works from a Claude Desktop session. Guide them to both screens; never stop at the browser.
+
+**Read the access scope first.** Look for an access scope page in any brain: `ls brains/*/wiki/access-scope.md`. If one exists, its section for this tool (and its **Tool to tool** section, for integrations between tools) is the brief: grant exactly what it lists on each route, no more, and follow its Never list. If the tool has no section, or a job needs more than it lists, say what and why, get the owner's yes, and add or widen that section in the same change. No scope page: work it out as below, and offer to start one (`wiki/access-scope.md` in the brain that holds the company's business) so the next connection has it.
+
+**Least access, set at the start.** Before connecting a tool, list what the solutions being delivered actually need from it (from the access scope, the project plan or the owner's top jobs: which reads, which writes) and grant only that, on every route:
+- **MCP:** in claude.ai (Settings → Connectors → the connector → tool permissions) **and** in Claude Desktop (Plugins → Connectors → the connector), set each tool: reads the job uses → *Always allow*; writes, sends, posts and deletes the job uses → *Needs approval*; tools no job uses → *Off*. Mirror it in the project's `.claude/settings.json` (`permissions.allow` / `ask` / `deny` with `mcp__<server>__<tool>`) so Claude Code follows the same rules.
+- **API key:** pick the narrowest scopes in the vendor's key screen (read-only where the job only reads; one zone, project or workspace, not all). Never a full-access or admin key unless the job cannot work without it, and say why.
+- **CLI:** log in with only the scopes the job needs (for example `gh auth login --scopes`, a scoped `wrangler` token, `gws` with just the Google APIs in use).
+**Company accounts, not personal (a B2B deployment).** Where a tool offers an organisation, workspace or team account, the company's tools run in one, in the company's name, owned by the client. Anyone helping (Sturdy Ai included) is invited as a member with the lowest role that does the job, never given a login. If the client's existing account is personal and the tool can convert it, read the vendor's current docs and say what converting changes (login, tokens, billing, plan limits, whether it can be undone) before the owner decides; otherwise they create a new organisation from their own account. Decide this before connecting the tool, so its routes are connected once.
+
+**Personal and workspace keys.** Where a tool issues both: Claude Desktop gets a **personal** key, named "Claude Desktop", over the owner's own data; each tool-to-tool link (Step W3) gets a **workspace** key, named after the tool or routine that uses it, reading only the shared or team space. Tell the owner the rule in one line: only what they file in the shared space syncs to their other tools; their own space stays private.
+
+**APIs on a separate account or balance.** Some tools (often image, video and voice generators) run their API on its own account and credit balance, apart from the plan. Still connect it when the owner agrees: a key named "Claude Desktop", top up only what a batch needs, no auto top-up, every generation needs approval.
+
+**Paid tiers on trial.** If a route needs a paid tier the owner has only on trial, connect it during the trial anyway (reference doc, key-file line, read test), so it is ready if they subscribe. When the trial ends, mark it `paused: plan` in `os/connections.md`; nothing may depend on it, and the free route stays first.
+
+Record the access granted in the **Permissions** table in `os/connections.md`. When a later solution needs more, widen it then, say what and why, and update the table. Never grant broad access "to save time later".
+
+Why: Claude Code's tool search (on by default) loads only MCP tool names until a tool is used, so MCPs no longer cost context up front. MCP's real limits (often a slice of the API; results vary run to run) are why fixed jobs go to CLI or API. Don't migrate working MCPs to CLI. If a server forces its tools to load up front, set it to stay deferred. One writer per thing: two routes never post, send or edit the same item.
+
+> Override only with a stated reason.
+
+**Routing rule** (it sits at the top of `os/connections.md`, and you follow it): use the first route. If it fails, say which route failed and use the next. Reads may switch after telling the user. Anything that sends, posts, spends, deletes or changes asks "OK?" before a second route. Email is drafts only. Never read a key file. API keys are pasted by the user into the gitignored local key file only.
+
+---
+
+## Wizard mode (the guided multi-tool flow)
+
+Trigger: the user wants to set up connections generally, not name one tool.
+
+### Step W1 — Show the menu
+List the connectors as a tick-box menu, split into:
+- **Ready now (preinstalled):** every tool that already has a `os/references/{tool}-*.md` doc — these connect instantly, no research needed. Pre-tick the ones their **vertical/stack** needs (e.g. a phone-and-booking business → Twilio, ElevenLabs, Google).
+- **Add something else:** anything not in the library → triggers the new-connector research path (Step N below) before connecting.
+
+Ask which they want. Let them tick several; you'll do them one at a time.
+
+### Step W2 — For each ticked tool, run the guided loop (ONE at a time)
+0. **Account check, before connecting anything.** Ask: "Do you already have a {tool} account?" If **yes**, carry on. If **no**, give the sign-up link, name the plan to pick (the cheapest that does the job; any paid plan needs their explicit yes), and tell them to sign up with their work Google address and come back. Wait for them to say done. Never sign up for them, and never type a password or card. Record `yes`, `created <date>` or `skipped` in the tool's **Account** cell in `os/connections.md`; a `skipped` tool stays `not connected`.
+1. **Tell them where to get the key and what to name it — in plain English.** **Name every key after the platform that uses it**, never after you, your company, the AIOS or the vendor's default name: `Claude Desktop` for every key, whether it goes in the local key file, a CLI or a connector (one name keeps it simple); only a cloud routine's network secret is named after that routine. Tell the owner the exact name to type in the vendor's key-creation box, **and the exact scopes or permissions to tick** (only what the job needs; see Least access). A key already made with the wrong name: rename it in the vendor dashboard if it lets you; otherwise make a new key with the right name, swap it in, then expire the old one. Record each key in the **Key names** table in `os/connections.md` (name only, never the value).  Pull the steps from that tool's reference doc (its `## 🔑 Get your key` block, or the Connection/Auth section). 2–4 numbered steps, no jargon, with the exact settings URL. Example: *"1. Go to elevenlabs.io and sign in. 2. Click your profile → API Keys. 3. Copy the key and paste it here."*
+2. **Wait for them to paste the key.** Never ask them to edit files — they paste into chat, you handle the rest.
+3. **Claude does the technical part:**
+   - Hand the owner the exact `KEY=<value>` line to paste into their own local dotenv file (you cannot read or edit it: the guard blocks it). Never echo a pasted key back.
+   - Run the auth / login for the chosen mechanism (`heygen auth status`, `gws auth login`, etc.).
+   - **Verify with a read-only call** ("who am I", "list 3"). If it errors, diagnose and fix live — wrong key, missing scope, env not exported — and append the fix to the reference doc.
+4. **Do the other routes the tool has.** Repeat 1 to 3 for route 2 and route 3 (MCP, CLI, API: whichever exist; say "no CLI exists" rather than invent one). Each one is verified with its own read-only call.
+5. **Confirm:** "✓ {tool} connected on <routes>." Write the `os/connections.md` row as `job | route 1 | route 2 | route 3 | status | account`, with `mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`, `cli:<command>`, `api:<script>`, and status `✓ <date>` only when every listed route verified (an MCP only once it is added on claude.ai **and** in Claude Desktop), otherwise `partial: <which route fails>`. Move to the next ticked tool.
+
+### Step W3 — Wire the tools to each other
+Once every ticked tool is connected to Claude (or when the owner asks), connect the tools **to each other**, so data moves between them on its own and Claude does not have to be asked each time.
+
+1. **Pick the pairs a job needs.** Go through the access scope page (its *What the system does* list) or the project plan and list only the pairs a job uses: meeting notes → CRM, email and calendar → CRM, calendar → note-taker, repo → web host, and so on. Show the list and ask which to do. Skip pairs no job uses.
+2. **Native first.** For each pair, read both vendors' **current** docs for a built-in integration. Order: the tool's own integration → a plain webhook → a Claude routine on a schedule (through the tools' API or MCP) → leave it to Claude on request. No Zapier, Make, n8n or relay service unless nothing else works and the owner agrees.
+3. **Say the cost and what it shares before switching anything on:** the plan it needs (some native integrations need a higher tier; any paid upgrade needs the owner's explicit yes), which data moves which way, and who can then see it. A CRM's email sync can copy the whole inbox into the CRM: set its sharing to the narrowest level (private, or metadata only) **before** the first sync, and never sync a mailbox into a workspace that anyone outside the company can see (Sturdy Ai included) without the owner's explicit yes.
+4. **The owner flips the switch** in the vendor's own settings (their login). Give the exact path, then prove it with one real item making the trip (a test note reaches the CRM record, a meeting shows on the contact).
+5. **One writer per thing.** If a native sync writes a record or field, no routine or Claude job writes the same one.
+6. **Record it:** an **Integrations** table in `os/connections.md` (`from → to | what moves | route: native / webhook / routine | plan needed | status ✓ <date>`), and the access scope page's **Tool to tool** section (add the section if it is missing).
+
+### Step W4 — Close
+Summarise what's now live (tools and tool-to-tool links), what still needs a key or a plan upgrade, and what was deferred. Suggest the next sensible connector or link for their goals.
+
+> OAuth tools (e.g. Google `gws`) have no key to paste — for those, guide the browser login (`gws auth login -s drive,gmail,calendar`) instead of a paste step.
+
+---
+
+## Single-tool mode + the new-connector research path
+
+Trigger: "connect {tool}" or a docs URL.
+
+1. **Known tool** (has a reference doc) → jump straight to the guided loop (Step W2) for that one tool.
+2. **New tool** (no reference doc) → research first (the sign-up link and cheapest plan come from its docs), run the account check (Step W2, item 0), then connect:
+   - **a. Discover** — web-search `"{tool} official API docs"`, `"{tool} CLI"`, `"{tool} MCP server"` to see what exists.
+   - **b. Choose the route(s)** — apply the integration rule above: MCP for chat use if one exists (directory entry first, custom URL only per the MCP rule above), a known CLI for local or repeat jobs, an API script for anything unattended. Connect each route the user will actually use, and test each. State which and why in one line.
+   - **c. Research the official docs** (vendor source, not a blog). Extract only what you'll use: auth (how to get the key, header format, scopes, **exact settings path**), connection basics (base URL / install+auth command / server config), 10–20 common operations, gotchas + limits. Record the official doc URL.
+   - **d. Write `os/references/{tool}-{mechanism}.md`** — follow the shape of an existing `os/references/*-api.md` or `*-cli.md` (e.g. `stripe-cli.md`) (connection table, object model, common operations with copy-paste examples, gotchas, "append fixes here" footer). **Include a `## 🔑 Get your key` block** (the plain-English 2–4 steps the wizard reads).
+   - **e. Register + connect** — add the `.env` placeholder, fill the `os/connections.md` row, then run the guided loop (Step W2) to get the key and verify.
+
+---
+
+## Rules
+
+- **Route by the integration rule** (API if unattended, a known CLI for control, MCP for everything else; connect all three where they exist, and fall back MCP → CLI → API → browser, following the routing rule above), unless the user gives an explicit override reason. Record every route, in order, in the `os/connections.md` row (`job | route 1 | route 2 | route 3 | status`).
+- **Secrets live only in the local key file (`.env`, gitignored); the user pastes them there and you never read it.** `os/connections.md` and every `os/references/` doc record *that* a tool is connected and *how* — never the credential. Confirm `.env` is gitignored; never echo a pasted key back.
+- **Never make a non-technical user edit a file or run a raw command.** They paste a key; you do the rest. Always end a tool on a green ✓ verification, not "it should work now."
+- **Official docs only.** Cite the source URL. Don't reconstruct an API from memory — go read current docs.
+- **Dedicated, scoped account** where supported; read-only until writes are proven necessary. Never the user's personal login for write access.
+- **Lean over complete.** A reference doc the AI scans in 1–2k tokens beats a full API dump.
+- **Date-stamp** every connection's *Last checked* so `/audit` flags stale wiring.
+
+## Output
+
+- For new tools: a `os/references/{tool}-{mechanism}.md` (with a `## 🔑 Get your key` block).
+- An updated `os/connections.md` row (✓ + date) per tool connected, and an Integrations row per tool-to-tool link.
+- A `.env` value written (no secret ever shown in chat).
+- A short summary: what's live, what still needs a key, the next suggested connector.
+
+## When NOT to run this
+
+- The user wants advice on *which* tool to pick → `os/references/recommended-stack.md`, not a wiring job.
+- The connection already exists and verifies → only re-run to refresh a stale reference doc or add a key.

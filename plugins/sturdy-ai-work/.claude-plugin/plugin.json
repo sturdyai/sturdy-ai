@@ -1,0 +1,26 @@
+{
+  "name": "sturdy-ai-work",
+  "displayName": "Sturdy Ai · Work",
+  "version": "0.1.5",
+  "description": "Area pack for employees on a Sturdy Ai AIOS: a wins log, one-to-one prep and a promotion case, with a guard that keeps employer personal data out. Installs Sturdy Ai · Foundation with it.",
+  "author": {
+    "name": "Sturdy Ai",
+    "url": "https://sturdyai.uk"
+  },
+  "homepage": "https://sturdyai.uk",
+  "icon": "./assets/icon.png",
+  "repository": "https://github.com/sturdyai/sturdy-ai",
+  "license": "PolyForm-Shield-1.0.0",
+  "keywords": [
+    "aios",
+    "work",
+    "career",
+    "wins",
+    "one-to-one",
+    "promotion",
+    "sturdy-ai"
+  ],
+  "dependencies": [
+    "sturdy-ai"
+  ]
+}

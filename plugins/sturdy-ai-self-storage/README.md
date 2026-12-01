@@ -1,0 +1,38 @@
+# Sturdy Ai · Self-storage
+
+> **In plain words:** For people who run a self-storage site. It drafts replies to enquiries in your voice, reviews your rates against occupancy and local competitors, and writes kind, firm rent reminders. It sits on top of your storage management software and does not replace it.
+
+**Tier:** Business add-on · **ID:** `sturdy-ai-self-storage` · **Version:** 0.1.2
+
+## What it does
+
+| Skill | What it does |
+|---|---|
+| `storage-enquiry-reply` | Draft a reply to a self-storage enquiry in the owner's voice, using their current unit sizes and rates. |
+| `storage-rate-review` | Review unit rates against occupancy, local competitors and the operator's own history, and write a short recommendation. |
+| `storage-rent-nudge` | Draft kind, firm reminder messages for customers whose storage rent is late, from a friendly first nudge to a clear second reminder. |
+
+**What it does not replace:** Bookings, billing, contracts, gate access and unit availability stay in your storage management software.
+
+## Needs
+
+- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai) (`sturdy-ai`), [Sturdy Ai · Business](../sturdy-ai-business) (`sturdy-ai-business`)
+- **Usually installed together:** Sturdy Ai · Business, and your storage management software.
+
+## Install
+
+```bash
+claude plugin install sturdy-ai-self-storage@sturdyai --scope project
+```
+
+The required plugins above come with it. Then say **"run setup"** if you have not already.
+
+## More
+
+Part of the [Sturdy Ai marketplace](../../README.md). Partners who run the client journey also use the private [Sturdy Ai · Partner marketplace](https://github.com/sturdyai/sturdy-ai-partner-marketplace) (private; ask team@sturdyai.uk for access).
+
+## Licence
+
+**Short version:** use it free in your own business or your own life. Don't sell it, rebrand it, or use it to compete with us.
+
+Licensed by STURDY AI LTD under the [PolyForm Shield License 1.0.0](LICENSE): source-available, not open source. The licence is **pending solicitor review**. Third-party notices are in [NOTICE](NOTICE). "Sturdy Ai" is a trademark of STURDY AI LTD. To offer these plugins to your own clients, ask about a partner licence: team@sturdyai.uk.

@@ -1,0 +1,42 @@
+# ─── AIOS .gitignore ───
+# This repo commits the owner's instructions, settings and notes. NEVER secrets, never the brains.
+
+# ── Secrets: NEVER commit (local-only) ──
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*-sa.json
+*service-account*.json
+credentials.json
+token.json
+
+# ── Each brain is its own repo, cloned here. The AIOS repo never tracks them ──
+brains/*/
+!brains/README.md
+
+# ── Websites and other repos cloned under os/workspace ──
+os/workspace/*/
+
+# ── The in-tray stays on this machine and is kept empty ──
+raw/*
+!raw/README.md
+
+# ── OS / editor noise ──
+.DS_Store
+*.log
+__pycache__/
+node_modules/
+.claude/settings.local.json
+
+# ── Obsidian volatile state (config is committed; workspace and cache are not) ──
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache/
+
+# ── Heavy media never goes to GitHub (it rejects files over 100 MB) ──
+*.mp4
+*.mov
+*.wav
+*.zip

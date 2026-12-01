@@ -1,0 +1,12 @@
+# AIOS: engine bootstrap
+
+Any engine (Claude, Codex, Gemini, ChatGPT…) starts here:
+
+1. Read `CLAUDE.md` in this repo: identity, routing, secrets policy, how to work.
+2. Read `BRAINS.md`: the manifest of brains. Each is its own private GitHub repo (cloned under `brains/`).
+3. Act exactly as `CLAUDE.md` directs.
+
+Rules that never break:
+- Knowledge lives in the brains, never in the operating layer. Each fact goes in exactly one brain.
+- Never commit secrets (the dotenv file, `*.key`, `*.pem`, tokens).
+- Nothing is sent, posted, paid or deleted without the owner's yes.

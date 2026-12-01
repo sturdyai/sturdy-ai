@@ -1,0 +1,37 @@
+# Sturdy Ai · Chalet host
+
+> **In plain words:** For seasonal chalet hosts. It writes weekly handover notes, plans menus and shopping lists, keeps an allergy sheet on your own computer only, and turns your season's wins into a CV and job-search pack at the end.
+
+**Tier:** Work add-on · **ID:** `sturdy-ai-chalet-host` · **Version:** 0.1.2
+
+## What it does
+
+| Skill | What it does |
+|---|---|
+| `allergy-sheet` | Keep a one-page dietary and allergy sheet for the current guests, kept only on the host's machine. |
+| `chalet-menu-plan` | Plan a week of chalet meals and a matching shopping list for a given group size and dietary needs. |
+| `guest-handover-notes` | Write a short handover note between hosts or for the next week's arrivals: who is coming, what worked, what needs fixing and what is in stock. |
+| `season-cv-pack` | Turn the season's wins log into a CV, cover note and job-search plan at the end of the season. |
+
+## Needs
+
+- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai) (`sturdy-ai`), [Sturdy Ai · Work](../sturdy-ai-work) (`sturdy-ai-work`)
+- **Usually installed together:** Sturdy Ai · Work, whose wins log feeds the CV pack.
+
+## Install
+
+```bash
+claude plugin install sturdy-ai-chalet-host@sturdyai --scope project
+```
+
+The required plugins above come with it. Then say **"run setup"** if you have not already.
+
+## More
+
+Part of the [Sturdy Ai marketplace](../../README.md). Partners who run the client journey also use the private [Sturdy Ai · Partner marketplace](https://github.com/sturdyai/sturdy-ai-partner-marketplace) (private; ask team@sturdyai.uk for access).
+
+## Licence
+
+**Short version:** use it free in your own business or your own life. Don't sell it, rebrand it, or use it to compete with us.
+
+Licensed by STURDY AI LTD under the [PolyForm Shield License 1.0.0](LICENSE): source-available, not open source. The licence is **pending solicitor review**. Third-party notices are in [NOTICE](NOTICE). "Sturdy Ai" is a trademark of STURDY AI LTD. To offer these plugins to your own clients, ask about a partner licence: team@sturdyai.uk.

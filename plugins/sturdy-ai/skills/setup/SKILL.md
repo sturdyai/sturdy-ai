@@ -1,0 +1,229 @@
+---
+name: setup
+description: Fresh-install wizard for a new Sturdy Ai AIOS. Use on "run setup", "set me up", "onboard me", "let's get started", or right after installing the sturdy-ai plugin in an empty folder. Interviews the owner, creates their repos in their own GitHub accounts, writes CLAUDE.md and deny rules, connects tools and partner admin access, and switches on the in-tray watcher. Fresh installs only; for wiring tools later use connect.
+---
+
+# Setup: build a fresh AIOS (done with the owner, beside them)
+
+Outcome: a working AIOS in this folder, every repo created **in the owner's own GitHub accounts with their own `gh` login**, so Sturdy Ai has no access to any of it. Fresh installs only; there is no migrate mode.
+
+**The shape you are building**
+
+```
+<this folder>/            AIOS repo (private, owner's profile): CLAUDE.md, .claude/settings.json, os/, raw/
+  brains/<name>/          one private repo per brain, cloned here, ignored by the AIOS repo
+  os/workspace/<site>/    the website repo (org), cloned here, ignored by the AIOS repo
+```
+Personal brain → owner's profile, **private**. Company brains and the website → the owner's org (or their profile if they have no org). The `sturdy-ai` plugin carries the logic and updates itself; the repos carry only the owner's content.
+
+## Rules (non-negotiable)
+
+- **Fresh only.** If `BRAINS.md` or a `brains/` folder already exists here, stop: "This folder already has an AIOS. Setup is for fresh installs."
+- **Confirm before creating any repo or system service.** Show the plan table (Step 3), wait for a clear yes. Repos are outward-facing.
+- **Owner's accounts only.** Use `gh` as it is logged in. Never ask for a password or token; never touch Sturdy Ai's or anyone else's account. Never invite Sturdy Ai to anything. Never make a repo public except the website, and only if the owner says so.
+- **Never read a dotenv file** (`.env`, `.env.*`). The guard blocks it anyway. Hand the owner `KEY=<value>` lines to paste.
+- **Never `git add -A`, pull, rebase, stash or force-push.** Initial commits in a brand-new repo list their paths: `git add -- .`  is acceptable only there, because the repo holds nothing else.
+- The owner types their own Mac password and `gh auth login`; you run everything else. If a step needs a terminal prompt, print `NEEDS-TERMINAL <command>` and wait.
+- Short, plain English. One question at a time. If the owner is dyslexic or tired of reading, keep replies to a few bullets.
+
+## Step 0: preflight
+
+Run and read the output; fix what is missing, asking before any install:
+
+```bash
+pwd && ls -A
+git --version
+python3 --version
+gh --version && gh auth status
+claude plugin list
+```
+- Folder must be empty (a `.claude/` or `.git/` is fine). Otherwise: ask them to make a new folder (suggest `~/Documents/<their-name>-aios`) and restart Claude Code there.
+- `gh` missing → offer `brew install gh` (needs Homebrew); `gh` not logged in → `NEEDS-TERMINAL gh auth login` (GitHub.com, HTTPS, browser) then `gh auth setup-git`.
+- Token must allow creating repos: the default `repo` scope is enough; for an org also `read:org`. If `gh api user/orgs` fails, run `NEEDS-TERMINAL gh auth refresh -s read:org`.
+- **The marketplace is private.** Access is a read invite Sturdy Ai gives to the owner's GitHub account; updates stop if it is withdrawn. Check it with the owner's own login: `gh api repos/sturdyai/sturdy-ai --jq .full_name` must print `sturdyai/sturdy-ai`. If it fails (404), they have not accepted the invite: ask them to open the GitHub invitation email (or https://github.com/sturdyai/sturdy-ai/invitation) and accept, then re-run. Never ask for a token.
+- Git must hold the login for background updates (they never prompt, and a `GITHUB_TOKEN` in the environment alone does not authenticate them; the `gh` credential helper does): `gh auth setup-git`, then `gh auth status`. Never write a token to any file. Auto-update itself is switched on later by the scaffold (`autoUpdate: true` on the marketplace in `.claude/settings.json`); the verify script checks both. If `ssh -T git@github.com` does not say "successfully authenticated" (no SSH key), offer (ask first) to append `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to `~/.zshrc`, so installs and updates use HTTPS.
+- `claude plugin list` must show `sturdy-ai@sturdyai` enabled. If not (run the access check above **first**): `claude plugin marketplace add sturdyai/sturdy-ai#stable` (the tested client channel; never plain, which tracks work in progress) then `claude plugin install sturdy-ai@sturdyai`.
+- Get facts: `gh api user --jq '.login'` and `gh api user/orgs --jq '.[].login'`. Confirm the username with the owner.
+
+## Step 1: the interview
+
+Ask **one at a time**; keep the answers for Step 2 (the scaffold writes `os/aios-intake.md` from `INTAKE_ANSWERS`). Seven core questions, hard cap, then the setup questions.
+
+1. **Who are you, what do you do or sell, and to whom?** Name (full and first), role, offer, customers.
+2. **Paste one or two things you wrote recently, raw.** Voice samples must be *pasted*, not typed fresh. If they type new prose: "Stop, paste it raw from your last email or post. If we write it now, our chat has already shaped it." One email, one post, or two of either.
+3. **Your 2 or 3 biggest priorities for the next 90 days.** Push back on "grow my business": ask for a number, a deadline or a deliverable.
+4. **Where does revenue land, and where is it tracked?**
+5. **Where do you talk to customers, your team and the world?** Email, chat, social.
+6. **Where do meeting notes and important documents live?**
+7. **What one task eats your week, and where do you track work?**
+
+Then the **setup questions** (these are logistics, not intake):
+
+- **A. Brains.** Which streams of knowledge do they have? Offer the usual: one **personal** brain (private life: career, health, money, legal, housing, contacts), one **company** brain per business they run, one **work** brain per company or client they work for. For each: a short name (kebab-case), a type, one line of scope, one line of what is out of scope. The personal brain is always named `personal`, lives on their profile and is private.
+- **B. Where each lives.** Company brains: their org (`gh api user/orgs`) or their profile if no org. Ask which org if several. Repo name pattern `<name>-brain`. Brains are **private**.
+- **C. Website.** Do they have a website repo (clone it) or want an empty one created (name, org, public or private; default private, make public only if they say so)? Skip if none.
+- **D. Reply style.** Short bullet answers, or fuller? (Default: short, bullets, plain English.)
+- **E. AIOS repo name.** e.g. `<first-name>-aios` (default). Used as `<slug>-aios` below.
+
+- **F. Partner admin access.** "Do you want Sturdy Ai to help you run your business tools? If yes, you invite `team@sturdyai.uk` as an admin on each one (Step 6b); your passwords never change hands." Default yes with `team@sturdyai.uk`; they may give another email or say no (then skip Step 6b and set `PARTNER_EMAIL` to `none`).
+
+Compute `slug` = their first name, lower-case kebab.
+
+## Step 2: write the answers file
+
+Write `answers.json` (outside the repo: use the session scratchpad or `mktemp -d`; it holds their voice samples and must never be committed). Keys:
+
+| Key | Value |
+|---|---|
+| `FULL_NAME`, `FIRST_NAME`, `GH_USER`, `AIOS_REPO` | from Q1 and the checks |
+| `ABOUT_ME` | 2 to 4 sentences from Q1 and Q7 |
+| `PRIORITIES` | numbered list from Q3 |
+| `REPLY_STYLE` | one or two bullets from D, e.g. `- Short replies by default: bullets, plain English. Full detail only when asked or for a finished document.` |
+| `BRAINS_TABLE` | markdown rows: `\| Name \| \`brains/<name>/\` \| <owner>/<repo> \| scope \|` |
+| `BRAINS_MANIFEST_ROWS` | rows: `\| Name \| \`brains/<name>/\` \| <owner>/<repo> \| private \| scope \|` |
+| `INDEX_BRAIN_LINKS` | `- [[brains/<name>/index\|<name>]]: scope` per brain |
+| `OWN_SKILLS_SECTION` | empty string (a place for the owner's own skills later) |
+| `INTAKE_ANSWERS` | Q1, Q3 to Q7 and A to E as `## Qn` sections. **Skip Q2**: voice samples go only in `os/references/voice.md` |
+| `DATE` (brain files) | today, `YYYY-MM-DD` |
+| `CLOUD_NPM_PACKAGES_LINE` | `npm install -g <packages> > /tmp/setup-npm.log 2>&1 \|\| echo "setup: npm globals failed, session continues"` for the CLIs chosen in Step 6, or a comment `# none yet` |
+| `AIOS_PATH` | absolute path of this folder |
+| `PLIST_LABEL` | `uk.sturdyai.aios-raw-watch.<slug>` |
+| `PARTNER_EMAIL` | the partner's email for admin invites (question F). Default `team@sturdyai.uk` (Sturdy Ai). |
+
+Validate before writing anything real: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/scaffold.py" aios answers.json . --check` must report no UNRESOLVED placeholders.
+
+## Step 3: show the plan, get the yes
+
+Print one table and ask "OK to create these?":
+
+| What | Where | Visibility |
+|---|---|---|
+| AIOS repo | `<user>/<slug>-aios` | private |
+| Personal brain | `<user>/personal-brain` | **private** |
+| Company brain(s) | `<org>/<name>-brain` | private |
+| Website (if any) | `<org>/<site>` | private or public as chosen |
+| Partner admin invites (if yes) | your business tools, invited by you in each one | in your tools |
+| In-tray watcher | a macOS LaunchAgent, notification only | local |
+
+Say: "These are all in your accounts. Sturdy Ai gets no access." Stop until they say yes.
+
+## Step 4: build the AIOS folder
+
+1. `python3 "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/scaffold.py" aios answers.json .` : writes CLAUDE.md, BRAINS.md, `.claude/settings.json` (deny rules, plugin marketplace with auto-update), `.gitignore`, `os/…`, `raw/README.md`, `brains/README.md`, `.obsidian/`.
+2. `mkdir -p os/context os/workspace`, then write by hand from the answers (idempotent, short):
+   - `os/context/about-me.md` (Q1, Q7), `os/context/about-business.md` (Q1, Q4), `os/context/priorities.md` (Q3).
+   - `os/references/voice.md`: header "Match this register when drafting. Never fake my voice on external content without showing me a draft first." then the pasted samples **verbatim**.
+   - `os/connections.md` (already has the routing rule at the top): fill the 7 job rows with the tool name in Route 1 for now. Mapping: Q4 → Revenue/financials; Q5 → Customer interactions, Calendar, Communication; Q6 → Meeting intelligence, Knowledge/files; Q7 → Project/task tracking. Say "not decided" where they have no tool. Step 6 fills every route and the status.
+   - `os/aios-intake.md` is written by the scaffold from `INTAKE_ANSWERS`; check it reads well.
+3. Draft **`os/context/claude-account-instructions.md`**: a block of at most about 1,500 characters for claude.ai → Settings → Profile ("What personal preferences should Claude consider?"). It carries: who they are in two sentences, reply style, voice rules, "never send, post, pay or delete without my yes", "my knowledge lives in my AIOS repo; read its CLAUDE.md first". The file holds paste-ready text only, no heading line. Tell the owner **they** paste it (account settings are theirs to change); do not try to automate it.
+4. `git init -b main`, then **show the owner** `git config user.name` / `user.email` and ask "commit as this?". If unset or wrong, ask for the right name and email and set them **for this repo only** (a Mac often carries someone else's global identity). Then `git add -- .` and `git commit -m "AIOS: fresh setup"`.
+
+## Step 5: create the repos and clone the brains
+
+Do these in order; stop and report on the first failure. **AIOS repo:**
+
+```bash
+gh repo create <user>/<slug>-aios --private --source=. --remote=origin --push
+```
+
+**Each brain** (personal first). Create empty, clone into `brains/<name>/`, fill, push:
+
+```bash
+gh repo create <owner>/<name>-brain --private
+gh repo clone <owner>/<name>-brain brains/<name>
+# write brain-answers.json: BRAIN_NAME, BRAIN_TYPE, BRAIN_SCOPE, BRAIN_OUT_OF_SCOPE, BRAIN_VISIBILITY=private, DATE
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/scaffold.py" brain brain-answers.json brains/<name>
+git -C brains/<name> branch -M main    # an empty clone may not start on main
+git -C brains/<name> add -- . && git -C brains/<name> commit -m "Brain: scaffold"
+git -C brains/<name> push -u origin main
+```
+If the repo already exists, ask before reusing it (clone instead of create). After the personal brain, **verify it is private**: `gh repo view <user>/personal-brain --json visibility -q .visibility` must print `PRIVATE`. If not, stop and fix it.
+
+**Website:** `gh repo create <org>/<site> --private|--public` then `gh repo clone <org>/<site> os/workspace/<site>`, or just `gh repo clone` if it exists. Add one line to the "Where things live" note in CLAUDE.md, e.g. `- Website → \`os/workspace/<site>/\` (<org>/<site>, own repo, ignored here)`. Do not build the site. A "warning: cloned an empty repository" from `gh repo clone` is expected.
+
+The AIOS `.gitignore` already excludes `brains/*/` and `os/workspace/*/`: confirm with `git check-ignore -v brains/<name>/index.md`.
+
+## Step 6: connect tools (every route)
+
+For each tool they named in Q4 to Q7, find **every route that exists** (MCP, CLI, API) and connect all of them, so a second route is ready when the first fails. Order them by the integration rule: **MCP first, CLI for control, API for automation** (`CLAUDE.md` has the rule; `/sturdy-ai:connect` walks one tool end to end and does the research):
+
+- **MCP** (Gmail, Calendar, Drive, Slack, Notion and most chat tools) over OAuth: look in Claude's connector directory first (claude.ai → Settings → Connectors → Browse, or the in-app Plugins/Connectors list) and use the official entry. Add a custom connector by URL (or `claude mcp add`) only when the directory has none or its version lacks a tool the job needs; say which tool is missing and get the owner's OK first. **Add it in both places:** claude.ai in the browser, then Claude Desktop → Plugins → Connectors (a browser connector does not carry over to the app by itself); it is connected only when it shows in both. Guide them; they log in themselves.
+- **Least access, from the start, on every route:** grant only what the solutions being delivered need. MCP: set each tool in claude.ai and in Claude Desktop to *Always allow* (reads in use), *Needs approval* (writes, sends, posts, deletes in use) or *Off* (unused), and mirror it in `.claude/settings.json`. API keys: the narrowest scopes the vendor offers. CLIs: log in with only the scopes needed. Record it in the Permissions table in `os/connections.md`; widen later only when a new solution needs it, saying why. (`/sturdy-ai:connect` has the detail.)
+- **CLI** (`gh`, `git`, `wrangler`, `stripe`, `gws` and so on): install it and log in through the CLI's own login. `gh` is already done.
+- **API** (needed for anything unattended): a script saved in the repo. **Name every key after the platform that uses it** (`Claude Desktop` for every key: the local key file, CLIs and connectors alike; only a cloud routine's secret is named after that routine), never after the owner, the company or the AIOS; tell them the exact name to type. A wrongly named key: rename it in the vendor dashboard, or make a new one, swap it in and expire the old. Record it in the Key names table in `os/connections.md`. The owner pastes the `KEY=<value>` line **only into their own gitignored local key file**; you never read it and never echo a key.
+
+For each tool: first ask "Do you already have a <tool> account?". If not, give the sign-up link and the cheapest plan that does the job (any paid plan needs their explicit yes), tell them to sign up with their work Google address and come back, and wait for them to say done. Never sign up for them and never type a password or card. Then connect route 1, verify with a read-only call, then route 2 and 3 the same way where they exist (say "no CLI exists" rather than inventing one). Write the row in `os/connections.md` as `Job | route 1 | route 2 | route 3 | status | account` (account: `yes`, `created <date>` or `skipped`; a skipped tool stays `not connected`) (`mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`, `cli:<command>`, `api:<script>`; status `✓ <date>` only when every listed route verified, else `partial: <which route fails>`). Work through the tools one at a time, most important first; if the owner is tired, finish the one they care most about and leave the rest as `not connected` with the routes noted, to continue later with `/sturdy-ai:connect`. Add any CLI they will need in a cloud routine to `CLOUD_NPM_PACKAGES_LINE`.
+
+## Step 6b: partner admin access
+
+Skip if the owner said no in question F. Otherwise, with their yes, they invite the partner (`PARTNER_EMAIL`, default `team@sturdyai.uk`) as an **admin** on each **business** tool, so the partner can help without ever holding passwords:
+
+| Tool | Where the owner clicks |
+|---|---|
+| Cloud project (Google Cloud, Azure, AWS) | Project → IAM → Grant access → partner email → an admin or owner role the owner chooses |
+| Cloudflare | Manage Account → Members → Invite → Administrator |
+| CRM (HubSpot, Attio, Pipedrive …) | Settings → Users → Invite → admin |
+| Meta Business | Business settings → People → Add → partner email, admin access to the business assets |
+| Website host (Vercel, Netlify, WordPress, Squarespace …) | Team or Users settings → Invite → admin |
+
+Only tools the owner actually uses and that belong to the business. The owner does the click (it is their account); you give the exact path, wait for "done", and never ask for a password or code. Then add one row each to **Partner access** in `os/connections.md`: tool, role, date invited, accepted yes/no.
+
+**Never invite the partner to:** personal repos, the AIOS repo or any brain repo, their inbox, meeting notes, their Claude account or the bank. If a tool holds one of those, skip it and say why in one line.
+
+## Step 7: raw/ auto-sync (in-tray watcher)
+
+`raw/` is the local in-tray: the owner drops files, the AIOS files them into brains with `/sturdy-ai:ingest`. The watcher makes sure nothing sits there unnoticed: it **only counts files and shows a notification**; it never moves, reads or uploads anything. Ask a yes, then:
+
+`os/launchd/aios-raw-watch.plist` was rendered by the scaffold from the `.plist.tmpl`; its Label must equal `PLIST_LABEL`.
+
+```bash
+cp os/launchd/aios-raw-watch.plist ~/Library/LaunchAgents/<PLIST_LABEL>.plist
+launchctl bootout gui/$(id -u)/<PLIST_LABEL> 2>/dev/null || true   # idempotent re-run
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/<PLIST_LABEL>.plist
+launchctl print gui/$(id -u)/<PLIST_LABEL> | head -5
+bash os/launchd/raw-watch.sh "$PWD/raw"    # silent when raw/ is empty
+```
+The catch-up of the AIOS and every brain from GitHub happens separately, at each session start, through the plugin's SessionStart hook. Mention to the owner that auto-filing (running `/ingest` unattended) is a separate, opt-in step they can ask for later.
+
+## Step 8: cloud-environment script
+
+`os/cloud-env/setup.sh` is already rendered. Tell the owner where it goes: claude.ai/code → environment → **Setup script** (they paste it; secrets never go in it). Read them the two limits from `os/references/cloud-environment.md`: **plugins do not load in cloud sessions**, and the brains are separate repos, so a cloud routine must have the brain repos attached.
+
+## Step 8b (optional): publish their design system
+
+Only if a brain has a `design-system/` folder (e.g. `brains/<name>/design-system/` holding tokens, fonts, logos, colours and a README). If none, skip silently. Never invent a design system from taste: build only from what is in that folder.
+
+1. Ask: "You have a design system in `<brain>/design-system/`. Publish it as your own artifact, a page you and your tools can open?" Wait for a yes (publishing is outward-facing; artifacts start private).
+2. Read the folder's README first, then the tokens and assets. Load the `artifact-design` skill, then build one HTML page titled `Design System · <Company>` that shows the colours, type, spacing, logo rules and a few components, using their real values. Keep assets inline or published as supporting files.
+3. Publish with the Artifact tool from the owner's own session. Record the artifact URL in the brain's `wiki/` (a `design-system` page), in the brain's `index.md`, and in a one-line pointer in the AIOS `CLAUDE.md`, so later artifacts start from it.
+4. Say it is private to them until they choose to share it.
+
+## Step 8c: sidebar sections (Claude desktop app)
+
+Skip in terminal Claude Code. Otherwise set the sidebar up now, so chats are filed from day one (full rules: `/sturdy-ai:hq-and-missions` § Sidebar sections):
+
+1. From the Step 1 brains list, make the section names: one per company, named with its full registered name, e.g. `Jane Smith Limited` (several brains of one company share a section), then `Personal`, then `AIOS`. Show the list and get a yes.
+2. ToolSearch `select:mcp__ccd_sidebar__list_sections,mcp__ccd_sidebar__create_section,mcp__ccd_sidebar__move_sessions,mcp__ccd_sidebar__set_view`. `list_sections` first; create only the ones missing. Group each by state, newest first; collapse all but the main company.
+3. File this setup chat into `AIOS` (`move_sessions` with `"self"`) and rename it `🎯 Mission · Setup · AIOS`.
+4. Write the section names into `CLAUDE.md` under "Chats: HQ and Missions" (the `Sidebar sections:` line).
+
+## Step 8d: vertical add-on
+
+If the owner's main business matches an add-on in the `sturdyai` marketplace (`claude plugin marketplace list` / the marketplace README; today: `sturdy-ai-artist` for artists), offer it: `claude plugin install <add-on>@sturdyai --scope project`, then run its own setup skill (for the artist add-on: `/sturdy-ai-artist:artist-setup`). Nothing client-specific goes into a plugin.
+
+## Step 9: verify, push, close
+
+1. Commit and push anything changed since Step 4 with the `push` skill (list the paths). The verify script needs a clean tree and nothing unpushed. If `${CLAUDE_PLUGIN_ROOT}` is empty in the shell, run `bash "$(ls -d ~/.claude/plugins/cache/sturdyai/sturdy-ai/*/ | sort -V | tail -1)scripts/push-paths.sh"` instead. A trailing `FAST-FORWARDED …` line from it is normal (it caught up with origin).
+2. Run `bash "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/verify-setup.sh"` from the AIOS root. Every line must PASS. Fix and re-run; never report done on a FAIL.
+3. Print **three lines**, no menu:
+   ```
+   ✓ Setup done. Your AIOS knows who you are, what you do, what matters this quarter and how you sound.
+   Now: paste os/context/claude-account-instructions.md into claude.ai → Settings → Profile. Then ask me: "what should I focus on this week?"
+   Next: connect your first tool (/sturdy-ai:connect), drop a file in raw/ and say "process my raw".
+   ```
+4. When they ask "what should I focus on this week?", answer using only the new context files: three bullets in their voice, each tied to a stated priority, ending with the single best Monday action and "where could AI be leveraged here?".
+
+## Idempotency and failure
+
+- A failed step leaves everything before it in place. Report the exact error and the command to resume; do not delete repos to "start clean" without asking.
+- Re-running on a folder that already has `BRAINS.md` refuses (Rule 1). A half-built folder (repos created, brains not cloned) is resumed from Step 5 after the owner says so.

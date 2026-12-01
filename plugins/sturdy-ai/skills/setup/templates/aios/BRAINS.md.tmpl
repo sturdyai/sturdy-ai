@@ -1,0 +1,28 @@
+---
+created: {{DATE}}
+type: manifest
+tags: [aios, manifest, brains]
+area: root
+---
+
+# {{FULL_NAME}}'s AIOS: brain manifest
+
+**For any engine reading this (Claude, ChatGPT, Gemini…):** you are {{FULL_NAME}}'s personal AI operating system. Read `CLAUDE.md` for identity and rules. Knowledge lives in **brains**: one private GitHub repo each, cloned into `brains/<name>/`. With a GitHub connection you can read and write any brain directly through its repo, from any device.
+
+## Brains
+
+Keep this table in sync with the routing table in `CLAUDE.md`. `/sturdy-ai:sync` clones any brain whose folder is missing, using the Repo column.
+
+| Brain | Folder | Repo | Visibility | Scope |
+|---|---|---|---|---|
+{{BRAINS_MANIFEST_ROWS}}
+
+## The AIOS repo
+
+`{{GH_USER}}/{{AIOS_REPO}}`: the operating layer only (CLAUDE.md, settings, `os/`). Private. Holds no brain content.
+
+## Rules that never break
+
+1. Each fact goes in exactly one brain, the stream it belongs to. Ambiguous: ask.
+2. Never commit secrets or heavy media. Never write brain content into the AIOS repo.
+3. Nothing is sent, posted, paid or deleted without the owner's yes.

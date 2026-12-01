@@ -1,0 +1,12 @@
+# private-rules.tsv: files that look PRIVATE. Checked before anything else, first match wins.
+# Columns (tab-separated): field  regex  destination.   field = name | path | ext | kind
+#   name/path are lowercase; regex is an extended regex; destination is a folder inside the AIOS.
+# PRIVATE/<topic> = move to brains/personal/raw/<topic> IF the private brain folder exists (it is in the owner's private GitHub repo, so the owner approves each kind first);
+#                   otherwise the file is LEFT where it is, with a note. LEAVE = never moved, always left with a note.
+name	(^|[^a-z])(bank|statement|payslip|p60|p45|hmrc|tax[ _-]?return|self[ _-]?assessment|mortgage|national[ _-]?insurance|pension|isa|invoice[ _-]?to[ _-]?me)([^a-z]|$)	PRIVATE/finance
+name	(^|[^a-z])(passport|driving[ _-]?licen[cs]e|birth[ _-]?cert|visa|brp|id[ _-]?card|marriage[ _-]?cert)([^a-z]|$)	PRIVATE/id
+name	(^|[^a-z])(nhs|prescription|medical|blood[ _-]?test|dentist|gp[ _-]?letter|scan[ _-]?results)([^a-z]|$)	PRIVATE/health
+name	(^|[^a-z])(will|solicitor|divorce|probate|power[ _-]?of[ _-]?attorney|lease|tenancy)([^a-z]|$)	PRIVATE/legal
+name	(^|[^a-z])(password|passwords|passcode|recovery[ _-]?codes?|backup[ _-]?codes?|2fa|seed[ _-]?phrase|secret)([^a-z]|$)	LEAVE
+ext	^(pem|key|p12|pfx|kdbx|1pif|env)$	LEAVE
+path	/(private|personal|family|medical|health|finance|taxes?|legal)/	PRIVATE/other

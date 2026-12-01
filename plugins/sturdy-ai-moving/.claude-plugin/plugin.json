@@ -1,0 +1,26 @@
+{
+  "name": "sturdy-ai-moving",
+  "displayName": "Sturdy Ai · Moving home",
+  "version": "0.1.0",
+  "description": "Personal add-on: people moving house: a week-by-week timeline, a change-of-address list and a room-by-room inventory. Needs Sturdy Ai · Personal (installed with it).",
+  "author": {
+    "name": "Sturdy Ai",
+    "url": "https://sturdyai.uk"
+  },
+  "homepage": "https://sturdyai.uk",
+  "icon": "./assets/icon.png",
+  "repository": "https://github.com/sturdyai/sturdy-ai",
+  "license": "PolyForm-Shield-1.0.0",
+  "keywords": [
+    "aios",
+    "moving",
+    "house-move",
+    "address",
+    "relocation",
+    "sturdy-ai"
+  ],
+  "dependencies": [
+    "sturdy-ai",
+    "sturdy-ai-personal"
+  ]
+}

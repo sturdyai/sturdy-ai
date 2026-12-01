@@ -1,0 +1,252 @@
+{
+  "name": "sturdyai",
+  "description": "Sturdy Ai's Claude Code plugins: the Sturdy Ai · Foundation every client gets, three Areas (Business, Work, Personal) and add-ons that attach to one: Business (Partner, Artist, Self-storage) and Work (Teacher, Chalet host). Add this marketplace, install sturdy-ai, then say \"run setup\".",
+  "owner": {
+    "name": "Sturdy Ai",
+    "url": "https://sturdyai.uk"
+  },
+  "plugins": [
+    {
+      "name": "sturdy-ai",
+      "source": "./plugins/sturdy-ai",
+      "description": "Sturdy Ai · Foundation: sets up and maintains your AIOS with skills, guard hooks, reviewer agents and a setup wizard. Say \"run setup\" after installing.",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "setup",
+        "brains"
+      ]
+    },
+    {
+      "name": "sturdy-ai-artist",
+      "source": "./plugins/sturdy-ai-artist",
+      "description": "Business add-on: work pages with NFC tags, a photo finder, social posts that never alter the work, collector replies and a studio interview. Installs Sturdy Ai · Foundation with it.",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "artist",
+        "vertical"
+      ]
+    },
+    {
+      "name": "sturdy-ai-business",
+      "source": "./plugins/sturdy-ai-business",
+      "description": "Area pack for business owners on a Sturdy Ai AIOS: client invoices, proposals, client reports and call briefs, all kept in the business brain. Installs Sturdy Ai · Foundation with it.",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "business",
+        "owner"
+      ]
+    },
+    {
+      "name": "sturdy-ai-work",
+      "source": "./plugins/sturdy-ai-work",
+      "description": "Area pack for employees on a Sturdy Ai AIOS: a wins log, one-to-one prep and a promotion case, with a guard that keeps employer personal data out. Installs Sturdy Ai · Foundation with it.",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "work",
+        "career"
+      ]
+    },
+    {
+      "name": "sturdy-ai-personal",
+      "source": "./plugins/sturdy-ai-personal",
+      "description": "Area pack for private life on a Sturdy Ai AIOS: health notes, a monthly money check, home admin and keeping in touch with people. Installs Sturdy Ai · Foundation with it.",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "personal",
+        "health"
+      ]
+    },
+    {
+      "name": "sturdy-ai-self-storage",
+      "source": "./plugins/sturdy-ai-self-storage",
+      "description": "Business add-on: self-storage operators: enquiry replies, rate reviews and friendly rent nudges on top of your own storage software. Needs Business (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "self-storage",
+        "storage"
+      ]
+    },
+    {
+      "name": "sturdy-ai-teacher",
+      "source": "./plugins/sturdy-ai-teacher",
+      "description": "Work add-on: teachers: term planning, parent emails and a report-comment bank, with pupil data kept out. Wins log feeds it. Needs Work (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "teacher",
+        "teaching"
+      ]
+    },
+    {
+      "name": "sturdy-ai-chalet-host",
+      "source": "./plugins/sturdy-ai-chalet-host",
+      "description": "Work add-on: seasonal chalet hosts: guest handover notes, a weekly menu and shopping plan, a local-only allergy sheet and an end-of-season CV pack. Needs Work (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "chalet",
+        "host"
+      ]
+    },
+    {
+      "name": "sturdy-ai-chauffeur",
+      "source": "./plugins/sturdy-ai-chauffeur",
+      "description": "Business add-on: chauffeur and private-hire operators: quote replies, driver job briefs and VIP preference notes on top of your booking and dispatch software. Needs Sturdy Ai · Business (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "chauffeur",
+        "private-hire"
+      ]
+    },
+    {
+      "name": "sturdy-ai-charity",
+      "source": "./plugins/sturdy-ai-charity",
+      "description": "Business add-on: small charities and community groups: grant application drafts, funder updates, volunteer messages and trustee papers, with beneficiary data kept out. Needs Sturdy Ai · Business (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "charity",
+        "nonprofit"
+      ]
+    },
+    {
+      "name": "sturdy-ai-salon",
+      "source": "./plugins/sturdy-ai-salon",
+      "description": "Business add-on: hair, beauty and wellness salons: enquiry replies, aftercare messages, rebooking nudges and review replies on top of your booking software. Needs Sturdy Ai · Business (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "salon",
+        "hair"
+      ]
+    },
+    {
+      "name": "sturdy-ai-legal",
+      "source": "./plugins/sturdy-ai-legal",
+      "description": "Business add-on: small law firms and legal practitioners: attendance notes, plain-English client updates and time-entry narratives, with a confidentiality guard. Needs Sturdy Ai · Business (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "legal",
+        "law-firm"
+      ]
+    },
+    {
+      "name": "sturdy-ai-creator",
+      "source": "./plugins/sturdy-ai-creator",
+      "description": "Business add-on: creators and solo media businesses: a content calendar, post batches from ideas, sponsor pitches and audience replies in your own voice. Needs Sturdy Ai · Business (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "creator",
+        "content"
+      ]
+    },
+    {
+      "name": "sturdy-ai-sales",
+      "source": "./plugins/sturdy-ai-sales",
+      "description": "Work add-on: salespeople: your own quota tracker, call preparation from public information, an objection bank and win stories, with customer data kept out. Needs Sturdy Ai · Work (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "sales",
+        "quota"
+      ]
+    },
+    {
+      "name": "sturdy-ai-healthcare",
+      "source": "./plugins/sturdy-ai-healthcare",
+      "description": "Work add-on: nurses, therapists and other healthcare workers: a CPD log, anonymised reflective accounts and revalidation evidence, with a patient-data guard. Needs Sturdy Ai · Work (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "healthcare",
+        "nhs"
+      ]
+    },
+    {
+      "name": "sturdy-ai-office",
+      "source": "./plugins/sturdy-ai-office",
+      "description": "Work add-on: office managers, PAs and administrators: meeting minutes, procedure write-ups, travel plans and weekly admin reports, worked in the chat and not stored. Needs Sturdy Ai · Work (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "office",
+        "admin"
+      ]
+    },
+    {
+      "name": "sturdy-ai-jobseeker",
+      "source": "./plugins/sturdy-ai-jobseeker",
+      "description": "Personal add-on: people looking for work: check a job ad against your own criteria, track applications, prepare for interviews and plan your search week. Needs Sturdy Ai · Personal (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "job-search",
+        "applications"
+      ]
+    },
+    {
+      "name": "sturdy-ai-fitness",
+      "source": "./plugins/sturdy-ai-fitness",
+      "description": "Personal add-on: people training for health or performance: a baseline, a progressive programme, recovery checks and weekly reviews from your own data. Needs Sturdy Ai · Personal (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "fitness",
+        "training"
+      ]
+    },
+    {
+      "name": "sturdy-ai-moving",
+      "source": "./plugins/sturdy-ai-moving",
+      "description": "Personal add-on: people moving house: a week-by-week timeline, a change-of-address list and a room-by-room inventory. Needs Sturdy Ai · Personal (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "moving",
+        "house-move"
+      ]
+    },
+    {
+      "name": "sturdy-ai-parent",
+      "source": "./plugins/sturdy-ai-parent",
+      "description": "Personal add-on: parents and guardians: a family week plan, school admin tracker, children's health notes kept local, and party planning. Needs Sturdy Ai · Personal (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "parent",
+        "family"
+      ]
+    },
+    {
+      "name": "sturdy-ai-carer",
+      "source": "./plugins/sturdy-ai-carer",
+      "description": "Personal add-on: people caring for a family member or friend: a care log kept local, appointment preparation, a support and benefits check and respite planning. Needs Sturdy Ai · Personal (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "carer",
+        "caring"
+      ]
+    },
+    {
+      "name": "sturdy-ai-student",
+      "source": "./plugins/sturdy-ai-student",
+      "description": "Personal add-on: students: a study planner, revision quizzes, essay structure coaching that keeps your own work yours, and a deadline tracker. Needs Sturdy Ai · Personal (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "student",
+        "study"
+      ]
+    }
+  ]
+}

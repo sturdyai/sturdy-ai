@@ -1,0 +1,10 @@
+# kind-rules.tsv: where everything else goes: the in-tray folders under raw/. /ingest sorts them into brains later.
+# Columns (tab-separated): field  regex  destination.   LEAVE = never moved.
+ext	^(dmg|pkg|app|exe)$	LEAVE
+kind	^image$	raw/photos
+kind	^video$	raw/video
+kind	^audio$	raw/audio
+kind	^document$	raw/documents
+kind	^design$	raw/design
+kind	^archive$	raw/other
+kind	.	raw/other
