@@ -247,6 +247,17 @@
         "student",
         "study"
       ]
+    },
+    {
+      "name": "sturdy-ai-voice-agency",
+      "source": "./plugins/sturdy-ai-voice-agency",
+      "description": "Business add-on: voice-agent agencies: a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. Needs Business (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "voice-agent",
+        "agency"
+      ]
     }
   ]
 }

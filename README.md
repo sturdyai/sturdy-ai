@@ -14,7 +14,7 @@ flowchart TB
   F --> B["Sturdy Ai · Business"]
   F --> W["Sturdy Ai · Work"]
   F --> P["Sturdy Ai · Personal"]
-  B --> B1["Artist · Self-storage · Chauffeur<br/>Charity · Salon · Legal · Creator"]
+  B --> B1["Artist · Self-storage · Chauffeur<br/>Charity · Salon · Legal · Creator · Voice agency"]
   B --> PA["Partner<br/>(private marketplace)"]
   W --> W1["Teacher · Chalet host · Sales<br/>Healthcare · Office and admin"]
   P --> P1["Job seeker · Fitness · Moving home<br/>Parent · Carer · Student"]
@@ -70,6 +70,7 @@ claude plugin install sturdy-ai-salon@sturdyai --scope project
 | [Sturdy Ai · Legal](plugins/sturdy-ai-legal) | `sturdy-ai-legal` | 3 | small law firms and legal practitioners: attendance notes, plain-English client updates and time-entry narratives, with a confidentiality guard. |
 | [Sturdy Ai · Salon](plugins/sturdy-ai-salon) | `sturdy-ai-salon` | 4 | hair, beauty and wellness salons: enquiry replies, aftercare messages, rebooking nudges and review replies on top of your booking software. |
 | [Sturdy Ai · Self-storage](plugins/sturdy-ai-self-storage) | `sturdy-ai-self-storage` | 3 | self-storage operators: enquiry replies, rate reviews and friendly rent nudges on top of your own storage software. |
+| [Sturdy Ai · Voice agency](plugins/sturdy-ai-voice-agency) | `sturdy-ai-voice-agency` | 5 | voice-agent agencies: a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. |
 
 ### Work add-ons (by job type)
 
