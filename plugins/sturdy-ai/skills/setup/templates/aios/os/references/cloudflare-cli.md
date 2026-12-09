@@ -2,7 +2,7 @@
 
 Connection doc for Cloudflare in the Sturdy Ai stack. **Wrangler** is Cloudflare's official CLI — it manages Workers, Pages, KV, R2, D1 and secrets from the terminal. This is the *connection doc*: keep it current. When a command fails and you work out why, fix it here so the same mistake never bites twice.
 
-> **Why CLI over MCP here:** Wrangler is the canonical deploy path — it bundles your code, manages bindings, and ships to the edge in one command, scriptable into any routine. A Cloudflare MCP is also connected — reach for that for read/inspect work (list Workers, query D1, peek KV/R2) inside your live AIOS when it's wired up; teach/ship *this* doc for portable, low-context client builds and anything that deploys. For account-level things Wrangler doesn't touch (DNS, zones), drop to the REST API at the bottom.
+> **Why CLI over MCP here:** Wrangler is the canonical deploy path — it bundles your code, manages bindings, and ships to the edge in one command, scriptable into any scheduled task. A Cloudflare MCP is also connected — reach for that for read/inspect work (list Workers, query D1, peek KV/R2) inside your live AIOS when it's wired up; teach/ship *this* doc for portable, low-context client builds and anything that deploys. For account-level things Wrangler doesn't touch (DNS, zones), drop to the REST API at the bottom.
 
 ---
 
@@ -24,7 +24,7 @@ Connection doc for Cloudflare in the Sturdy Ai stack. **Wrangler** is Cloudflare
 | **Check version** | `wrangler --version` |
 | **Update** | `npm i -g wrangler@latest` (or bump the devDependency) |
 | **Auth (interactive)** | `wrangler login` — OAuth flow, opens a browser, scoped to your account. Best for local dev |
-| **Auth (headless/CI)** | Set `CLOUDFLARE_API_TOKEN` env var — no browser needed. Best for routines, CI, servers |
+| **Auth (headless/CI)** | Set `CLOUDFLARE_API_TOKEN` env var — no browser needed. Best for scheduled tasks, CI, servers |
 | **Who am I** | `wrangler whoami` — confirms the logged-in account + token scopes |
 | **Logout** | `wrangler logout` (OAuth) — or delete the API token in the dashboard if using `CLOUDFLARE_API_TOKEN` |
 

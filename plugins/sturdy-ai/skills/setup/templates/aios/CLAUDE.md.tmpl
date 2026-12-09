@@ -50,7 +50,7 @@ The website (if any) lives in `os/workspace/<site>/`, its own repo. It is code, 
 
 **MCP first, CLI for control, API for automation.** Each job gets one default route, in this order:
 
-1. Runs with nobody there (routine, website, webhook) → **API**, through a script saved in the repo.
+1. Runs with nobody there (scheduled task, website, webhook) → **API**, through a script saved in the repo.
 2. A CLI the model already knows well (`gh`, `git`, `wrangler`, `stripe`) → **CLI**.
 3. Everything else (chat, one-offs, research) → **MCP** over OAuth, tools deferred.
 4. MCP can't do it → CLI, then API, then the browser as a last resort. Say which route you used.
@@ -85,6 +85,6 @@ Sidebar sections: _set by setup_. Full routine: `/sturdy-ai:hq-and-missions`.
 - **Wiki feels messy** → `/sturdy-ai:lint`, then `/sturdy-ai:brain-compact`.
 - **Weekly** → nudge `/sturdy-ai:audit`, `/sturdy-ai:level-up`, `/sturdy-ai:insights`.
 - **"update"** → `/sturdy-ai:update`.
-- Rituals that should run with the laptop closed belong in scheduled cloud routines: `os/references/cadence-and-routines.md`.
+- Rituals that should run with the laptop closed belong in cloud scheduled tasks: `os/references/cadence-and-routines.md`.
 
 {{OWN_SKILLS_SECTION}}

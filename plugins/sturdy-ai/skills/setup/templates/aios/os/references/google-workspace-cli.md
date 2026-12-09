@@ -72,7 +72,7 @@ gws drive files list --params '{"pageSize": 5}'   # smoke test
 ```bash
 gws auth login --scopes drive,gmail,calendar     # or -s for short
 ```
-Pick only the services you need. The `recommended` preset pulls 85+ scopes and **fails on unverified apps** (see gotchas). Default the AI account to read-only services and add write scopes only when a routine genuinely needs them.
+Pick only the services you need. The `recommended` preset pulls 85+ scopes and **fails on unverified apps** (see gotchas). Default the AI account to read-only services and add write scopes only when a scheduled task genuinely needs them.
 
 ---
 

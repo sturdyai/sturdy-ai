@@ -203,7 +203,7 @@ Gotchas:
 
 ## Webhooks (event-driven cadence)
 
-Create a webhook so a routine fires on Monday events instead of polling:
+Create a webhook so a scheduled task fires on Monday events instead of polling:
 ```graphql
 mutation {
   create_webhook (board_id: 123456, url: "https://your-endpoint", event: create_item) { id board_id }

@@ -24,7 +24,7 @@ When you wire a new tool, also save `references/{tool}-api.md` (or `-cli.md`) wi
 
 ## Key names
 
-Every API key, token or auth connection is named after the **platform that uses it**, never after you, your company, the AIOS or a vendor default: `Claude Desktop` for every key, whether it goes in your local key file, a CLI or a connector; only a cloud routine's network secret is named after that routine. If a key has the wrong name, rename it in the vendor's dashboard, or make a new one with the right name, swap it in and expire the old one. This table records names only, never values.
+Every API key, token or auth connection is named after the **platform that uses it**, never after you, your company, the AIOS or a vendor default: `Claude Desktop` for every key, whether it goes in your local key file, a CLI or a connector; only a cloud scheduled task's network secret is named after that scheduled task. If a key has the wrong name, rename it in the vendor's dashboard, or make a new one with the right name, swap it in and expire the old one. This table records names only, never values.
 
 | Tool | Key name | Used by | Created | Status |
 |---|---|---|---|---|

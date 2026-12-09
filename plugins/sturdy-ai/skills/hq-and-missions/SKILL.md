@@ -23,7 +23,7 @@ Works in the Claude desktop app (Code tab), where Claude can start and rename se
 - Mission (and any standalone chat): `🎯 Mission · <task> · <company>`, e.g. `🎯 Mission · Invoice · Acme`. Task is 1 to 3 short words. Company is the shortest name the owner recognises, "Personal" for their own life.
 - Icon first so the role shows at a glance. The sidebar cuts around 25 characters; the company may be cut. That is accepted.
 - A Mission that starts its own first Mission becomes an HQ: rename it straight away.
-- Scheduled routine runs are not Missions: leave their names alone.
+- Scheduled task runs are not Missions: leave their names alone.
 
 ## Sidebar sections
 
