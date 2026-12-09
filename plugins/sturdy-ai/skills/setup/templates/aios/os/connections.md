@@ -1,22 +1,22 @@
 # Connections
 
-> **Routing rule (read first).** Use the first route. If it fails, say which route failed and use the next. Reads may switch after telling the user. Anything that sends, posts, spends, deletes or changes asks "OK?" before a second route. Email is drafts only. Never read a key file.
+> **Routing rule (read first).** Check where you are running (Mac or cloud): the **Cloud** column says which routes work in a cloud thread or scheduled task. Use the first route that works there. If it fails, say which route failed and use the next. Reads may switch after telling the user. Anything that sends, posts, spends, deletes or changes asks "OK?" before a second route. Email is drafts only. Never read a key file.
 
 Registry of every system your AIOS can reach. Filled by `/sturdy-ai:setup` from your answers; expanded as you wire new tools with `/sturdy-ai:connect`. `/sturdy-ai:audit` checks this file for domain coverage and freshness.
 
 Every route a tool offers gets connected, so the next one is ready when the first fails. Routes are **MCP** (chat and one-offs), **CLI** (control and repeat jobs), **API** (anything that runs with nobody there; a script saved in the repo). API keys are pasted **by you, only into your gitignored local key file** (`.env`). This file records *that* a route works, never the key.
 
-| Job | Route 1 | Route 2 | Route 3 | Status | Account |
-|---|---|---|---|---|---|
-| Revenue / financials | _not yet chosen_ | | | not connected | |
-| Customer interactions | _not yet chosen_ | | | not connected | |
-| Calendar | _not yet chosen_ | | | not connected | |
-| Communication | _not yet chosen_ | | | not connected | |
-| Project / task tracking | _not yet chosen_ | | | not connected | |
-| Meeting intelligence | _not yet chosen_ | | | not connected | |
-| Knowledge / files | _not yet chosen_ | | | not connected | |
+| Job | Tool | Route 1 | Route 2 | Route 3 | Cloud | Status | Account |
+|---|---|---|---|---|---|---|---|
+| Revenue / financials | _not yet chosen_ | | | | | not connected | |
+| Customer interactions | _not yet chosen_ | | | | | not connected | |
+| Calendar | _not yet chosen_ | | | | | not connected | |
+| Communication | _not yet chosen_ | | | | | not connected | |
+| Project / task tracking | _not yet chosen_ | | | | | not connected | |
+| Meeting intelligence | _not yet chosen_ | | | | | not connected | |
+| Knowledge / files | _not yet chosen_ | | | | | not connected | |
 
-**Account** is `yes`, `created <date>` or `skipped` (asked before connecting; never created for you). **Status** is `not connected`, `✓ <date>` (every listed route verified with a read-only call) or `partial: <which route fails>`. An MCP route works only once the connector is added on claude.ai **and** in Claude Desktop (Plugins → Connectors): the browser one does not carry over to the app. Write each route as `mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`, `cli:<command>` or `api:<script>`, and leave a cell empty if the tool has no such route.
+**Account** is `yes`, `created <date>` or `skipped` (asked before connecting; never created for you). **Status** is `not connected`, `✓ <date>` (every listed route verified with a read-only call) or `partial: <which route fails>`. An MCP route works only once the connector is added on claude.ai **and** in Claude Desktop (Plugins → Connectors): the browser one does not carry over to the app. Write each route as `mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`, `cli:<command>` or `api:<script>`, and write `none` if the tool has no such route. **Cloud** lists the routes that work in this repo's cloud environment (`mcp`, `cli`, `api` or `none`). A tool another repo's account owns is one row: `uses <repo>'s account`.
 
 **This registry is tool-agnostic: it mirrors *your* stack, whatever it is.** If you already run Asana, Xero, HubSpot and so on, wire those. Greenfield and want a steer? See `references/recommended-stack.md` for tools Sturdy Ai knows best: a starting point, never a requirement.
 
