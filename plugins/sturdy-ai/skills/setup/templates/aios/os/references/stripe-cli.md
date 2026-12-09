@@ -14,7 +14,7 @@ Stripe moves real money. The AIOS treats it accordingly.
 
 1. **READ-ONLY by default.** The AIOS may `list`, `retrieve`, `get`, `listen`, `trigger`, and `logs tail`. It may **NOT** create charges, capture/refund payments, move money, modify customers/subscriptions, or run any mutating call — **unless a human explicitly asks for that specific action in that moment.** No standing permission to mutate.
 2. **NEVER touch live money autonomously.** No charge, refund, payout, transfer, subscription change, or any `sk_live` write happens without an explicit, in-the-moment human action. Automations never do this. Full stop.
-3. **Test mode for all automation.** Any routine, scheduled task, or unattended script uses **test-mode keys (`sk_test_…`) only.** Live keys are for deliberate, supervised human runs.
+3. **Test mode for all automation.** Any scheduled task or unattended script uses **test-mode keys (`sk_test_…`) only.** Live keys are for deliberate, supervised human runs.
 4. **When in doubt, stop and ask.** If a request is ambiguous about test vs live, or read vs write, ask before running anything.
 
 These rules override convenience. A wrong write here costs real money or real customer trust.

@@ -6,7 +6,7 @@ Official docs: <https://www.canva.dev/docs/connect/>
 
 > **Why API, not CLI, here:** Canva *does* ship an official CLI (`@canva/cli`), but it only **builds Canva apps** — it can't generate, autofill, or export designs. For design automation (what we actually use), the Connect REST API is the correct mechanism. (Same pattern as Monday's `mapps` CLI: app-dev only, so the data work goes through the API.)
 >
-> **Why API over MCP:** the REST API is portable — it ships into any client build, scheduled routine, or Make.com scenario without depending on the desktop connector. A **Canva MCP is also connected** to this AIOS and is quicker to wire for your own live work — use the MCP for ad-hoc desktop tasks; teach/ship this doc for low-context, reproducible client automations.
+> **Why API over MCP:** the REST API is portable — it ships into any client build, scheduled task, or Make.com scenario without depending on the desktop connector. A **Canva MCP is also connected** to this AIOS and is quicker to wire for your own live work — use the MCP for ad-hoc desktop tasks; teach/ship this doc for low-context, reproducible client automations.
 
 ---
 

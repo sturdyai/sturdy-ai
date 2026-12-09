@@ -40,7 +40,7 @@ GITHUB_TOKEN=    # also honoured (e.g. inside GitHub Actions, auto-injected)
 GH_HOST=         # default host for commands (e.g. github.com or an Enterprise host)
 GH_REPO=         # default OWNER/REPO so you can skip --repo on every call
 ```
-When `GH_TOKEN`/`GITHUB_TOKEN` is set, `gh` uses it and ignores the keyring — the way to run head-less in a routine.
+When `GH_TOKEN`/`GITHUB_TOKEN` is set, `gh` uses it and ignores the keyring — the way to run head-less in a scheduled task.
 
 ---
 
@@ -51,7 +51,7 @@ When `GH_TOKEN`/`GITHUB_TOKEN` is set, `gh` uses it and ignores the keyring — 
 - Core nouns: **`repo`**, **`pr`**, **`issue`**, **`run`** (Actions), **`release`**, **`gist`**, **`auth`**, plus the raw **`api`** escape hatch.
 - Most commands infer the **current repository** from the directory's git remote — so inside a clone you rarely pass `--repo`. Outside one, add `-R OWNER/REPO` (or `--repo`).
 - `--web` / `-w` opens the relevant page in a browser instead of printing.
-- `--json <fields>` returns machine-readable JSON; pair with `--jq` to filter or `--template` to format. This is how a routine consumes output token-lean.
+- `--json <fields>` returns machine-readable JSON; pair with `--jq` to filter or `--template` to format. This is how a scheduled task consumes output token-lean.
 - `gh <command> --help` lists every verified flag — trust it over memory.
 
 ---
@@ -169,7 +169,7 @@ gh api graphql -F owner='{owner}' -F name='{repo}' -f query='
 
 - **`-f` vs `-F` in `gh api`:** `-f` sends every value as a **string**; `-F` infers type (numbers, booleans, `null`) and supports `@filename` to read a file and `placeholder` substitution. Send a number as a number with `-F`, or the API may 422.
 - **Placeholders only fill inside a repo.** `{owner}`/`{repo}`/`{branch}` resolve from the current git remote. Outside a clone they stay literal and the call 404s — pass `-R OWNER/REPO` or write the path out in full.
-- **`GH_TOKEN` overrides the keyring.** If a routine behaves as the wrong identity, an env var is set somewhere — `gh auth status` shows which token is active.
+- **`GH_TOKEN` overrides the keyring.** If a scheduled task behaves as the wrong identity, an env var is set somewhere — `gh auth status` shows which token is active.
 - **`--json` needs an explicit field list.** `gh pr list --json` errors without fields; run `gh pr list --json 2>&1` or check `--help` to see the available field names, then ask for only those.
 - **Default-repo inference can surprise you** when a directory has multiple remotes or a fork. Set `gh repo set-default` once, or pass `-R` to be explicit in scripts.
 - **`gh run watch` needs a classic token / OAuth**, not a fine-grained PAT (per the manual). Use `gh run view` polling if you're on a fine-grained token.

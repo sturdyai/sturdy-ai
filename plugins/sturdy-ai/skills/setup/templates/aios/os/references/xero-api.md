@@ -139,7 +139,7 @@ curl -X POST https://identity.xero.com/connect/token \
   -d "grant_type=refresh_token" \
   -d "refresh_token=$REFRESH_TOKEN"
 ```
-**Refresh token rotation:** the refresh response returns a **new** `refresh_token` — persist it and discard the old one, or the next refresh fails. An unused refresh token expires after 60 days. This is the #1 silent-death cause for long-running routines. *(Token lifetimes — 30 min / 60 days — and the `offline_access` requirement are confirmed verbatim in the official auth-flow doc; the "new refresh token each rotation" behaviour is Xero's documented refresh-flow behaviour — confirm the exact wording in the official auth-flow / refresh-token doc when you wire it.)*
+**Refresh token rotation:** the refresh response returns a **new** `refresh_token` — persist it and discard the old one, or the next refresh fails. An unused refresh token expires after 60 days. This is the #1 silent-death cause for long-running scheduled tasks. *(Token lifetimes — 30 min / 60 days — and the `offline_access` requirement are confirmed verbatim in the official auth-flow doc; the "new refresh token each rotation" behaviour is Xero's documented refresh-flow behaviour — confirm the exact wording in the official auth-flow / refresh-token doc when you wire it.)*
 
 ---
 
