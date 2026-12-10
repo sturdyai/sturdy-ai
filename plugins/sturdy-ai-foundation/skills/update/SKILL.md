@@ -8,7 +8,7 @@ description: Use on "update the plugin", "update sturdy-ai-foundation", "get the
 The logic (skills, hooks, agents) lives in the plugin. Your CLAUDE.md, settings and brains are yours and are never touched by an update.
 
 1. Show what is installed: `claude plugin list` (look for `sturdy-ai-foundation@sturdyai`, its version and status).
-   **Old ID:** if it shows `sturdy-ai@sturdyai` instead (the Foundation's ID before 10 Dec 2026), move to the new one: `claude plugin uninstall sturdy-ai@sturdyai`, then `claude plugin install sturdy-ai-foundation@sturdyai`, and in `.claude/settings.json` rename the `enabledPlugins` key `sturdy-ai@sturdyai` to `sturdy-ai-foundation@sturdyai` (ask first: it is a settings change). Commands change from `/sturdy-ai:<skill>` to `/sturdy-ai-foundation:<skill>`.
+   **Old ID:** `sturdy-ai@sturdyai` is the Foundation's ID before 10 Dec 2026. The marketplace's `renames` map moves it to `sturdy-ai-foundation@sturdyai` by itself (settings keys included) once the catalogue refreshes; if the old ID still shows after `claude plugin marketplace update sturdyai` and `/reload-plugins`, uninstall it and install `sturdy-ai-foundation@sturdyai`. Commands change from `/sturdy-ai:<skill>` to `/sturdy-ai-foundation:<skill>`.
 2. Refresh the catalogue and update:
    ```bash
    claude plugin marketplace update sturdyai
