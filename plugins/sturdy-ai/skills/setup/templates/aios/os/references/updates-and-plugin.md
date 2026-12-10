@@ -11,7 +11,7 @@ Sturdy Ai has **no access to your repos**. The plugin is the same for every clie
 
 ## Channel: stable
 
-You install from the **stable** channel (`#stable`, and `"ref": "stable"` in your settings). Sturdy Ai changes and tests the plugin on a separate branch first; only a tested release reaches stable, so an update never lands half-finished.
+You install from the **stable** channel: the `sturdyai` marketplace pins every plugin to Sturdy Ai's tested `stable` branch (your settings also carry `"ref": "stable"`). Sturdy Ai changes and tests the plugin on a separate test channel first; only a tested release reaches stable, so an update never lands half-finished.
 
 ## Auto-update
 
