@@ -55,8 +55,10 @@ The same marketplace, two branches, exactly as in [Anthropic's release-channel g
 
 | Channel | Add it with | Marketplace name | Install as | For |
 |---|---|---|---|---|
-| **Stable** | `sturdyai/sturdy-ai#stable` | `sturdyai-stable` | `<plugin>@sturdyai-stable` | Everyone. Tested releases only. |
-| **Latest** | `sturdyai/sturdy-ai#latest` | `sturdyai-latest` | `<plugin>@sturdyai-latest` | Trying work in progress before it is released. Can break. |
+| **Stable** | `sturdyai/sturdy-ai#stable` (claude.ai: plain `sturdyai/sturdy-ai`) | `sturdyai-stable` | `<plugin>@sturdyai-stable` | Everyone. Tested releases only. |
+| **Latest** | `sturdyai/sturdy-ai#latest` (Claude Code only) | `sturdyai-latest` | `<plugin>@sturdyai-latest` | Trying work in progress before it is released. Can break. |
+
+The claude.ai box takes no `#ref`, so there it is always the plain repo name, which gives stable.
 
 Pick one. To switch, remove the one you have (`claude plugin marketplace remove sturdyai-stable`), add the other, and install your plugins again from it. Packs still in development (Self-storage, Chalet host and Teacher today) are on latest only.
 
@@ -97,7 +99,7 @@ claude plugin marketplace add sturdyai/sturdy-ai-partner
 claude plugin install sturdy-ai-partner@sturdyai-partner-stable
 ```
 
-**claude.ai:** Customize › Plugins › Add marketplace › `sturdyai/sturdy-ai-partner` (connect GitHub when asked), then install Sturdy Ai · Partner from it. Keep Foundation and Business from this marketplace.
+**claude.ai:** Customize › Plugins › Add marketplace › the plain `sturdyai/sturdy-ai-partner`, no `#stable` (connect GitHub when asked), then install Sturdy Ai · Partner from it. Keep Foundation and Business from this marketplace.
 
 The beta channel works the same way: `sturdyai/sturdy-ai-partner#latest` gives `sturdyai-partner-latest`, which pairs with `sturdyai-latest`.
 
