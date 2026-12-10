@@ -142,7 +142,7 @@
         "path": "plugins/sturdy-ai-voice-agency",
         "ref": "main"
       },
-      "description": "Business add-on: voice-agent agencies: a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. Needs Business (installed with it).",
+      "description": "Business add-on: voice-agent agencies on the current ElevenLabs platform (MCP, CLI 1.17+, branches, tests, guardrails): a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. Needs Business (installed with it).",
       "category": "productivity",
       "tags": [
         "aios",
