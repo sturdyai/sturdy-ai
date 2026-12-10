@@ -13,7 +13,7 @@ A cloud session clones the attached repos from GitHub into a fresh Linux VM. Wha
 | Connectors added on claude.ai | `.mcp.json` servers |
 | The environment's setup script, its variables and its network secrets | Repo hooks in project threads: deny rules still apply, hooks may not run, so keep cloud connectors read or draft scoped |
 
-So: add the `sturdy-ai-foundation` plugin to your claude.ai account once, and every cloud session and scheduled task gets the shared skills.
+So: add the marketplace on claude.ai once (Add marketplace › the plain `sturdyai/sturdy-ai`: the box rejects `#stable`, and the plain name is the stable channel), install `sturdy-ai-foundation` from it, and every cloud session and scheduled task gets the shared skills.
 
 ## Setup, once per repo
 

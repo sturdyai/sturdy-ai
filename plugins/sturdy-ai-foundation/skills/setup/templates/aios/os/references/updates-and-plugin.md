@@ -13,6 +13,8 @@ Sturdy Ai has **no access to your repos**. The plugin is the same for every clie
 
 You install from the **stable** channel: `sturdyai/sturdy-ai#stable`, the marketplace named `sturdyai-stable` (your settings carry `"ref": "stable"`). Sturdy Ai changes and tests the plugins on the `latest` channel (`sturdyai/sturdy-ai#latest`, marketplace `sturdyai-latest`) first; only a tested release reaches stable, so an update never lands half-finished.
 
+On claude.ai (Customize › Plugins › Add marketplace) enter the plain `sturdyai/sturdy-ai`: the box rejects `#stable`, and `stable` is the default branch, so plain is the stable channel. Latest is Claude Code only.
+
 ## Auto-update
 
 Setup switches it on for you: your `.claude/settings.json` marks the `sturdyai-stable` marketplace with `"autoUpdate": true`. (Third-party marketplaces are off by default; that setting turns it on without any menu.)

@@ -8,7 +8,7 @@ description: Use on "update the plugin", "update sturdy-ai-foundation", "get the
 The logic (skills, hooks, agents) lives in the plugin. Your CLAUDE.md, settings and brains are yours and are never touched by an update.
 
 1. Show what is installed: `claude plugin list` (look for `sturdy-ai-foundation@sturdyai-stable`, its version and status).
-   **Old marketplace:** anything ending `@sturdyai` (no `-stable`) is from before 10 Dec 2026, when the channels became `sturdyai/sturdy-ai#stable` (`sturdyai-stable`) and `#latest` (`sturdyai-latest`). Switch once (ask first): `claude plugin marketplace remove sturdyai`, `claude plugin marketplace add sturdyai/sturdy-ai#stable`, then install each plugin again as `<plugin>@sturdyai-stable` and update the keys in `.claude/settings.json` to match. The Foundation was also called `sturdy-ai` before then: install `sturdy-ai-foundation`. Commands are `/sturdy-ai-foundation:<skill>`.
+   **Old marketplace:** anything ending `@sturdyai` (no `-stable`) is from before 10 Dec 2026, when the channels became `sturdyai/sturdy-ai#stable` (`sturdyai-stable`) and `#latest` (`sturdyai-latest`). Switch once (ask first): `claude plugin marketplace remove sturdyai`, `claude plugin marketplace add sturdyai/sturdy-ai#stable`, then install each plugin again as `<plugin>@sturdyai-stable` and update the keys in `.claude/settings.json` to match. The Foundation was also called `sturdy-ai` before then: install `sturdy-ai-foundation`. Commands are `/sturdy-ai-foundation:<skill>`. On claude.ai the marketplace is re-added as the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; stable is the default branch).
 2. Refresh the catalogue and update:
    ```bash
    claude plugin marketplace update sturdyai-stable
