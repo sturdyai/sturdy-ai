@@ -373,6 +373,21 @@
         "voice-agent",
         "agency"
       ]
+    },
+    {
+      "name": "sturdy-ai-partner",
+      "description": "Business add-on: AI and automation partners. Run a client journey of Identify, Develop and Adopt with an audit, a blueprint and an adopt guide. Licensed partners only: the code is in a private repository, so it installs only with access (Partner Agreement, team@sturdyai.uk). Needs Business (installed with it).",
+      "category": "productivity",
+      "tags": [
+        "aios",
+        "ai-partner"
+      ],
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/sturdyai/sturdy-ai-partner-marketplace.git",
+        "path": "plugins/sturdy-ai-partner",
+        "ref": "stable"
+      }
     }
   ],
   "renames": {

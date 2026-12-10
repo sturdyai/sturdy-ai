@@ -15,7 +15,7 @@ flowchart TB
   F --> W["Sturdy Ai · Work"]
   F --> P["Sturdy Ai · Personal"]
   B --> B1["Artist · Self-storage · Chauffeur<br/>Charity · Salon · Legal · Creator · Voice agency"]
-  B --> PA["Partner<br/>(private marketplace)"]
+  B --> PA["Partner<br/>(licensed, private code)"]
   W --> W1["Teacher · Chalet host · Sales<br/>Healthcare · Office and admin"]
   P --> P1["Job seeker · Fitness · Moving home<br/>Parent · Carer · Student"]
 ```
@@ -95,7 +95,7 @@ claude plugin install sturdy-ai-salon@sturdyai --scope project
 
 ### Partner add-on (private)
 
-**Sturdy Ai · Partner** is for AI and automation partners who run the client journey (Identify, Develop, Adopt). It lives in a separate private marketplace, [sturdyai/sturdy-ai-partner-marketplace](https://github.com/sturdyai/sturdy-ai-partner-marketplace), and needs a partner licence. Ask team@sturdyai.uk.
+**Sturdy Ai · Partner** is for AI and automation partners who run the client journey (Identify, Develop, Adopt). It is listed in this marketplace (`sturdy-ai-partner@sturdyai`), but its code lives in the private [sturdyai/sturdy-ai-partner-marketplace](https://github.com/sturdyai/sturdy-ai-partner-marketplace), so it installs only for licensed partners with access to that repository; anyone else gets a refused download. Ask team@sturdyai.uk.
 
 ## Updates
 
@@ -115,6 +115,7 @@ IDs are `sturdy-ai-<word>`; display names are "Sturdy Ai · <Word>"; an add-on's
 ## Maintainers
 
 - Two channels, Anthropic's [release-channel pattern](https://code.claude.com/docs/en/plugins/host-marketplace#run-release-channels): the root catalog (`sturdyai`) pins every plugin to the `stable` branch and is what clients add; `channels/latest/` (`sturdyai-latest`) pins the same plugins to `main` for our own testing (`claude plugin marketplace add ./channels/latest` from a clone). Never push to `stable` by hand: `plugin-release.sh promote` moves it after the test gate.
+- Plugins whose code is private (Partner) are listed here with a `git-subdir` source pointing at their private repo, pinned to that repo's `stable` (root catalog) or `main` (latest). Promote moves that repo's `stable` too. Without access the install is refused cleanly (tested 10 Dec 2026).
 - Renaming a plugin: never just change `name`. Add the old → new pair to the `renames` map in both catalogs (append-only), so existing installs migrate themselves ([Anthropic: rename or remove a plugin](https://code.claude.com/docs/en/plugins/host-marketplace#rename-or-remove-a-plugin)). `sturdy-ai` → `sturdy-ai-foundation` on 10 Dec 2026.
 - A new pack goes into the latest catalog first, and into the root catalog in the PR that releases it (clients read the root catalog from `main`, so it must never list a pack `stable` doesn't have yet).
 - Bump `version` in a plugin's `plugin.json` on every change, or installs stay on the cached copy.
