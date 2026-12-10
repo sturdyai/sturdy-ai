@@ -2,6 +2,15 @@
 
 Two rules sit under every Sturdy Ai AIOS. Claude follows them whenever a tool, account or login comes up, and setup reads them to you once.
 
+## 0. Before setup: get your accounts ready
+
+Do these first. Everything else depends on them. Checklist page with ticks: https://claude.ai/artifact/5mpphhC8UXRvwXuZQNXKZD ("Get your accounts ready · Sturdy Ai").
+
+1. **One work Google account per person** on the company's own domain (Google Workspace: Directory → Users), never a shared login. A shared address like `hello@` or `info@` becomes a **Google Group** (Directory → Groups) that delivers to everyone who needs it; nobody signs in to it.
+2. **A Claude account on each person's work email**, on their own paid plan. Claude can't change an account's email address later, so anyone signed up with a personal or shared address starts a fresh account (export the old one's data first, then cancel its plan).
+3. **A Chrome profile for the business**, signed in with the work Google account, with Claude in Chrome added in that profile, so Claude can work in the browser without touching personal tabs.
+4. **Plugins:** in the Claude app, Customize → Plugins → Add marketplace → the plain `sturdyai/sturdy-ai` with **Sync automatically** on. Claude Code uses `sturdyai/sturdy-ai#stable` (setup handles it).
+
 ## 1. One account per business, and per person
 
 **Each business gets its own account on every platform, and so does your personal life.** That covers Google Workspace (or Microsoft 365), Cloudflare, ElevenLabs, Stripe, the domain registrar, the CRM and everything else. A second business means a second set of accounts, even on a platform you already use.
