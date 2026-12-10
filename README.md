@@ -2,7 +2,7 @@
 
 # Sturdy Ai marketplace
 
-Claude Code plugins from [Sturdy Ai](https://sturdyai.uk), an AI and automation partner for businesses. **22 plugins, 103 skills.** You install the Foundation once, add the Areas of life you live in (business, work, personal), then one add-on for your sector, job or situation.
+Claude Code plugins from [Sturdy Ai](https://sturdyai.uk), an AI and automation partner for businesses. **10 plugins (Partner included), 55 public skills.** You install the Foundation once, add the Areas of life you live in (business, work, personal), then one add-on for your sector, job or situation.
 
 > **Licence, short version:** use it free in your own business or your own life. Don't sell it, rebrand it, or use it to compete with us. Source-available under PolyForm Shield 1.0.0; licence pending solicitor review. See [Licence](#licence-in-plain-english).
 
@@ -14,10 +14,9 @@ flowchart TB
   F --> B["Sturdy Ai · Business"]
   F --> W["Sturdy Ai · Work"]
   F --> P["Sturdy Ai · Personal"]
-  B --> B1["Artist · Self-storage · Chauffeur<br/>Charity · Salon · Legal · Creator · Voice agency"]
+  B --> B1["Artist · Self-storage · Voice agency"]
   B --> PA["Partner<br/>(licensed, private code)"]
-  W --> W1["Teacher · Chalet host · Sales<br/>Healthcare · Office and admin"]
-  P --> P1["Job seeker · Fitness · Moving home<br/>Parent · Carer · Student"]
+  W --> W1["Teacher · Chalet host"]
 ```
 
 Every plugin depends on the one above it, and installing an add-on brings the layers below with it. Packs stack: you can run all three Areas at once, with one add-on on top of each.
@@ -45,7 +44,7 @@ Then say **"run setup"**: the wizard creates your repositories in your own GitHu
 
 ```bash
 claude plugin install sturdy-ai-business@sturdyai --scope project
-claude plugin install sturdy-ai-salon@sturdyai --scope project
+claude plugin install sturdy-ai-self-storage@sturdyai --scope project
 ```
 
 ## What is in it
@@ -64,11 +63,6 @@ claude plugin install sturdy-ai-salon@sturdyai --scope project
 | Plugin | ID | Skills | For |
 |---|---|---|---|
 | [Sturdy Ai · Artist](plugins/sturdy-ai-artist) | `sturdy-ai-artist` | 6 | work pages with NFC tags, a photo finder, social posts that never alter the work, collector replies and a studio interview. |
-| [Sturdy Ai · Charity](plugins/sturdy-ai-charity) | `sturdy-ai-charity` | 4 | small charities and community groups: grant application drafts, funder updates, volunteer messages and trustee papers, with beneficiary data kept out. |
-| [Sturdy Ai · Chauffeur](plugins/sturdy-ai-chauffeur) | `sturdy-ai-chauffeur` | 3 | chauffeur and private-hire operators: quote replies, driver job briefs and VIP preference notes on top of your booking and dispatch software. |
-| [Sturdy Ai · Creator](plugins/sturdy-ai-creator) | `sturdy-ai-creator` | 4 | creators and solo media businesses: a content calendar, post batches from ideas, sponsor pitches and audience replies in your own voice. |
-| [Sturdy Ai · Legal](plugins/sturdy-ai-legal) | `sturdy-ai-legal` | 3 | small law firms and legal practitioners: attendance notes, plain-English client updates and time-entry narratives, with a confidentiality guard. |
-| [Sturdy Ai · Salon](plugins/sturdy-ai-salon) | `sturdy-ai-salon` | 4 | hair, beauty and wellness salons: enquiry replies, aftercare messages, rebooking nudges and review replies on top of your booking software. |
 | [Sturdy Ai · Self-storage](plugins/sturdy-ai-self-storage) | `sturdy-ai-self-storage` | 3 | self-storage operators: enquiry replies, rate reviews and friendly rent nudges on top of your own storage software. |
 | [Sturdy Ai · Voice agency](plugins/sturdy-ai-voice-agency) | `sturdy-ai-voice-agency` | 5 | voice-agent agencies: a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. |
 
@@ -77,21 +71,7 @@ claude plugin install sturdy-ai-salon@sturdyai --scope project
 | Plugin | ID | Skills | For |
 |---|---|---|---|
 | [Sturdy Ai · Chalet host](plugins/sturdy-ai-chalet-host) | `sturdy-ai-chalet-host` | 4 | seasonal chalet hosts: guest handover notes, a weekly menu and shopping plan, a local-only allergy sheet and an end-of-season CV pack. |
-| [Sturdy Ai · Healthcare](plugins/sturdy-ai-healthcare) | `sturdy-ai-healthcare` | 4 | nurses, therapists and other healthcare workers: a CPD log, anonymised reflective accounts and revalidation evidence, with a patient-data guard. |
-| [Sturdy Ai · Office and admin](plugins/sturdy-ai-office) | `sturdy-ai-office` | 4 | office managers, PAs and administrators: meeting minutes, procedure write-ups, travel plans and weekly admin reports, worked in the chat and not store |
-| [Sturdy Ai · Sales](plugins/sturdy-ai-sales) | `sturdy-ai-sales` | 4 | salespeople: your own quota tracker, call preparation from public information, an objection bank and win stories, with customer data kept out. |
 | [Sturdy Ai · Teacher](plugins/sturdy-ai-teacher) | `sturdy-ai-teacher` | 3 | teachers: term planning, parent emails and a report-comment bank, with pupil data kept out. Wins log feeds it. |
-
-### Personal add-ons (by life situation)
-
-| Plugin | ID | Skills | For |
-|---|---|---|---|
-| [Sturdy Ai · Carer](plugins/sturdy-ai-carer) | `sturdy-ai-carer` | 4 | people caring for a family member or friend: a care log kept local, appointment preparation, a support and benefits check and respite planning. |
-| [Sturdy Ai · Fitness](plugins/sturdy-ai-fitness) | `sturdy-ai-fitness` | 4 | people training for health or performance: a baseline, a progressive programme, recovery checks and weekly reviews from your own data. |
-| [Sturdy Ai · Job seeker](plugins/sturdy-ai-jobseeker) | `sturdy-ai-jobseeker` | 4 | people looking for work: check a job ad against your own criteria, track applications, prepare for interviews and plan your search week. |
-| [Sturdy Ai · Moving home](plugins/sturdy-ai-moving) | `sturdy-ai-moving` | 3 | people moving house: a week-by-week timeline, a change-of-address list and a room-by-room inventory. |
-| [Sturdy Ai · Parent](plugins/sturdy-ai-parent) | `sturdy-ai-parent` | 4 | parents and guardians: a family week plan, school admin tracker, children's health notes kept local, and party planning. |
-| [Sturdy Ai · Student](plugins/sturdy-ai-student) | `sturdy-ai-student` | 4 | students: a study planner, revision quizzes, essay structure coaching that keeps your own work yours, and a deadline tracker. |
 
 ### Partner add-on (private)
 
@@ -116,6 +96,7 @@ IDs are `sturdy-ai-<word>`; display names are "Sturdy Ai · <Word>"; an add-on's
 
 - Two channels, Anthropic's [release-channel pattern](https://code.claude.com/docs/en/plugins/host-marketplace#run-release-channels): the root catalog (`sturdyai`) pins every plugin to the `stable` branch and is what clients add; `channels/latest/` (`sturdyai-latest`) pins the same plugins to `main` for our own testing (`claude plugin marketplace add ./channels/latest` from a clone). Never push to `stable` by hand: `plugin-release.sh promote` moves it after the test gate.
 - Plugins whose code is private (Partner) are listed here with a `git-subdir` source pointing at their private repo, pinned to that repo's `stable` (root catalog) or `main` (latest). Promote moves that repo's `stable` too. Without access the install is refused cleanly (tested 10 Dec 2026).
+- Removing a plugin: delete its entry and add `"<name>": null` to `renames` (append-only). `forceRemoveDeletedPlugins: true` uninstalls it from users' machines on their next session ([Anthropic](https://code.claude.com/docs/en/plugins/host-marketplace#uninstall-removed-plugins-from-users-machines)). 14 speculative add-ons were removed this way on 10 Dec 2026 (code in git history).
 - Renaming a plugin: never just change `name`. Add the old → new pair to the `renames` map in both catalogs (append-only), so existing installs migrate themselves ([Anthropic: rename or remove a plugin](https://code.claude.com/docs/en/plugins/host-marketplace#rename-or-remove-a-plugin)). `sturdy-ai` → `sturdy-ai-foundation` on 10 Dec 2026.
 - A new pack goes into the latest catalog first, and into the root catalog in the PR that releases it (clients read the root catalog from `main`, so it must never list a pack `stable` doesn't have yet).
 - Bump `version` in a plugin's `plugin.json` on every change, or installs stay on the cached copy.
