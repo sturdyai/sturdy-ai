@@ -30,7 +30,7 @@ The required plugins above come with it. Then say **"run setup"** if you have no
 
 ## More
 
-Part of the [Sturdy Ai marketplace](../../README.md). Partners who run the client journey also use the private [Sturdy Ai · Partner marketplace](https://github.com/sturdyai/sturdy-ai-partner-marketplace) (private; ask team@sturdyai.uk for access).
+Part of the [Sturdy Ai marketplace](../../README.md). Partners who run the client journey also install Sturdy Ai · Partner (`sturdy-ai-partner@sturdyai`, same marketplace, licensed partners only; ask team@sturdyai.uk).
 
 ## Licence
 
