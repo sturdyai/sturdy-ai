@@ -87,54 +87,6 @@
       ]
     },
     {
-      "name": "sturdy-ai-self-storage",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-self-storage",
-        "ref": "stable"
-      },
-      "description": "Business add-on: self-storage operators: enquiry replies, rate reviews and friendly rent nudges on top of your own storage software. Needs Business (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "self-storage",
-        "storage"
-      ]
-    },
-    {
-      "name": "sturdy-ai-teacher",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-teacher",
-        "ref": "stable"
-      },
-      "description": "Work add-on: teachers: term planning, parent emails and a report-comment bank, with pupil data kept out. Wins log feeds it. Needs Work (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "teacher",
-        "teaching"
-      ]
-    },
-    {
-      "name": "sturdy-ai-chalet-host",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-chalet-host",
-        "ref": "stable"
-      },
-      "description": "Work add-on: seasonal chalet hosts: guest handover notes, a weekly menu and shopping plan, a local-only allergy sheet and an end-of-season CV pack. Needs Work (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "chalet",
-        "host"
-      ]
-    },
-    {
       "name": "sturdy-ai-voice-agency",
       "source": {
         "source": "git-subdir",
@@ -183,5 +135,5 @@
     "sturdy-ai-salon": null,
     "sturdy-ai-student": null
   },
-  "forceRemoveDeletedPlugins": true
+  "forceRemoveDeletedPlugins": false
 }

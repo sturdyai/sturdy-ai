@@ -37,6 +37,10 @@ for pj in sorted(glob.glob(os.path.join(root, "plugins/*/.claude-plugin/plugin.j
 mk = json.load(open(os.path.join(root, ".claude-plugin/marketplace.json")))
 # Entries whose code lives in another (private) repo, such as Partner, have no folder here.
 external = {p["name"] for p in mk["plugins"] if isinstance(p.get("source"), dict) and not str(p["source"].get("url", "")).rstrip("/").removesuffix(".git").endswith("sturdyai/sturdy-ai")}
+# The test channel (channels/latest) lists every pack; the stable root catalog may hold back work in progress.
+lp = os.path.join(root, "channels/latest/.claude-plugin/marketplace.json")
+if os.path.exists(lp): mk["plugins"] = mk["plugins"] + [p for p in json.load(open(lp))["plugins"] if p["name"] not in {q["name"] for q in mk["plugins"]}]
+external = {p["name"] for p in mk["plugins"] if isinstance(p.get("source"), dict) and not str(p["source"].get("url", "")).rstrip("/").removesuffix(".git").endswith("sturdyai/sturdy-ai")}
 listed = {p["name"] for p in mk["plugins"]} - external
 for n in plugins:
     if n not in listed: err(f"{n}: not listed in marketplace.json")
