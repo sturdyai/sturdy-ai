@@ -7,13 +7,13 @@ Your AIOS has two parts. Keep them apart in your head:
 | **Logic**: skills, guard hooks, reviewer agents, the setup wizard | The `sturdy-ai-foundation` Claude Code plugin (marketplace `sturdyai-stable`) | Sturdy Ai | Automatic, once auto-update is on |
 | **Yours**: CLAUDE.md, settings, `os/` notes, every brain | Your own GitHub repos | You and your Claude | Never touched by an update |
 
-Sturdy Ai has **no access to your repos**. The plugin is the same for every client and holds no data of yours.
+Sturdy Ai has **no access to your repos**, your GitHub org or your personal AIOS. The plugin is the same for every client and holds no data of yours.
 
 ## Channel: stable
 
 You install from the **stable** channel: `sturdyai/sturdy-ai#stable`, the marketplace named `sturdyai-stable` (your settings carry `"ref": "stable"`). Sturdy Ai changes and tests the plugins on the `latest` channel (`sturdyai/sturdy-ai#latest`, marketplace `sturdyai-latest`) first; only a tested release reaches stable, so an update never lands half-finished.
 
-On claude.ai (Customize › Plugins › Add marketplace) enter the plain `sturdyai/sturdy-ai`: the box rejects `#stable`, and `stable` is the default branch, so plain is the stable channel. Latest is Claude Code only.
+On claude.ai (Customize › Plugins › Add marketplace) enter the plain `sturdyai/sturdy-ai`: the box rejects `#stable`, and `stable` is the default branch, so plain is the stable channel. In that same Add marketplace dialog, leave **Sync automatically** on: that is auto-update for cloud sessions. Latest is Claude Code only.
 
 ## Auto-update
 
@@ -23,6 +23,10 @@ Setup switches it on for you: your `.claude/settings.json` marks the `sturdyai-s
 - The marketplace is public, so the background check needs no login. `gh auth setup-git` is still worth running once, so git never stops to prompt. Never put a token in a file.
 - If you ever need to switch it by hand: `/plugin` → **Marketplaces** → `sturdyai-stable` → **Enable auto-update**.
 - Without a GitHub SSH key, add `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to `~/.zshrc`.
+
+## Weekly AIOS check
+
+Auto-update handles the plugins; this is maintenance. A cloud scheduled task in each AIOS repo (Monday 07:00, made during setup) confirms auto-update is still on, runs the setup checks and the audit against the current Sturdy Ai standard, fixes structural drift itself (settings, missing standard files, plugin-owned reference docs) and writes what it did to `os/maintenance-log.md`. It never edits your brains or `CLAUDE.md`; drift there is listed as a suggestion. This is why Sturdy Ai never needs access to your repos.
 
 ## Update by hand
 
@@ -40,4 +44,4 @@ Then restart Claude Code, or run `/reload-plugins`.
 
 ## If something breaks after an update
 
-Run `claude plugin list` to see the installed version. Tell Sturdy Ai the version and what broke. Sturdy Ai can roll stable back to the last good release; then run the hand update above. You can also hold a version by asking Sturdy Ai to pin your marketplace to a tag.
+Run `claude plugin list` to see the installed version. Tell Sturdy Ai the version and what broke, with a shared session link or a screenshot (that is how support works: never by giving access to your repos). Sturdy Ai can roll stable back to the last good release; then run the hand update above. You can also hold a version by asking Sturdy Ai to pin your marketplace to a tag.

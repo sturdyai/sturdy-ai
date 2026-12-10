@@ -163,7 +163,7 @@ Skip if the owner said no in question F. Otherwise, with their yes, they invite 
 
 Only tools the owner actually uses and that belong to the business. The owner does the click (it is their account); you give the exact path, wait for "done", and never ask for a password or code. Then add one row each to **Partner access** in the company repo's `os/connections.md`: tool, role, date invited, accepted yes/no.
 
-**Never invite the partner to:** any of their AIOS repos (personal or company), their inbox, meeting notes, their Claude account or the bank. If a tool holds one of those, skip it and say why in one line.
+**Never invite the partner to:** any of their AIOS repos (personal or company), their GitHub org, their inbox, meeting notes, their Claude account or the bank. Their data stays theirs: updates arrive through the plugin, drift is fixed by the weekly AIOS check (Step 8), and support runs on shared session links and screenshots. If a tool holds one of those, skip it and say why in one line.
 
 ## Step 7: raw/ auto-sync (in-tray watcher)
 
@@ -184,10 +184,12 @@ The catch-up of each repo from GitHub happens separately, at each session start,
 
 The owner does the clicks (their account; creating a project may ask them to verify their device); you give the exact path and wait for "done". Follow `os/references/cloud-environment.md` in each repo:
 
-1. **Plugin in the cloud:** claude.ai/customize/plugins → Add marketplace → the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; `stable` is the default branch, so this gives `sturdyai-stable`) and the `sturdy-ai-foundation` plugin (plus any Area or add-on they installed). A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
+1. **Plugin in the cloud:** claude.ai/customize/plugins → Add marketplace → the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; `stable` is the default branch, so this gives `sturdyai-stable`) and the `sturdy-ai-foundation` plugin (plus any Area or add-on they installed). In the Add marketplace dialog, leave **Sync automatically** on, so cloud sessions get each release too. A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
 2. **One cloud environment per repo**, named after the area (`Personal`, the company name): paste that repo's `os/cloud-env/setup.sh` as the Setup script; secrets only under that repo's prefix, as variables or network secrets, never in the script.
 3. **One Claude project per repo**, named after the repo's area, with that repo attached and that environment selected. The personal project may also attach the company repos for cross-area work (a morning brief).
 4. Fill the project and environment names into the `FLEET_ROWS` table if they differ from the plan, in every repo, and push.
+5. **Weekly AIOS check, one cloud scheduled task per repo.** First look in the desktop app's **Scheduled** list: if a task named `Weekly AIOS check · <repo>` already exists, leave it and skip this step (never make a second). Otherwise create it (Scheduled → New task → **Cloud**, or `/schedule`), named `Weekly AIOS check · <repo>`: every Monday 07:00 their time, that repo attached, that repo's environment, the prompt from the repo's `os/ROUTINES.md` § "Weekly AIOS check". Ask them to press **Run now** once and check it writes a line to `os/maintenance-log.md`. This is how the AIOS stays on the current Sturdy Ai standard without Sturdy Ai ever having access.
+6. **Offer the Daily Brief (optional, never pushed).** Ask once: "Want a Daily Brief each weekday morning, made from your own email, calendar and news, with an optional spoken version?" On a yes, walk them through `os/ROUTINES.md` § 1 one step at a time, waiting for "done" after each (connectors on claude.ai are their clicks). On a no or "later", say they can ask "set up my daily brief" any time, and move on.
 
 Read them the one limit that matters: in cloud project threads repo hooks may not run, so cloud connectors stay read or draft scoped, and a "send an email" request must be refused before go-live (test it once).
 
