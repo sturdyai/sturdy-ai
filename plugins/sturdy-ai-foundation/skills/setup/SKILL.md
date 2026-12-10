@@ -5,7 +5,7 @@ description: Fresh-install wizard for a new Sturdy Ai AIOS. Use on "run setup", 
 
 # Setup: build a fresh AIOS (done with the owner, beside them)
 
-Outcome: a working AIOS in this folder, every repo created **in the owner's own GitHub accounts with their own `gh` login**, so Sturdy Ai has no access to any of it. Fresh installs only; there is no migrate mode (converting an old single-repo or repo-per-brain AIOS follows "Converting someone" in Sturdy Ai's structure guide, by hand with the owner).
+Outcome: a working AIOS in this folder, every repo created **in the owner's own GitHub accounts with their own `gh` login**, so Sturdy Ai has no access to any of it unless the owner opts in to one company-repo invite (question F, Step 6b). Fresh installs only; there is no migrate mode (converting an old single-repo or repo-per-brain AIOS follows "Converting someone" in Sturdy Ai's structure guide, by hand with the owner).
 
 **The shape you are building (Sturdy Ai standard since 9 Dec 2026)**
 
@@ -66,7 +66,7 @@ Then the **setup questions** (these are logistics, not intake):
 - **D. Reply style.** Short bullet answers, or fuller? (Default: short, bullets, plain English.)
 - **E. Repo names.** Confirm `<slug>-personal-aios` and each `<company>-aios` (company short name, kebab-case).
 
-- **F. Partner admin access.** "Do you want Sturdy Ai to help you run your business tools? If yes, you invite `team@sturdyai.uk` as an admin on each one (Step 6b); your passwords never change hands." Default yes with `team@sturdyai.uk`; they may give another email or say no (then skip Step 6b and set `PARTNER_EMAIL` to `none`).
+- **F. Partner admin access.** "Do you want Sturdy Ai to help you run your business tools? If yes, you invite `team@sturdyai.uk` as an admin on each one (Step 6b); your passwords never change hands." Default yes with `team@sturdyai.uk`; they may give another email or say no (then skip Step 6b and set `PARTNER_EMAIL` to `none`). Then, separately: "Should Sturdy Ai also have admin on your company AIOS repo, so we can fix and improve it for you? Your personal repo stays private either way." Default no; a yes sets `PARTNER_GITHUB` (default `joesturdy01`, Sturdy Ai's GitHub).
 
 Compute `slug` = their first name, lower-case kebab.
 
@@ -95,6 +95,7 @@ Write **one `answers-<repo>.json` per repo** (outside every repo: use the sessio
 | `AIOS_PATH` | per repo: absolute path of that repo's folder |
 | `PLIST_LABEL` | per repo: `uk.sturdyai.aios-raw-watch.<repo>` |
 | `PARTNER_EMAIL` | the partner's email for admin invites (question F). Default `team@sturdyai.uk` (Sturdy Ai). |
+| `PARTNER_GITHUB` | the partner's GitHub login for the company-repo invite (question F), or `none`. Default `none`; `joesturdy01` (Sturdy Ai) when the owner opts in. |
 
 Validate each before writing anything real: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/scaffold.py" aios answers-<repo>.json <repo> --check` must report no UNRESOLVED placeholders.
 
@@ -163,7 +164,9 @@ Skip if the owner said no in question F. Otherwise, with their yes, they invite 
 
 Only tools the owner actually uses and that belong to the business. The owner does the click (it is their account); you give the exact path, wait for "done", and never ask for a password or code. Then add one row each to **Partner access** in the company repo's `os/connections.md`: tool, role, date invited, accepted yes/no.
 
-**Never invite the partner to:** any of their AIOS repos (personal or company), their inbox, meeting notes, their Claude account or the bank. If a tool holds one of those, skip it and say why in one line.
+**Company AIOS repo (opt-in only).** If `PARTNER_GITHUB` is not `none`, invite it as an admin collaborator on each **company** repo, never the org as a whole: `gh api -X PUT repos/<org>/<company>-aios/collaborators/<PARTNER_GITHUB> -f permission=admin`. Confirm with `gh api repos/<org>/<company>-aios/invitations --jq '.[].invitee.login'`, add a **Partner access** row (GitHub, admin on `<company>-aios`, date, accepted no), and tell the owner they can remove it any time in the repo's Settings → Collaborators.
+
+**Never invite the partner to:** their personal AIOS repo, their inbox, meeting notes, their Claude account or the bank, even if asked during setup. If a tool holds one of those, skip it and say why in one line.
 
 ## Step 7: raw/ auto-sync (in-tray watcher)
 
