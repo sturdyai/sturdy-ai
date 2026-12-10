@@ -114,7 +114,8 @@ IDs are `sturdy-ai-<word>`; display names are "Sturdy Ai · <Word>"; an add-on's
 
 ## Maintainers
 
-- `main` is the test channel; `stable` is what clients install (`#stable`). Never push to `stable` by hand.
+- Two channels, Anthropic's [release-channel pattern](https://code.claude.com/docs/en/plugins/host-marketplace#run-release-channels): the root catalog (`sturdyai`) pins every plugin to the `stable` branch and is what clients add; `channels/latest/` (`sturdyai-latest`) pins the same plugins to `main` for our own testing (`claude plugin marketplace add ./channels/latest` from a clone). Never push to `stable` by hand: `plugin-release.sh promote` moves it after the test gate.
+- A new pack goes into the latest catalog first, and into the root catalog in the PR that releases it (clients read the root catalog from `main`, so it must never list a pack `stable` doesn't have yet).
 - Bump `version` in a plugin's `plugin.json` on every change, or installs stay on the cached copy.
 - Check before pushing: `claude plugin validate .`, `claude plugin validate plugins/<id>`, and `python3 plugins/sturdy-ai/skills/pack-builder/scripts/check-packs.py .`.
 - Security: see [SECURITY.md](SECURITY.md). Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md). Trademarks: see [TRADEMARKS.md](TRADEMARKS.md).

@@ -41,7 +41,7 @@ check "settings: marketplace on the stable channel" "python3 -c \"import json;d=
 check "settings: plugin enabled" "python3 -c \"import json;d=json.load(open('.claude/settings.json'));assert d['enabledPlugins']['sturdy-ai@sturdyai'] is True\""
 # Background updates never prompt: git must supply the GitHub login from its credential helper (gh auth setup-git).
 # This mimics that: prompts off, so it passes only if a stored credential is used. No token is read or printed.
-check "git can reach the private marketplace without prompting (background auto-update)" "GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/usr/bin/true git ls-remote --exit-code https://github.com/sturdyai/sturdy-ai.git refs/heads/stable"
+check "git can reach the marketplace without prompting (background auto-update)" "GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/usr/bin/true git ls-remote --exit-code https://github.com/sturdyai/sturdy-ai.git refs/heads/stable"
 
 # ── Git: the AIOS repo ──
 check "AIOS is a git repo with an origin" "git remote get-url origin"

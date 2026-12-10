@@ -25,7 +25,7 @@ Vertical add-ons live in the same marketplace and depend on this plugin: `sturdy
 ## Install and update
 
 ```bash
-claude plugin marketplace add sturdyai/sturdy-ai#stable
+claude plugin marketplace add sturdyai/sturdy-ai   # the stable channel: every entry is pinned to the tested release
 claude plugin install sturdy-ai@sturdyai
 claude plugin update sturdy-ai@sturdyai   # later, to update by hand
 ```
