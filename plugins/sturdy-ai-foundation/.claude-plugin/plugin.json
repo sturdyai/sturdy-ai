@@ -1,7 +1,7 @@
 {
   "name": "sturdy-ai-foundation",
   "displayName": "Sturdy Ai · Foundation",
-  "version": "0.3.17",
+  "version": "0.3.18",
   "description": "Sets up and maintains your AIOS: a Claude Code workspace of brains and skills. Install it, then say \"run setup\".",
   "author": {
     "name": "Sturdy Ai",
