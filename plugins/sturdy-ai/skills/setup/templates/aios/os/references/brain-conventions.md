@@ -23,6 +23,7 @@ Every brain this AIOS touches is a **Karpathy-style LLM wiki**: a compounding, i
 
 - **Interpreted facts only** — never dump raw email/Slack/transcripts into the wiki. Raw goes in `raw/`.
 - **Link liberally** — `[[wikilinks]]` between pages; the graph is the value.
+- **Across repos, point, don't wikilink** — a `[[wikilink]]` only resolves inside one repo (one Obsidian vault). For a page in a sibling AIOS repo, write the label plus a backticked pointer, e.g. Acme (`acme-aios/brains/acme/wiki/entity-acme.md`). Claude follows it as `../acme-aios/...`, and a link check can verify it.
 - **Supersede, don't delete** — when a fact changes, mark the old one stale with a date, keep the trail.
 - **Flat + good naming** beats deep folders. If you need a hierarchy to find something, you have a search problem.
 - **Frontmatter** on pages (`created`, `type`, `tags`) so Obsidian Dataview can query them.
