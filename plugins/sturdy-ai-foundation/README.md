@@ -2,7 +2,7 @@
 
 > **In plain words:** The base every Sturdy Ai pack sits on. It sets up your AIOS, a Claude Code workspace of "brains" (organised notes) and skills, and keeps it in sync and tidy. Guard hooks stop secrets being read by accident, and reviewer agents check a draft before you see it. Install it first, then say "run setup".
 
-**Tier:** Foundation · **ID:** `sturdy-ai-foundation` · **Version:** 0.3.3
+**Tier:** Foundation · **ID:** `sturdy-ai-foundation` · **Version:** 0.3.4
 
 ## What it contains
 

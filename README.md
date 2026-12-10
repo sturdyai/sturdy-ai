@@ -63,15 +63,15 @@ claude plugin install sturdy-ai-self-storage@sturdyai --scope project
 | Plugin | ID | Skills | For |
 |---|---|---|---|
 | [Sturdy Ai · Artist](plugins/sturdy-ai-artist) | `sturdy-ai-artist` | 6 | work pages with NFC tags, a photo finder, social posts that never alter the work, collector replies and a studio interview. |
-| [Sturdy Ai · Self-storage](plugins/sturdy-ai-self-storage) | `sturdy-ai-self-storage` | 3 | self-storage operators: enquiry replies, rate reviews and friendly rent nudges on top of your own storage software. |
+| [Sturdy Ai · Self-storage](plugins/sturdy-ai-self-storage) | `sturdy-ai-self-storage` | 3 | **In development: test channel only.** self-storage operators: enquiry replies, rate reviews and friendly rent nudges on top of your own storage software. |
 | [Sturdy Ai · Voice agency](plugins/sturdy-ai-voice-agency) | `sturdy-ai-voice-agency` | 5 | voice-agent agencies: a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. |
 
 ### Work add-ons (by job type)
 
 | Plugin | ID | Skills | For |
 |---|---|---|---|
-| [Sturdy Ai · Chalet host](plugins/sturdy-ai-chalet-host) | `sturdy-ai-chalet-host` | 4 | seasonal chalet hosts: guest handover notes, a weekly menu and shopping plan, a local-only allergy sheet and an end-of-season CV pack. |
-| [Sturdy Ai · Teacher](plugins/sturdy-ai-teacher) | `sturdy-ai-teacher` | 3 | teachers: term planning, parent emails and a report-comment bank, with pupil data kept out. Wins log feeds it. |
+| [Sturdy Ai · Chalet host](plugins/sturdy-ai-chalet-host) | `sturdy-ai-chalet-host` | 4 | **In development: test channel only.** seasonal chalet hosts: guest handover notes, a weekly menu and shopping plan, a local-only allergy sheet and an end-of-season CV pack. |
+| [Sturdy Ai · Teacher](plugins/sturdy-ai-teacher) | `sturdy-ai-teacher` | 3 | **In development: test channel only.** teachers: term planning, parent emails and a report-comment bank, with pupil data kept out. Wins log feeds it. |
 
 ### Partner add-on (private)
 
@@ -96,8 +96,9 @@ IDs are `sturdy-ai-<word>`; display names are "Sturdy Ai · <Word>"; an add-on's
 
 - Two channels, Anthropic's [release-channel pattern](https://code.claude.com/docs/en/plugins/host-marketplace#run-release-channels): the root catalog (`sturdyai`) pins every plugin to the `stable` branch and is what clients add; `channels/latest/` (`sturdyai-latest`) pins the same plugins to `main` for our own testing (`claude plugin marketplace add ./channels/latest` from a clone). Never push to `stable` by hand: `plugin-release.sh promote` moves it after the test gate.
 - Plugins whose code is private (Partner) are listed here with a `git-subdir` source pointing at their private repo, pinned to that repo's `stable` (root catalog) or `main` (latest). Promote moves that repo's `stable` too. Without access the install is refused cleanly (tested 10 Dec 2026).
-- Removing a plugin: delete its entry and add `"<name>": null` to `renames` (append-only). `forceRemoveDeletedPlugins: true` uninstalls it from users' machines on their next session ([Anthropic](https://code.claude.com/docs/en/plugins/host-marketplace#uninstall-removed-plugins-from-users-machines)). 14 speculative add-ons were removed this way on 10 Dec 2026 (code in git history).
+- Removing a plugin: delete its entry and add `"<name>": null` to `renames` (append-only). setting `forceRemoveDeletedPlugins: true` for that release uninstalls it from users' machines on their next session (it is off by default here, because work-in-progress packs are unlisted from stable, not removed) ([Anthropic](https://code.claude.com/docs/en/plugins/host-marketplace#uninstall-removed-plugins-from-users-machines)). 14 speculative add-ons were removed this way on 10 Dec 2026 (code in git history).
 - Renaming a plugin: never just change `name`. Add the old → new pair to the `renames` map in both catalogs (append-only), so existing installs migrate themselves ([Anthropic: rename or remove a plugin](https://code.claude.com/docs/en/plugins/host-marketplace#rename-or-remove-a-plugin)). `sturdy-ai` → `sturdy-ai-foundation` on 10 Dec 2026.
+- **Work in progress stays off stable.** A pack is listed only in `channels/latest/` until it is live with a client; the root (stable) catalog lists live packs only (10 Dec 2026: Teacher, Chalet host and Self-storage are in development). Unlisting is not removing: the root catalog has `forceRemoveDeletedPlugins: false`, so nobody's existing install is uninstalled.
 - A new pack goes into the latest catalog first, and into the root catalog in the PR that releases it (clients read the root catalog from `main`, so it must never list a pack `stable` doesn't have yet).
 - Bump `version` in a plugin's `plugin.json` on every change, or installs stay on the cached copy.
 - Check before pushing: `claude plugin validate .`, `claude plugin validate plugins/<id>`, and `python3 plugins/sturdy-ai-foundation/skills/pack-builder/scripts/check-packs.py .`.
