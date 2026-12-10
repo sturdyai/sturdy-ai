@@ -29,6 +29,11 @@ The website (if any) lives in `os/workspace/<site>/` of the company repo, its ow
 - **You cannot read the dotenv file or any `.env.*` file.** Deny rules and a guard hook block it on purpose, and they are never narrowed, even for the example file. When a value is needed, hand the owner the exact `KEY=<value>` line and they paste the real value in themselves. You may write `.env.example` (placeholders only).
 - Heavy media (anything GitHub rejects over 100 MB) stays inside its brain folder on disk, gitignored.
 
+## Accounts: always separate
+
+- One account per business, and one for personal life, on every platform (Google, Cloudflare, ElevenLabs, Stripe and the rest), and one per person: never a shared Claude account or login between colleagues. When a new tool comes up, use that area's own account; when one is shared or on the wrong account, say so in one line and offer to move it.
+- Sign-in: Sign in with Google first; with Apple, Share My Email, never Hide My Email; passkeys on and SMS codes off; password and code in Apple Passwords only as a last resort. Full guide: `os/references/accounts-and-sign-in.md`.
+
 ## Shipping: verified means pushed
 
 - Once a change is verified, land **only the files it touched** with the `sturdy-ai-foundation:push` skill (it runs the plugin's push script on this repo or a sibling AIOS repo), then confirm the commit hash. In a cloud session the platform may force a feature branch: push it, open a pull request and say it is ready to merge. `/sturdy-ai-foundation:save` and `/sturdy-ai-foundation:session-handoff` call it for you.
