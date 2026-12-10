@@ -17,7 +17,7 @@
 
 ## Needs
 
-- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai) (`sturdy-ai`), [Sturdy Ai · Business](../sturdy-ai-business) (`sturdy-ai-business`)
+- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai-foundation) (`sturdy-ai-foundation`), [Sturdy Ai · Business](../sturdy-ai-business) (`sturdy-ai-business`)
 - **Usually installed together:** Sturdy Ai · Business, and your booking software (kept as it is).
 
 ## Install

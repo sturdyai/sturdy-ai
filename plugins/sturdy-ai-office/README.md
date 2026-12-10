@@ -17,7 +17,7 @@
 
 ## Needs
 
-- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai) (`sturdy-ai`), [Sturdy Ai · Work](../sturdy-ai-work) (`sturdy-ai-work`)
+- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai-foundation) (`sturdy-ai-foundation`), [Sturdy Ai · Work](../sturdy-ai-work) (`sturdy-ai-work`)
 - **Usually installed together:** Sturdy Ai · Work, whose wins log it feeds.
 
 ## Install

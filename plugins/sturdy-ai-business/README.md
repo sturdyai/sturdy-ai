@@ -15,7 +15,7 @@
 
 ## Needs
 
-- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai) (`sturdy-ai`)
+- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai-foundation) (`sturdy-ai-foundation`)
 - **Usually installed together:** A Business add-on for your sector (Artist, Self-storage, Chauffeur, Charity, Salon, Legal, Creator or Partner). Many owners also add Sturdy Ai · Personal.
 
 ## Install

@@ -1,6 +1,6 @@
 ---
 name: studio-interview
-description: Use to get to know the artist one friendly question at a time: at first set-up while a laptop tidy is scanning or waiting, and whenever they say "ask me about myself", "get to know me", "interview me", "learn about my work", "tell you about my practice", "what else do you need to know about me". Asks about their practice, works, collectors, galleries, pricing, next year and what they hate doing, then files each answer in the right brain and in CLAUDE.md's "Who they are". Resumable, never repeats a question, never invents an answer. NOT for the core setup interview (→ /sturdy-ai:setup).
+description: Use to get to know the artist one friendly question at a time: at first set-up while a laptop tidy is scanning or waiting, and whenever they say "ask me about myself", "get to know me", "interview me", "learn about my work", "tell you about my practice", "what else do you need to know about me". Asks about their practice, works, collectors, galleries, pricing, next year and what they hate doing, then files each answer in the right brain and in CLAUDE.md's "Who they are". Resumable, never repeats a question, never invents an answer. NOT for the core setup interview (→ /sturdy-ai-foundation:setup).
 ---
 
 # Studio interview
@@ -32,7 +32,7 @@ Get to know the artist properly, a little at a time, so their assistant stops as
 6. **One-line thanks** ("Got it, that's in your notes."), then the next question, or back to the tidy, or stop.
 
 ## Spot the jobs they hate
-When they name something they dislike (invoices, chasing replies, captions, admin), write it in the business brain's `wiki/what-i-dislike-doing.md` and add "Candidate to automate: <task>" to `os/decisions/log.md`. Build nothing: it is for `/sturdy-ai:level-up`.
+When they name something they dislike (invoices, chasing replies, captions, admin), write it in the business brain's `wiki/what-i-dislike-doing.md` and add "Candidate to automate: <task>" to `os/decisions/log.md`. Build nothing: it is for `/sturdy-ai-foundation:level-up`.
 
 ## After the last question
-Five lines on what you now know (nothing private), ask if anything is wrong, fix it, offer `/sturdy-ai:save`, and say they can add more any time: "I want to tell you something about my work".
+Five lines on what you now know (nothing private), ask if anything is wrong, fix it, offer `/sturdy-ai-foundation:save`, and say they can add more any time: "I want to tell you something about my work".

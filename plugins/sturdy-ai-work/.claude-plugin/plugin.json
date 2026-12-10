@@ -1,7 +1,7 @@
 {
   "name": "sturdy-ai-work",
   "displayName": "Sturdy Ai · Work",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Area pack for employees on a Sturdy Ai AIOS: a wins log, one-to-one prep and a promotion case, with a guard that keeps employer personal data out. Installs Sturdy Ai · Foundation with it.",
   "author": {
     "name": "Sturdy Ai",
@@ -21,6 +21,6 @@
     "sturdy-ai"
   ],
   "dependencies": [
-    "sturdy-ai"
+    "sturdy-ai-foundation"
   ]
 }

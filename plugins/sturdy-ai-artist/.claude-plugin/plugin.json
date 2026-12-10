@@ -1,7 +1,7 @@
 {
   "name": "sturdy-ai-artist",
   "displayName": "Sturdy Ai · Artist",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Business add-on: work pages with NFC tags, a photo finder, social posts that never alter the work, collector replies and a studio interview. Installs Sturdy Ai · Foundation with it.",
   "author": {
     "name": "Sturdy Ai",
@@ -19,7 +19,7 @@
     "sturdy-ai"
   ],
   "dependencies": [
-    "sturdy-ai",
+    "sturdy-ai-foundation",
     "sturdy-ai-business"
   ]
 }

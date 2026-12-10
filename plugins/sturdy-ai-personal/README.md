@@ -15,7 +15,7 @@
 
 ## Needs
 
-- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai) (`sturdy-ai`)
+- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai-foundation) (`sturdy-ai-foundation`)
 - **Usually installed together:** A Personal add-on for your situation (Job seeker, Fitness, Moving home, Parent, Carer, Student). Often with Sturdy Ai · Work or Business.
 
 ## Install

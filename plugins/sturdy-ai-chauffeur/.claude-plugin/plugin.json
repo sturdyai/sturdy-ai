@@ -1,7 +1,7 @@
 {
   "name": "sturdy-ai-chauffeur",
   "displayName": "Sturdy Ai · Chauffeur",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Business add-on: chauffeur and private-hire operators: quote replies, driver job briefs and VIP preference notes on top of your booking and dispatch software. Needs Sturdy Ai · Business (installed with it).",
   "author": {
     "name": "Sturdy Ai",
@@ -20,7 +20,7 @@
     "sturdy-ai"
   ],
   "dependencies": [
-    "sturdy-ai",
+    "sturdy-ai-foundation",
     "sturdy-ai-business"
   ]
 }

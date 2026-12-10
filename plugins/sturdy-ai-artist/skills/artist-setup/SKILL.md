@@ -1,6 +1,6 @@
 ---
 name: artist-setup
-description: Use once after installing the artist add-on, or when the owner says "set up the artist skills", "artist setup", "set up my studio settings", or another artist skill finds os/context/artist.md missing. Writes os/context/artist.md (name, sign-off, site, works catalogue, brains, design system, sensitive works, protected folders) that every sturdy-ai-artist skill reads, and moves any older in-repo copies of these skills out of the way. NOT for the core AIOS setup (→ /sturdy-ai:setup).
+description: Use once after installing the artist add-on, or when the owner says "set up the artist skills", "artist setup", "set up my studio settings", or another artist skill finds os/context/artist.md missing. Writes os/context/artist.md (name, sign-off, site, works catalogue, brains, design system, sensitive works, protected folders) that every sturdy-ai-artist skill reads, and moves any older in-repo copies of these skills out of the way. NOT for the core AIOS setup (→ /sturdy-ai-foundation:setup).
 ---
 
 # Artist setup
@@ -45,4 +45,4 @@ Add the website repo's folder name (and any other folder they name) to `os/conte
 If `.claude/skills/` holds skills with the same names as this add-on's (`add-work`, `find-works`, `make-post`, `collector-reply`, `studio-interview`), compare each with the plugin version. Move anything specific to this artist that the plugin version lacks into `artist.md` or the right brain page, show the owner what moved, and only after their yes delete the repo copy (git keeps the history). Same for `laptop-tidy` and `weekly-tidy`, which now come from the core plugin.
 
 ## 5. Commit
-Commit and push `os/context/artist.md`, `os/context/protected-folders.txt` and any removed skill folders with `/sturdy-ai:push` (list the paths). Say in one line what is set and what is still blank.
+Commit and push `os/context/artist.md`, `os/context/protected-folders.txt` and any removed skill folders with `/sturdy-ai-foundation:push` (list the paths). Say in one line what is set and what is still blank.

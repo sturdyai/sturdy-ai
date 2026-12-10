@@ -1,17 +1,17 @@
 ---
 name: find-works
-description: Use when the artist says "find my paintings", "find the photos of my work", "gather my artwork photos", "where are the professional photographs", or as step one of laptop-tidy. Scans Desktop, Downloads, Documents, Pictures, iCloud Drive and any exported Photos folder for pictures and video (read-only), picks the likely photographs of their works, groups them by work, chooses the best file for each and proposes moves into raw/works/[work]/. Nothing moves until they say yes. Never deletes. NOT for tidying everything else (→ /sturdy-ai:laptop-tidy).
+description: Use when the artist says "find my paintings", "find the photos of my work", "gather my artwork photos", "where are the professional photographs", or as step one of laptop-tidy. Scans Desktop, Downloads, Documents, Pictures, iCloud Drive and any exported Photos folder for pictures and video (read-only), picks the likely photographs of their works, groups them by work, chooses the best file for each and proposes moves into raw/works/[work]/. Nothing moves until they say yes. Never deletes. NOT for tidying everything else (→ /sturdy-ai-foundation:laptop-tidy).
 ---
 
 # Find works: the photo finder
 
-Goal: find the photographs of the artist's works, choose the best file for each, and gather them into the in-tray `raw/works/<work>/` with a draft list of the works. They approve before anything moves. It is **step one of `/sturdy-ai:laptop-tidy`** and also runs on its own. Then `/sturdy-ai:ingest` gives the studio brain a page per work.
+Goal: find the photographs of the artist's works, choose the best file for each, and gather them into the in-tray `raw/works/<work>/` with a draft list of the works. They approve before anything moves. It is **step one of `/sturdy-ai-foundation:laptop-tidy`** and also runs on its own. Then `/sturdy-ai-foundation:ingest` gives the studio brain a page per work.
 
 **First read `os/context/artist.md`** (run `/sturdy-ai-artist:artist-setup` if missing). Run every command from the AIOS folder:
 
 ```
 F="${CLAUDE_PLUGIN_ROOT:-$(ls -d ~/.claude/plugins/cache/sturdyai/sturdy-ai-artist/*/ | sort -V | tail -1)}/skills/find-works"
-T="$(ls -d ~/.claude/plugins/cache/sturdyai/sturdy-ai/*/ | sort -V | tail -1)skills/laptop-tidy"   # the mover lives in the core plugin
+T="$(ls -d ~/.claude/plugins/cache/sturdyai/sturdy-ai-foundation/*/ | sort -V | tail -1)skills/laptop-tidy"   # the mover lives in the core plugin
 export WORKS_CATALOGUE="<catalogue from artist.md>"
 ```
 
@@ -63,7 +63,7 @@ bash "$T/apply-moves.sh" os/tidy-log/<today>/photos/proposed-moves.tsv
 Show the list; after their yes, again with `--apply`. Report: "Moved N files into M works. Nothing deleted. To put everything back: `apply-moves.sh --undo`." The watcher uploads `raw/works/` to their private repo within minutes; over 95 MB is skipped (Drive), `raw/photos-export/` never uploads.
 
 ### 7. Record
-Add each new work to the catalogue (slug, year, medium, size, status, photos `raw/works/<slug>/`), unknowns `[ask the artist]`. Then carry on with `/sturdy-ai:laptop-tidy`, passing this plan with `--skip`, then `/sturdy-ai:ingest`.
+Add each new work to the catalogue (slug, year, medium, size, status, photos `raw/works/<slug>/`), unknowns `[ask the artist]`. Then carry on with `/sturdy-ai-foundation:laptop-tidy`, passing this plan with `--skip`, then `/sturdy-ai-foundation:ingest`.
 
 ## Rules
 - The scan is read-only. Nothing moved, renamed, edited or deleted without a clear yes in this conversation.

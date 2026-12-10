@@ -1,7 +1,7 @@
 {
   "name": "sturdy-ai-teacher",
   "displayName": "Sturdy Ai · Teacher",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Work add-on: teachers: term planning, parent emails and a report-comment bank, with pupil data kept out. Wins log feeds it. Needs Work (installed with it).",
   "author": {
     "name": "Sturdy Ai",
@@ -20,7 +20,7 @@
     "sturdy-ai"
   ],
   "dependencies": [
-    "sturdy-ai",
+    "sturdy-ai-foundation",
     "sturdy-ai-work"
   ]
 }

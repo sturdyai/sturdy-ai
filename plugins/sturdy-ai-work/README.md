@@ -15,7 +15,7 @@
 
 ## Needs
 
-- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai) (`sturdy-ai`)
+- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai-foundation) (`sturdy-ai-foundation`)
 - **Usually installed together:** A Work add-on for your job (Teacher, Chalet host, Sales, Healthcare, Office and admin). Many people also add Sturdy Ai · Personal, and Sturdy Ai · Job seeker when changing jobs.
 
 ## Install
