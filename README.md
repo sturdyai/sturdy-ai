@@ -64,7 +64,7 @@ claude plugin install sturdy-ai-self-storage@sturdyai --scope project
 |---|---|---|---|
 | [Sturdy Ai · Artist](plugins/sturdy-ai-artist) | `sturdy-ai-artist` | 6 | work pages with NFC tags, a photo finder, social posts that never alter the work, collector replies and a studio interview. |
 | [Sturdy Ai · Self-storage](plugins/sturdy-ai-self-storage) | `sturdy-ai-self-storage` | 3 | **In development: test channel only.** self-storage operators: enquiry replies, rate reviews and friendly rent nudges on top of your own storage software. |
-| [Sturdy Ai · Voice agency](plugins/sturdy-ai-voice-agency) | `sturdy-ai-voice-agency` | 5 | voice-agent agencies: a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. |
+| [Sturdy Ai · Voice agency](plugins/sturdy-ai-voice-agency) | `sturdy-ai-voice-agency` | 5 | voice-agent agencies on the current ElevenLabs platform: a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. Pairs with ElevenLabs' own plugin. |
 
 ### Work add-ons (by job type)
 
