@@ -1,14 +1,13 @@
 {
   "name": "sturdy-ai-voice-agency",
   "displayName": "Sturdy Ai · Voice agency",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Business add-on: agencies that build and run ElevenLabs voice agents for small businesses, on the current platform (hosted MCP, CLI 1.17+, branches, tests, guardrails): a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. Works alongside ElevenLabs' own plugin. Needs Business (installed with it).",
   "author": {
     "name": "Sturdy Ai",
     "url": "https://sturdyai.uk"
   },
   "homepage": "https://sturdyai.uk",
-  "icon": "./assets/icon.png",
   "repository": "https://github.com/sturdyai/sturdy-ai",
   "license": "PolyForm-Shield-1.0.0",
   "keywords": [
