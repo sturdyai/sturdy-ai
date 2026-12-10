@@ -22,6 +22,7 @@ Outcome: a working AIOS in this folder, every repo created **in the owner's own 
 - **Fresh only.** If `BRAINS.md` or a `brains/` folder already exists here or in any repo folder under here, stop: "This folder already has an AIOS. Setup is for fresh installs."
 - **Confirm before creating any repo or system service.** Show the plan table (Step 3), wait for a clear yes. Repos are outward-facing.
 - **Owner's accounts only.** Use `gh` as it is logged in. Never ask for a password or token; never touch Sturdy Ai's or anyone else's account. Never invite Sturdy Ai to anything. Never make a repo public except the website, and only if the owner says so.
+- **Separate accounts, always** (`os/references/accounts-and-sign-in.md`). One account per business and one for personal life on every platform (Google Workspace, Cloudflare, ElevenLabs, Stripe and the rest), and one per person: co-founders and colleagues each have their own paid Claude account, their own personal AIOS and their own logins, never a shared one. If an existing tool is shared or on the wrong account, say so in one line and offer to move it later; never block setup on it.
 - **Never read a dotenv file** (`.env`, `.env.*`). The guard blocks it anyway. Hand the owner `KEY=<value>` lines to paste.
 - **Never `git add -A`, pull, rebase, stash or force-push.** Initial commits in a brand-new repo list their paths: `git add -- .`  is acceptable only there, because the repo holds nothing else.
 - The owner types their own Mac password and `gh auth login`; you run everything else. If a step needs a terminal prompt, print `NEEDS-TERMINAL <command>` and wait.
@@ -68,6 +69,8 @@ Then the **setup questions** (these are logistics, not intake):
 
 - **F. Partner admin access.** "Do you want Sturdy Ai to help you run your business tools? If yes, you invite `team@sturdyai.uk` as an admin on each one (Step 6b); your passwords never change hands." Default yes with `team@sturdyai.uk`; they may give another email or say no (then skip Step 6b and set `PARTNER_EMAIL` to `none`).
 
+- **G. Who else works in each company?** Each co-founder or colleague gets **their own setup on their own Claude account** (their own paid plan, personal AIOS and projects), never a shared login. The first person to run setup creates the company org and `<company>-aios`; each colleague is added to the org as a member with their own GitHub login (`gh api -X PUT orgs/<org>/memberships/<login> -f role=member`, run by an org owner, with their yes). When a colleague later runs setup, the company repo already exists: clone it beside their personal repo (Step 5) instead of building it.
+
 Compute `slug` = their first name, lower-case kebab.
 
 ## Step 2: write the answers files
@@ -111,7 +114,7 @@ Print one table and ask "OK to create these?":
 | Partner admin invites (if yes) | your business tools, invited by you in each one | in your tools |
 | In-tray watcher | a macOS LaunchAgent, notification only | local |
 
-Say: "These are all in your accounts. Sturdy Ai gets no access." Stop until they say yes.
+Say: "These are all in your accounts. Sturdy Ai gets no access. Colleagues each run their own setup on their own Claude account." Stop until they say yes.
 
 ## Step 4: build each repo (personal first, then each company)
 
@@ -134,7 +137,7 @@ In order, personal first; stop and report on the first failure:
 gh repo create <user>/<slug>-personal-aios --private --source=<slug>-personal-aios --remote=origin --push
 gh repo create <org>/<company>-aios --private --source=<company>-aios --remote=origin --push
 ```
-If a repo already exists, ask before reusing it. Then **verify every repo is private**: `gh repo view <owner>/<repo> --json visibility -q .visibility` must print `PRIVATE`. If not, stop and fix it.
+If a repo already exists, ask before reusing it. **A colleague's company repo** (question G, a co-founder already set it up): don't scaffold or create it; `gh repo clone <org>/<company>-aios` beside the personal repo, check `git -C <company>-aios log -1` works with their own login, and build only their personal repo fresh. Then **verify every repo is private**: `gh repo view <owner>/<repo> --json visibility -q .visibility` must print `PRIVATE`. If not, stop and fix it.
 
 **Website:** `gh repo create <org>/<site> --private|--public` then `gh repo clone <org>/<site> <company>-aios/os/workspace/<site>`, or just `gh repo clone` if it exists. Add one line to the "Where things live" note in that repo's CLAUDE.md, e.g. `- Website → \`os/workspace/<site>/\` (<org>/<site>, own repo, ignored here)`. Do not build the site. A "warning: cloned an empty repository" from `gh repo clone` is expected. The `.gitignore` already excludes `os/workspace/*/`: confirm with `git -C <company>-aios check-ignore -v os/workspace/<site>/README.md`.
 
@@ -147,7 +150,9 @@ For each tool they named in Q4 to Q7, find **every route that exists** (MCP, CLI
 - **CLI** (`gh`, `git`, `wrangler`, `stripe`, `gws` and so on): install it and log in through the CLI's own login. `gh` is already done.
 - **API** (needed for anything unattended): a script saved in the repo. **Name every key after the platform that uses it** (`Claude Desktop` for every key: the local key file, CLIs and connectors alike; only a cloud scheduled task's secret is named after that scheduled task), never after the owner, the company or the AIOS; tell them the exact name to type. A wrongly named key: rename it in the vendor dashboard, or make a new one, swap it in and expire the old. Record it in the Key names table in `os/connections.md`. The owner pastes the `KEY=<value>` line **only into their own gitignored local key file**; you never read it and never echo a key.
 
-For each tool: first ask "Do you already have a <tool> account?". If not, give the sign-up link and the cheapest plan that does the job (any paid plan needs their explicit yes), tell them to sign up with their work Google address and come back, and wait for them to say done. Never sign up for them and never type a password or card. Then connect route 1, verify with a read-only call, then route 2 and 3 the same way where they exist (say "no CLI exists" rather than inventing one). Write the row in `os/connections.md` as `Job | route 1 | route 2 | route 3 | status | account` (account: `yes`, `created <date>` or `skipped`; a skipped tool stays `not connected`) (`mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`, `cli:<command>`, `api:<script>`; status `✓ <date>` only when every listed route verified, else `partial: <which route fails>`). Work through the tools one at a time, most important first; if the owner is tired, finish the one they care most about and leave the rest as `not connected` with the routes noted, to continue later with `/sturdy-ai-foundation:connect`. Add any CLI they will need in a cloud scheduled task to `CLOUD_NPM_PACKAGES_LINE`.
+Before the first tool, read them `os/references/accounts-and-sign-in.md` § 2 once, in five short bullets (Sign in with Google; with Apple, Share My Email, never Hide My Email; passkeys on and SMS codes off; password and code in Apple Passwords only as a last resort; a passkey on the Google account itself).
+
+For each tool: first ask "Do you already have a <tool> account, and is it this business's own (not personal, not shared with someone else)?". If not, give the sign-up link and the cheapest plan that does the job (any paid plan needs their explicit yes), tell them to sign up with **Sign in with Google** using that area's own Google account (the company's for business tools) and a passkey where offered, and come back, and wait for them to say done. Never sign up for them and never type a password or card. Then connect route 1, verify with a read-only call, then route 2 and 3 the same way where they exist (say "no CLI exists" rather than inventing one). Write the row in `os/connections.md` as `Job | route 1 | route 2 | route 3 | status | account` (account: `yes`, `created <date>` or `skipped`; a skipped tool stays `not connected`) (`mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`, `cli:<command>`, `api:<script>`; status `✓ <date>` only when every listed route verified, else `partial: <which route fails>`). Work through the tools one at a time, most important first; if the owner is tired, finish the one they care most about and leave the rest as `not connected` with the routes noted, to continue later with `/sturdy-ai-foundation:connect`. Add any CLI they will need in a cloud scheduled task to `CLOUD_NPM_PACKAGES_LINE`.
 
 ## Step 6b: partner admin access
 
