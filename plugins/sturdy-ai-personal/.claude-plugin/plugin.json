@@ -1,14 +1,13 @@
 {
   "name": "sturdy-ai-personal",
   "displayName": "Sturdy Ai · Personal",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Area pack for private life on a Sturdy Ai AIOS: health notes, a monthly money check, home admin and keeping in touch with people. Installs Sturdy Ai · Foundation with it.",
   "author": {
     "name": "Sturdy Ai",
     "url": "https://sturdyai.uk"
   },
   "homepage": "https://sturdyai.uk",
-  "icon": "./assets/icon.png",
   "repository": "https://github.com/sturdyai/sturdy-ai",
   "license": "PolyForm-Shield-1.0.0",
   "keywords": [

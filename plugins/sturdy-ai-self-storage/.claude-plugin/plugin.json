@@ -1,14 +1,13 @@
 {
   "name": "sturdy-ai-self-storage",
   "displayName": "Sturdy Ai · Self-storage",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Business add-on: self-storage operators: enquiry replies, rate reviews and friendly rent nudges on top of your own storage software. Needs Business (installed with it).",
   "author": {
     "name": "Sturdy Ai",
     "url": "https://sturdyai.uk"
   },
   "homepage": "https://sturdyai.uk",
-  "icon": "./assets/icon.png",
   "repository": "https://github.com/sturdyai/sturdy-ai",
   "license": "PolyForm-Shield-1.0.0",
   "keywords": [

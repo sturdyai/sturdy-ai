@@ -1,14 +1,13 @@
 {
   "name": "sturdy-ai-teacher",
   "displayName": "Sturdy Ai · Teacher",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Work add-on: teachers: term planning, parent emails and a report-comment bank, with pupil data kept out. Wins log feeds it. Needs Work (installed with it).",
   "author": {
     "name": "Sturdy Ai",
     "url": "https://sturdyai.uk"
   },
   "homepage": "https://sturdyai.uk",
-  "icon": "./assets/icon.png",
   "repository": "https://github.com/sturdyai/sturdy-ai",
   "license": "PolyForm-Shield-1.0.0",
   "keywords": [

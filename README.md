@@ -2,7 +2,7 @@
 
 # Sturdy Ai marketplace
 
-Claude Code plugins from [Sturdy Ai](https://sturdyai.uk), an AI and automation partner for businesses. **10 plugins (Partner included), 55 public skills.** You install the Foundation once, add the Areas of life you live in (business, work, personal), then one add-on for your sector, job or situation.
+Claude Code plugins from [Sturdy Ai](https://sturdyai.uk), an AI and automation partner for businesses. **9 public plugins and 55 public skills, plus the private Partner add-on.** You install the Foundation once, add the Areas of life you live in (business, work, personal), then one add-on for your sector, job or situation.
 
 > **Licence, short version:** use it free in your own business or your own life. Don't sell it, rebrand it, or use it to compete with us. Source-available under PolyForm Shield 1.0.0; licence pending solicitor review. See [Licence](#licence-in-plain-english).
 
@@ -88,9 +88,18 @@ Pick one. To switch, remove the one you have (`claude plugin marketplace remove 
 
 ### Partner add-on (private)
 
-**Sturdy Ai · Partner** is for AI and automation partners who run the client journey (Identify, Develop, Adopt). It is listed in this marketplace (`sturdy-ai-partner@sturdyai-stable`), but its code lives in the private [sturdyai/sturdy-ai-partner](https://github.com/sturdyai/sturdy-ai-partner), so it installs only for licensed partners with access to that repository; anyone else gets a refused download. Ask team@sturdyai.uk.
+**Sturdy Ai · Partner** is for AI and automation partners who run the client journey (Identify, Develop, Adopt). Its code and its catalogue live in the private [sturdyai/sturdy-ai-partner](https://github.com/sturdyai/sturdy-ai-partner), so only licensed partners with access to that repository can add it. Ask team@sturdyai.uk. It needs Foundation and Business from this marketplace, so add this one first.
 
-**On claude.ai:** claude.ai reads this catalogue without your GitHub login, so it leaves Partner out. Licensed partners add the partner repo as its own marketplace instead: Customize › Plugins › Add marketplace › `sturdyai/sturdy-ai-partner` (connect GitHub when asked), then install Sturdy Ai · Partner from `sturdyai-partner-stable`. Keep Foundation and Business from this marketplace.
+**Claude Code:**
+
+```bash
+claude plugin marketplace add sturdyai/sturdy-ai-partner
+claude plugin install sturdy-ai-partner@sturdyai-partner-stable
+```
+
+**claude.ai:** Customize › Plugins › Add marketplace › `sturdyai/sturdy-ai-partner` (connect GitHub when asked), then install Sturdy Ai · Partner from it. Keep Foundation and Business from this marketplace.
+
+The beta channel works the same way: `sturdyai/sturdy-ai-partner#latest` gives `sturdyai-partner-latest`, which pairs with `sturdyai-latest`.
 
 ## Updates
 
@@ -112,7 +121,7 @@ IDs are `sturdy-ai-<word>`; display names are "Sturdy Ai · <Word>"; an add-on's
 - **Branches:** `latest` is where all work happens (pull requests go to `latest`, never to `stable`). `stable` is what clients get and is the default branch. Never push to `stable` by hand: `os/bin/plugin-release.sh promote` (in the AIOS) runs the test gate on `latest`, then publishes it to `stable`.
 - **Catalogues:** on `latest`, `.claude-plugin/marketplace.json` is the latest catalogue (`sturdyai-latest`, every pack). `.claude-plugin/marketplace.stable.json` is what `stable` will become (`sturdyai-stable`, live packs only). Promote copies `latest` to `stable` and swaps that file in as `stable`'s `marketplace.json`. Plugins in this repo use relative sources, so each channel serves the plugins on its own branch.
 - **Releasing a new pack:** list it in `marketplace.json` first, and add it to `marketplace.stable.json` in the PR that makes it live. Work in progress never goes in the stable file.
-- **Private plugins (Partner):** listed with a `git-subdir` source pointing at the private `sturdyai/sturdy-ai-partner`, pinned to its `latest` or `stable` branch. Promote moves that repo's `stable` too. Without access the install is refused cleanly (tested 10 Dec 2026). For claude.ai the partner repo also carries its own catalogues (`sturdyai-partner-stable` / `-latest`); promote publishes its stable file the same way, and its default branch is `stable`.
+- **Private plugins (Partner):** not listed here, because claude.ai reads this catalogue without the user's GitHub login and would show Partner as skipped. `sturdyai/sturdy-ai-partner` has the same `latest` / `stable` branches and its own catalogue pair (`sturdyai-partner-latest` / `-stable`, default branch `stable`). Its entry declares its dependencies as `<plugin>@sturdyai-<channel>` and allows them with `allowCrossMarketplaceDependenciesOn` ([Anthropic](https://code.claude.com/docs/en/plugins/dependencies#depend-on-a-plugin-from-another-marketplace)). Promote publishes both repos.
 - **Removing a plugin:** delete its entry from both files and add `"<name>": null` to `renames` (append-only). `forceRemoveDeletedPlugins` is `true` on latest and `false` on stable, so unlisting a pack from stable never uninstalls anyone ([Anthropic](https://code.claude.com/docs/en/plugins/host-marketplace#uninstall-removed-plugins-from-users-machines)).
 - **Renaming a plugin:** never just change `name`. Add the old → new pair to `renames` in both files ([Anthropic](https://code.claude.com/docs/en/plugins/host-marketplace#rename-or-remove-a-plugin)). `sturdy-ai` → `sturdy-ai-foundation` on 10 Dec 2026.
 - Bump `version` in a plugin's `plugin.json` on every change, or installs stay on the cached copy.
