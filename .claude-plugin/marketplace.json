@@ -1,17 +1,17 @@
 {
   "name": "sturdyai",
-  "description": "Sturdy Ai's Claude Code plugins: the Sturdy Ai · Foundation every client gets, three Areas (Business, Work, Personal) and specialisms that attach to one, for sectors, job types and life situations. The stable channel, for clients: add this marketplace, install sturdy-ai, then say \"run setup\".",
+  "description": "Sturdy Ai's Claude Code plugins: the Sturdy Ai · Foundation every client gets, three Areas (Business, Work, Personal) and specialisms that attach to one, for sectors, job types and life situations. The stable channel, for clients: add this marketplace, install sturdy-ai-foundation, then say \"run setup\".",
   "owner": {
     "name": "Sturdy Ai",
     "url": "https://sturdyai.uk"
   },
   "plugins": [
     {
-      "name": "sturdy-ai",
+      "name": "sturdy-ai-foundation",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai",
+        "path": "plugins/sturdy-ai-foundation",
         "ref": "stable"
       },
       "description": "Sturdy Ai · Foundation: sets up and maintains your AIOS with skills, guard hooks, reviewer agents and a setup wizard. Say \"run setup\" after installing.",

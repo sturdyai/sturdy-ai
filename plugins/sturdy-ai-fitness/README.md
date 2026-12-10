@@ -15,7 +15,7 @@
 
 ## Needs
 
-- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai) (`sturdy-ai`), [Sturdy Ai · Personal](../sturdy-ai-personal) (`sturdy-ai-personal`)
+- **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai-foundation) (`sturdy-ai-foundation`), [Sturdy Ai · Personal](../sturdy-ai-personal) (`sturdy-ai-personal`)
 - **Usually installed together:** Sturdy Ai · Personal.
 
 ## Install

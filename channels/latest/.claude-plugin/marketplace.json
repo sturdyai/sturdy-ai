@@ -7,11 +7,11 @@
   },
   "plugins": [
     {
-      "name": "sturdy-ai",
+      "name": "sturdy-ai-foundation",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai",
+        "path": "plugins/sturdy-ai-foundation",
         "ref": "main"
       },
       "description": "Sturdy Ai · Foundation: sets up and maintains your AIOS with skills, guard hooks, reviewer agents and a setup wizard. Say \"run setup\" after installing.",

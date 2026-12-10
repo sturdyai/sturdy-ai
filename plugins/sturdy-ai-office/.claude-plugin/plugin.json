@@ -1,7 +1,7 @@
 {
   "name": "sturdy-ai-office",
   "displayName": "Sturdy Ai · Office and admin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Work add-on: office managers, PAs and administrators: meeting minutes, procedure write-ups, travel plans and weekly admin reports, worked in the chat and not stored. Needs Sturdy Ai · Work (installed with it).",
   "author": {
     "name": "Sturdy Ai",
@@ -20,7 +20,7 @@
     "sturdy-ai"
   ],
   "dependencies": [
-    "sturdy-ai",
+    "sturdy-ai-foundation",
     "sturdy-ai-work"
   ]
 }

@@ -1,4 +1,4 @@
-<img src="plugins/sturdy-ai/assets/icon.png" alt="Sturdy Ai" width="72">
+<img src="plugins/sturdy-ai-foundation/assets/icon.png" alt="Sturdy Ai" width="72">
 
 # Sturdy Ai marketplace
 
@@ -10,7 +10,7 @@ Claude Code plugins from [Sturdy Ai](https://sturdyai.uk), an AI and automation 
 
 ```mermaid
 flowchart TB
-  F["Sturdy Ai · Foundation<br/>sturdy-ai"]
+  F["Sturdy Ai · Foundation<br/>sturdy-ai-foundation"]
   F --> B["Sturdy Ai · Business"]
   F --> W["Sturdy Ai · Work"]
   F --> P["Sturdy Ai · Personal"]
@@ -37,7 +37,7 @@ You need Claude Code, `git` and the GitHub CLI (`gh`, logged in).
 
 ```bash
 claude plugin marketplace add sturdyai/sturdy-ai
-claude plugin install sturdy-ai@sturdyai
+claude plugin install sturdy-ai-foundation@sturdyai
 claude
 ```
 
@@ -54,7 +54,7 @@ claude plugin install sturdy-ai-salon@sturdyai --scope project
 
 | Plugin | ID | Skills | For |
 |---|---|---|---|
-| [Sturdy Ai · Foundation](plugins/sturdy-ai) | `sturdy-ai` | 22 | Sets up and maintains your AIOS: a Claude Code workspace of brains and skills. Install it, then say "run setup". |
+| [Sturdy Ai · Foundation](plugins/sturdy-ai-foundation) | `sturdy-ai-foundation` | 22 | Sets up and maintains your AIOS: a Claude Code workspace of brains and skills. Install it, then say "run setup". |
 | [Sturdy Ai · Business](plugins/sturdy-ai-business) | `sturdy-ai-business` | 4 | Area pack for business owners on a Sturdy Ai AIOS: client invoices, proposals, client reports and call briefs, all kept in the business brain. |
 | [Sturdy Ai · Work](plugins/sturdy-ai-work) | `sturdy-ai-work` | 4 | Area pack for employees on a Sturdy Ai AIOS: a wins log, one-to-one prep and a promotion case, with a guard that keeps employer personal data out. |
 | [Sturdy Ai · Personal](plugins/sturdy-ai-personal) | `sturdy-ai-personal` | 4 | Area pack for private life on a Sturdy Ai AIOS: health notes, a monthly money check, home admin and keeping in touch with people. |
@@ -103,7 +103,7 @@ Setup switches auto-update on for this marketplace (`"autoUpdate": true` in your
 
 ```bash
 claude plugin marketplace update sturdyai
-claude plugin update sturdy-ai@sturdyai
+claude plugin update sturdy-ai-foundation@sturdyai
 ```
 
 Then restart Claude Code or run `/reload-plugins`.
@@ -117,7 +117,7 @@ IDs are `sturdy-ai-<word>`; display names are "Sturdy Ai · <Word>"; an add-on's
 - Two channels, Anthropic's [release-channel pattern](https://code.claude.com/docs/en/plugins/host-marketplace#run-release-channels): the root catalog (`sturdyai`) pins every plugin to the `stable` branch and is what clients add; `channels/latest/` (`sturdyai-latest`) pins the same plugins to `main` for our own testing (`claude plugin marketplace add ./channels/latest` from a clone). Never push to `stable` by hand: `plugin-release.sh promote` moves it after the test gate.
 - A new pack goes into the latest catalog first, and into the root catalog in the PR that releases it (clients read the root catalog from `main`, so it must never list a pack `stable` doesn't have yet).
 - Bump `version` in a plugin's `plugin.json` on every change, or installs stay on the cached copy.
-- Check before pushing: `claude plugin validate .`, `claude plugin validate plugins/<id>`, and `python3 plugins/sturdy-ai/skills/pack-builder/scripts/check-packs.py .`.
+- Check before pushing: `claude plugin validate .`, `claude plugin validate plugins/<id>`, and `python3 plugins/sturdy-ai-foundation/skills/pack-builder/scripts/check-packs.py .`.
 - Security: see [SECURITY.md](SECURITY.md). Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md). Trademarks: see [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Licence, in plain English

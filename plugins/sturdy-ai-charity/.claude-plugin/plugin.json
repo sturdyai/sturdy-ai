@@ -1,7 +1,7 @@
 {
   "name": "sturdy-ai-charity",
   "displayName": "Sturdy Ai · Charity",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Business add-on: small charities and community groups: grant application drafts, funder updates, volunteer messages and trustee papers, with beneficiary data kept out. Needs Sturdy Ai · Business (installed with it).",
   "author": {
     "name": "Sturdy Ai",
@@ -20,7 +20,7 @@
     "sturdy-ai"
   ],
   "dependencies": [
-    "sturdy-ai",
+    "sturdy-ai-foundation",
     "sturdy-ai-business"
   ]
 }

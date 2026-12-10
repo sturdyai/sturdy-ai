@@ -47,7 +47,7 @@ The following files include material from third parties, used under their own
 licences. Those notices must be kept with the files.
 
 1. os/references/3ms-framework.md and os/references/4cs-framework.md
-   (in plugins/sturdy-ai/skills/setup/templates/aios/)
+   (in plugins/sturdy-ai-foundation/skills/setup/templates/aios/)
    Adapted from AIS-OS by Nate Herk, https://github.com/nateherkai/AIS-OS
    Copyright (c) 2026 Nate Herk. Licensed under the MIT License:
 
@@ -77,7 +77,7 @@ licences. Those notices must be kept with the files.
    separate file. We keep both notices on both files. [Solicitor: confirm this reading.]
 
 2. skills/obsidian-markdown, skills/obsidian-bases and skills/json-canvas
-   (in plugins/sturdy-ai/)
+   (in plugins/sturdy-ai-foundation/)
    Adapted from obsidian-skills by Steph Ango (@kepano), https://github.com/obsidianmd/obsidian-skills
    Copyright (c) 2026 Steph Ango. Licensed under the MIT License:
 
