@@ -184,7 +184,7 @@ The catch-up of each repo from GitHub happens separately, at each session start,
 
 The owner does the clicks (their account; creating a project may ask them to verify their device); you give the exact path and wait for "done". Follow `os/references/cloud-environment.md` in each repo:
 
-1. **Plugin in the cloud:** claude.ai/customize/plugins → add the `sturdyai-stable` marketplace and the `sturdy-ai-foundation` plugin (plus any Area or add-on they installed). A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
+1. **Plugin in the cloud:** claude.ai/customize/plugins → Add marketplace → the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; `stable` is the default branch, so this gives `sturdyai-stable`) and the `sturdy-ai-foundation` plugin (plus any Area or add-on they installed). A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
 2. **One cloud environment per repo**, named after the area (`Personal`, the company name): paste that repo's `os/cloud-env/setup.sh` as the Setup script; secrets only under that repo's prefix, as variables or network secrets, never in the script.
 3. **One Claude project per repo**, named after the repo's area, with that repo attached and that environment selected. The personal project may also attach the company repos for cross-area work (a morning brief).
 4. Fill the project and environment names into the `FLEET_ROWS` table if they differ from the plan, in every repo, and push.
