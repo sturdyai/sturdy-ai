@@ -26,9 +26,9 @@ Install both. Where they differ, this plugin wins on spend, testing bar and go-l
 ```bash
 claude plugin marketplace add elevenlabs/plugin
 claude plugin install elevenlabs@elevenlabs
-claude plugin install sturdy-ai-voice-agency@sturdyai --scope project
+claude plugin install sturdy-ai-voice-agency@sturdyai-stable --scope project
 ```
 
 Then run `/mcp` in Claude Code and sign in to ElevenLabs in the browser (OAuth, no API key needed for the MCP). The CLI is optional: `npm i -g @elevenlabs/cli@latest`, then `elevenlabs auth login`.
 
-Updates arrive with the other Sturdy Ai plugins (same `sturdyai` marketplace).
+Updates arrive with the other Sturdy Ai plugins (same `sturdyai-stable` marketplace).

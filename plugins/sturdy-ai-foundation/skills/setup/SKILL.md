@@ -41,9 +41,9 @@ claude plugin list
 - Folder must be empty (a `.claude/` is fine). Otherwise: ask them to make a new parent folder (suggest `~/AIOS`, outside iCloud-synced Documents because iCloud and git fight over the same files) and restart Claude Code there.
 - `gh` missing → offer `brew install gh` (needs Homebrew); `gh` not logged in → `NEEDS-TERMINAL gh auth login` (GitHub.com, HTTPS, browser) then `gh auth setup-git`.
 - Token must allow creating repos: the default `repo` scope is enough; for an org also `read:org`. If `gh api user/orgs` fails, run `NEEDS-TERMINAL gh auth refresh -s read:org`.
-- **The marketplace is public** (`sturdyai/sturdy-ai`, source-available since 1 Dec 2026), so no invite is needed. Check GitHub can be reached with the owner's own login: `gh api repos/sturdyai/sturdy-ai --jq .full_name` must print `sturdyai/sturdy-ai`. Never ask for a token. (Only the separate Partner marketplace is private, by read invite.)
+- **The marketplace is public** (`sturdyai/sturdy-ai`, source-available since 1 Dec 2026), so no invite is needed. Check GitHub can be reached with the owner's own login: `gh api repos/sturdyai/sturdy-ai --jq .full_name` must print `sturdyai/sturdy-ai`. Never ask for a token. (Only the Partner plugin's code is private, by read invite.)
 - Git must hold the login for background updates (they never prompt, and a `GITHUB_TOKEN` in the environment alone does not authenticate them; the `gh` credential helper does): `gh auth setup-git`, then `gh auth status`. Never write a token to any file. Auto-update itself is switched on later by the scaffold (`autoUpdate: true` on the marketplace in `.claude/settings.json`); the verify script checks both. If `ssh -T git@github.com` does not say "successfully authenticated" (no SSH key), offer (ask first) to append `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to `~/.zshrc`, so installs and updates use HTTPS.
-- `claude plugin list` must show `sturdy-ai-foundation@sturdyai` enabled. If not (run the access check above **first**): `claude plugin marketplace add sturdyai/sturdy-ai` (the stable channel: every plugin in it is pinned to the tested release) then `claude plugin install sturdy-ai-foundation@sturdyai`.
+- `claude plugin list` must show `sturdy-ai-foundation@sturdyai-stable` enabled. If not (run the access check above **first**): `claude plugin marketplace add sturdyai/sturdy-ai#stable` (the stable channel, marketplace `sturdyai-stable`: the tested release) then `claude plugin install sturdy-ai-foundation@sturdyai-stable`.
 - Get facts: `gh api user --jq '.login'` and `gh api user/orgs --jq '.[].login'`. Confirm the username with the owner.
 
 ## Step 1: the interview
@@ -184,7 +184,7 @@ The catch-up of each repo from GitHub happens separately, at each session start,
 
 The owner does the clicks (their account; creating a project may ask them to verify their device); you give the exact path and wait for "done". Follow `os/references/cloud-environment.md` in each repo:
 
-1. **Plugin in the cloud:** claude.ai/customize/plugins → add the `sturdyai` marketplace and the `sturdy-ai-foundation` plugin (plus any Area or add-on they installed). A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
+1. **Plugin in the cloud:** claude.ai/customize/plugins → add the `sturdyai-stable` marketplace and the `sturdy-ai-foundation` plugin (plus any Area or add-on they installed). A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
 2. **One cloud environment per repo**, named after the area (`Personal`, the company name): paste that repo's `os/cloud-env/setup.sh` as the Setup script; secrets only under that repo's prefix, as variables or network secrets, never in the script.
 3. **One Claude project per repo**, named after the repo's area, with that repo attached and that environment selected. The personal project may also attach the company repos for cross-area work (a morning brief).
 4. Fill the project and environment names into the `FLEET_ROWS` table if they differ from the plan, in every repo, and push.
@@ -206,7 +206,7 @@ Project threads are the default place for work (Step 8). Only if the owner also 
 
 ## Step 8d: vertical add-on
 
-If a company's business matches an add-on in the `sturdyai` marketplace (`claude plugin marketplace list` / the marketplace README; today: `sturdy-ai-artist` for artists), offer it: `claude plugin install <add-on>@sturdyai --scope project` from inside that company's repo, then run its own setup skill (for the artist add-on: `/sturdy-ai-artist:artist-setup`). Nothing client-specific goes into a plugin.
+If a company's business matches an add-on in the `sturdyai-stable` marketplace (`claude plugin marketplace list` / the marketplace README; today: `sturdy-ai-artist` for artists), offer it: `claude plugin install <add-on>@sturdyai-stable --scope project` from inside that company's repo, then run its own setup skill (for the artist add-on: `/sturdy-ai-artist:artist-setup`). Nothing client-specific goes into a plugin.
 
 ## Step 9: verify, push, close
 

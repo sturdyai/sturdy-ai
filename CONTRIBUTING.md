@@ -59,7 +59,7 @@ An authorised signatory signs it by email, and we keep a copy.
 
 ## After you sign
 
-1. Fork the repo and make your change on a branch.
+1. Fork the repo and make your change on a branch from `latest`, and open the pull request against `latest` (never `stable`: it only moves on a release).
 2. Run the plugin's checks (see README).
 3. Open a pull request that says what changed and why.
 4. We review it, usually within two weeks. We may ask for changes or say no. Not every good idea fits the packs.

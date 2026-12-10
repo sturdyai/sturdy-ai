@@ -1,6 +1,6 @@
 {
-  "name": "sturdyai",
-  "description": "Sturdy Ai's Claude Code plugins: the Sturdy Ai · Foundation every client gets, three Areas (Business, Work, Personal) and specialisms that attach to one, for sectors, job types and life situations. The stable channel, for clients: add this marketplace, install sturdy-ai-foundation, then say \"run setup\".",
+  "name": "sturdyai-stable",
+  "description": "Sturdy Ai's Claude Code plugins: the Sturdy Ai · Foundation every client gets, three Areas (Business, Work, Personal) and specialisms that attach to one, for sectors, job types and life situations. Stable channel, for clients: add sturdyai/sturdy-ai#stable, install sturdy-ai-foundation@sturdyai-stable, then say \"run setup\".",
   "owner": {
     "name": "Sturdy Ai",
     "url": "https://sturdyai.uk"
@@ -8,12 +8,7 @@
   "plugins": [
     {
       "name": "sturdy-ai-foundation",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-foundation",
-        "ref": "stable"
-      },
+      "source": "./plugins/sturdy-ai-foundation",
       "description": "Sturdy Ai · Foundation: sets up and maintains your AIOS with skills, guard hooks, reviewer agents and a setup wizard. Say \"run setup\" after installing.",
       "category": "productivity",
       "tags": [
@@ -24,12 +19,7 @@
     },
     {
       "name": "sturdy-ai-artist",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-artist",
-        "ref": "stable"
-      },
+      "source": "./plugins/sturdy-ai-artist",
       "description": "Business add-on: work pages with NFC tags, a photo finder, social posts that never alter the work, collector replies and a studio interview. Installs Sturdy Ai · Foundation with it.",
       "category": "productivity",
       "tags": [
@@ -40,12 +30,7 @@
     },
     {
       "name": "sturdy-ai-business",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-business",
-        "ref": "stable"
-      },
+      "source": "./plugins/sturdy-ai-business",
       "description": "Area pack for business owners on a Sturdy Ai AIOS: client invoices, proposals, client reports and call briefs, all kept in the business brain. Installs Sturdy Ai · Foundation with it.",
       "category": "productivity",
       "tags": [
@@ -56,12 +41,7 @@
     },
     {
       "name": "sturdy-ai-work",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-work",
-        "ref": "stable"
-      },
+      "source": "./plugins/sturdy-ai-work",
       "description": "Area pack for employees on a Sturdy Ai AIOS: a wins log, one-to-one prep and a promotion case, with a guard that keeps employer personal data out. Installs Sturdy Ai · Foundation with it.",
       "category": "productivity",
       "tags": [
@@ -72,12 +52,7 @@
     },
     {
       "name": "sturdy-ai-personal",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-personal",
-        "ref": "stable"
-      },
+      "source": "./plugins/sturdy-ai-personal",
       "description": "Area pack for private life on a Sturdy Ai AIOS: health notes, a monthly money check, home admin and keeping in touch with people. Installs Sturdy Ai · Foundation with it.",
       "category": "productivity",
       "tags": [
@@ -88,12 +63,7 @@
     },
     {
       "name": "sturdy-ai-voice-agency",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-voice-agency",
-        "ref": "stable"
-      },
+      "source": "./plugins/sturdy-ai-voice-agency",
       "description": "Business add-on: voice-agent agencies on the current ElevenLabs platform (MCP, CLI 1.17+, branches, tests, guardrails): a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. Needs Business (installed with it).",
       "category": "productivity",
       "tags": [
@@ -112,7 +82,7 @@
       ],
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai-partner-marketplace.git",
+        "url": "https://github.com/sturdyai/sturdy-ai-partner.git",
         "path": "plugins/sturdy-ai-partner",
         "ref": "stable"
       }

@@ -36,9 +36,9 @@ check "connections.md has a Partner access section" "grep -q '^## Partner access
 
 # ── Settings: deny rules + marketplace with auto-update ──
 check "settings: dotenv read is denied" "python3 -c \"import json;d=json.load(open('.claude/settings.json'));assert 'Read(./**/.env)' in d['permissions']['deny']\""
-check "settings: marketplace auto-update on" "python3 -c \"import json;d=json.load(open('.claude/settings.json'));assert d['extraKnownMarketplaces']['sturdyai']['autoUpdate'] is True\""
-check "settings: marketplace on the stable channel" "python3 -c \"import json;d=json.load(open('.claude/settings.json'));assert d['extraKnownMarketplaces']['sturdyai']['source'].get('ref')=='stable'\""
-check "settings: plugin enabled" "python3 -c \"import json;d=json.load(open('.claude/settings.json'));assert d['enabledPlugins']['sturdy-ai-foundation@sturdyai'] is True\""
+check "settings: marketplace auto-update on" "python3 -c \"import json;d=json.load(open('.claude/settings.json'));assert d['extraKnownMarketplaces']['sturdyai-stable']['autoUpdate'] is True\""
+check "settings: marketplace on the stable channel" "python3 -c \"import json;d=json.load(open('.claude/settings.json'));assert d['extraKnownMarketplaces']['sturdyai-stable']['source'].get('ref')=='stable'\""
+check "settings: plugin enabled" "python3 -c \"import json;d=json.load(open('.claude/settings.json'));assert d['enabledPlugins']['sturdy-ai-foundation@sturdyai-stable'] is True\""
 # Background updates never prompt: git must supply the GitHub login from its credential helper (gh auth setup-git).
 # This mimics that: prompts off, so it passes only if a stored credential is used. No token is read or printed.
 check "git can reach the marketplace without prompting (background auto-update)" "GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/usr/bin/true git ls-remote --exit-code https://github.com/sturdyai/sturdy-ai.git refs/heads/stable"

@@ -20,14 +20,14 @@ Skills, guard hooks and reviewer agents for a Sturdy Ai AIOS. Say **"run setup"*
 
 ## Add-ons per vertical
 
-Vertical add-ons live in the same marketplace and depend on this plugin: `sturdy-ai-artist` today. Install one with `claude plugin install <add-on>@sturdyai --scope project`. Client details never go in any plugin; they live in the client's own repo.
+Vertical add-ons live in the same marketplace and depend on this plugin: `sturdy-ai-artist` today. Install one with `claude plugin install <add-on>@sturdyai-stable --scope project`. Client details never go in any plugin; they live in the client's own repo.
 
 ## Install and update
 
 ```bash
-claude plugin marketplace add sturdyai/sturdy-ai   # the stable channel: every entry is pinned to the tested release
-claude plugin install sturdy-ai-foundation@sturdyai
-claude plugin update sturdy-ai-foundation@sturdyai   # later, to update by hand
+claude plugin marketplace add sturdyai/sturdy-ai#stable   # the stable channel (marketplace sturdyai-stable): the tested release
+claude plugin install sturdy-ai-foundation@sturdyai-stable
+claude plugin update sturdy-ai-foundation@sturdyai-stable   # later, to update by hand
 ```
 
 The marketplace is public (source-available, PolyForm Shield): no access invite needed. `hooks/` guard is best-effort, a safety net and not a security boundary; the deny rules the wizard writes are the primary control.
@@ -45,14 +45,14 @@ This plugin also holds `pack-builder`, a light skill for creating new packs that
 ## Install
 
 ```bash
-claude plugin install sturdy-ai-foundation@sturdyai --scope project
+claude plugin install sturdy-ai-foundation@sturdyai-stable --scope project
 ```
 
 The required plugins above come with it. Then say **"run setup"** if you have not already.
 
 ## More
 
-Part of the [Sturdy Ai marketplace](../../README.md). Partners who run the client journey also install Sturdy Ai · Partner (`sturdy-ai-partner@sturdyai`, same marketplace, licensed partners only; ask team@sturdyai.uk).
+Part of the [Sturdy Ai marketplace](../../README.md). Partners who run the client journey also install Sturdy Ai · Partner (`sturdy-ai-partner@sturdyai-stable`, same marketplace, licensed partners only; ask team@sturdyai.uk).
 
 ## Licence
 
