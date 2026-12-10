@@ -26,7 +26,7 @@ Setup switches it on for you: your `.claude/settings.json` marks the `sturdyai-s
 
 ## Weekly AIOS check
 
-A cloud scheduled task in each AIOS repo (Monday 07:00, made during setup) checks the plugins are current, runs the setup checks and the audit against the current Sturdy Ai standard, fixes structural drift itself (settings, missing standard files, plugin-owned reference docs) and writes what it did to `os/maintenance-log.md`. It never edits your brains or `CLAUDE.md`; drift there is listed as a suggestion. This is why Sturdy Ai never needs access to your repos.
+Auto-update handles the plugins; this is maintenance. A cloud scheduled task in each AIOS repo (Monday 07:00, made during setup) confirms auto-update is still on, runs the setup checks and the audit against the current Sturdy Ai standard, fixes structural drift itself (settings, missing standard files, plugin-owned reference docs) and writes what it did to `os/maintenance-log.md`. It never edits your brains or `CLAUDE.md`; drift there is listed as a suggestion. This is why Sturdy Ai never needs access to your repos.
 
 ## Update by hand
 

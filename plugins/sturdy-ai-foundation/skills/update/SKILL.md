@@ -1,6 +1,6 @@
 ---
 name: update
-description: Use on "update the plugin", "update sturdy-ai-foundation", "get the latest Sturdy Ai skills", "is my AIOS up to date", or when the Weekly AIOS check scheduled task runs. Checks the installed plugin versions, pulls newer ones from the sturdyai marketplace, and (weekly check) fixes structural drift against the current standard and logs it. NOT for pulling brain or repo changes (use sync). Never touches your brains or CLAUDE.md.
+description: Use on "update the plugin", "update sturdy-ai-foundation", "get the latest Sturdy Ai skills", "is my AIOS up to date", or when the Weekly AIOS check scheduled task runs. Checks the installed plugin versions and pulls newer ones from the sturdyai marketplace; its weekly check audits the AIOS against the current standard, fixes structural drift and logs it. NOT for pulling brain or repo changes (use sync). Never touches your brains or CLAUDE.md.
 ---
 
 # Update: bring the sturdy-ai-foundation plugin up to date
@@ -23,9 +23,9 @@ The logic (skills, hooks, agents) lives in the plugin. Your CLAUDE.md, settings 
 
 ## Weekly AIOS check (scheduled task, unattended)
 
-A small client-facing job: update, check, fix drift, log. Nothing else (no brain sweeps, no briefs). Runs weekly in each AIOS repo's cloud environment (setup creates it once; prompt in `os/ROUTINES.md` § 3). Nobody is there to say yes, so it fixes only what the standard owns and lists the rest. It is **idempotent**: running it twice changes nothing the second time, and it never adds a marketplace, installs a plugin or creates anything that could duplicate.
+A small client-facing maintenance job: audit, fix drift, log. Nothing else (no brain sweeps, no briefs). Runs weekly in each AIOS repo's cloud environment (setup creates it once; prompt in `os/ROUTINES.md` § 3). Nobody is there to say yes, so it fixes only what the standard owns and lists the rest. It is **idempotent**: running it twice changes nothing the second time, and it never adds a marketplace, installs a plugin or creates anything that could duplicate.
 
-1. **Plugins (update only).** In Claude Code on the Mac: `claude plugin marketplace update sturdyai-stable`, then `claude plugin update <plugin>@sturdyai-stable` for each plugin `claude plugin list` already shows. Never `marketplace add`, never `install`, never the old-marketplace switch in step 1 above (that needs the owner: log it as a suggestion). In a cloud run there is no `claude plugin` CLI: plugins come through claude.ai's **Sync automatically**, so just note the Foundation version loaded (`${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`).
+1. **Auto-update still on (check only).** Plugin updates already happen by themselves (Claude Code auto-update, claude.ai Sync automatically), so this job runs no update commands. Just note the Foundation version loaded (`${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and confirm `.claude/settings.json` still has `"autoUpdate": true` on `sturdyai-stable` (step 3 fixes it if not). Never `marketplace add`, never `install`.
 2. **Checks.** From the repo root: `bash "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/verify-setup.sh"` (ignore FAILs that only a Mac can pass, such as an unclean tree before your own commit), then `/sturdy-ai-foundation:audit`.
 3. **Fix drift itself**, only in what the standard owns:
    - `.claude/settings.json`: on the **existing** `sturdyai-stable` entry, set `"autoUpdate": true` and `"ref": "stable"` if either is off; add any deny rule from `${CLAUDE_PLUGIN_ROOT}/skills/setup/templates/aios/claude-settings.json.tmpl` that is missing. Never add a marketplace entry, never remove or weaken a rule the owner added. No `sturdyai-stable` entry, or old names (`@sturdyai`, plugin `sturdy-ai`): log a suggestion, change nothing.
