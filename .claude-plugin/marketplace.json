@@ -374,5 +374,8 @@
         "agency"
       ]
     }
-  ]
+  ],
+  "renames": {
+    "sturdy-ai": "sturdy-ai-foundation"
+  }
 }
