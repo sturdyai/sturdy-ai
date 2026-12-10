@@ -135,230 +135,6 @@
       ]
     },
     {
-      "name": "sturdy-ai-chauffeur",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-chauffeur",
-        "ref": "main"
-      },
-      "description": "Business add-on: chauffeur and private-hire operators: quote replies, driver job briefs and VIP preference notes on top of your booking and dispatch software. Needs Sturdy Ai · Business (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "chauffeur",
-        "private-hire"
-      ]
-    },
-    {
-      "name": "sturdy-ai-charity",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-charity",
-        "ref": "main"
-      },
-      "description": "Business add-on: small charities and community groups: grant application drafts, funder updates, volunteer messages and trustee papers, with beneficiary data kept out. Needs Sturdy Ai · Business (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "charity",
-        "nonprofit"
-      ]
-    },
-    {
-      "name": "sturdy-ai-salon",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-salon",
-        "ref": "main"
-      },
-      "description": "Business add-on: hair, beauty and wellness salons: enquiry replies, aftercare messages, rebooking nudges and review replies on top of your booking software. Needs Sturdy Ai · Business (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "salon",
-        "hair"
-      ]
-    },
-    {
-      "name": "sturdy-ai-legal",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-legal",
-        "ref": "main"
-      },
-      "description": "Business add-on: small law firms and legal practitioners: attendance notes, plain-English client updates and time-entry narratives, with a confidentiality guard. Needs Sturdy Ai · Business (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "legal",
-        "law-firm"
-      ]
-    },
-    {
-      "name": "sturdy-ai-creator",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-creator",
-        "ref": "main"
-      },
-      "description": "Business add-on: creators and solo media businesses: a content calendar, post batches from ideas, sponsor pitches and audience replies in your own voice. Needs Sturdy Ai · Business (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "creator",
-        "content"
-      ]
-    },
-    {
-      "name": "sturdy-ai-sales",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-sales",
-        "ref": "main"
-      },
-      "description": "Work add-on: salespeople: your own quota tracker, call preparation from public information, an objection bank and win stories, with customer data kept out. Needs Sturdy Ai · Work (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "sales",
-        "quota"
-      ]
-    },
-    {
-      "name": "sturdy-ai-healthcare",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-healthcare",
-        "ref": "main"
-      },
-      "description": "Work add-on: nurses, therapists and other healthcare workers: a CPD log, anonymised reflective accounts and revalidation evidence, with a patient-data guard. Needs Sturdy Ai · Work (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "healthcare",
-        "nhs"
-      ]
-    },
-    {
-      "name": "sturdy-ai-office",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-office",
-        "ref": "main"
-      },
-      "description": "Work add-on: office managers, PAs and administrators: meeting minutes, procedure write-ups, travel plans and weekly admin reports, worked in the chat and not stored. Needs Sturdy Ai · Work (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "office",
-        "admin"
-      ]
-    },
-    {
-      "name": "sturdy-ai-jobseeker",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-jobseeker",
-        "ref": "main"
-      },
-      "description": "Personal add-on: people looking for work: check a job ad against your own criteria, track applications, prepare for interviews and plan your search week. Needs Sturdy Ai · Personal (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "job-search",
-        "applications"
-      ]
-    },
-    {
-      "name": "sturdy-ai-fitness",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-fitness",
-        "ref": "main"
-      },
-      "description": "Personal add-on: people training for health or performance: a baseline, a progressive programme, recovery checks and weekly reviews from your own data. Needs Sturdy Ai · Personal (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "fitness",
-        "training"
-      ]
-    },
-    {
-      "name": "sturdy-ai-moving",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-moving",
-        "ref": "main"
-      },
-      "description": "Personal add-on: people moving house: a week-by-week timeline, a change-of-address list and a room-by-room inventory. Needs Sturdy Ai · Personal (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "moving",
-        "house-move"
-      ]
-    },
-    {
-      "name": "sturdy-ai-parent",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-parent",
-        "ref": "main"
-      },
-      "description": "Personal add-on: parents and guardians: a family week plan, school admin tracker, children's health notes kept local, and party planning. Needs Sturdy Ai · Personal (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "parent",
-        "family"
-      ]
-    },
-    {
-      "name": "sturdy-ai-carer",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-carer",
-        "ref": "main"
-      },
-      "description": "Personal add-on: people caring for a family member or friend: a care log kept local, appointment preparation, a support and benefits check and respite planning. Needs Sturdy Ai · Personal (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "carer",
-        "caring"
-      ]
-    },
-    {
-      "name": "sturdy-ai-student",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai.git",
-        "path": "plugins/sturdy-ai-student",
-        "ref": "main"
-      },
-      "description": "Personal add-on: students: a study planner, revision quizzes, essay structure coaching that keeps your own work yours, and a deadline tracker. Needs Sturdy Ai · Personal (installed with it).",
-      "category": "productivity",
-      "tags": [
-        "aios",
-        "student",
-        "study"
-      ]
-    },
-    {
       "name": "sturdy-ai-voice-agency",
       "source": {
         "source": "git-subdir",
@@ -391,6 +167,21 @@
     }
   ],
   "renames": {
-    "sturdy-ai": "sturdy-ai-foundation"
-  }
+    "sturdy-ai": "sturdy-ai-foundation",
+    "sturdy-ai-carer": null,
+    "sturdy-ai-charity": null,
+    "sturdy-ai-chauffeur": null,
+    "sturdy-ai-creator": null,
+    "sturdy-ai-fitness": null,
+    "sturdy-ai-healthcare": null,
+    "sturdy-ai-jobseeker": null,
+    "sturdy-ai-legal": null,
+    "sturdy-ai-moving": null,
+    "sturdy-ai-office": null,
+    "sturdy-ai-parent": null,
+    "sturdy-ai-sales": null,
+    "sturdy-ai-salon": null,
+    "sturdy-ai-student": null
+  },
+  "forceRemoveDeletedPlugins": true
 }
