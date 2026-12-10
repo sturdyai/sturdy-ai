@@ -35,7 +35,9 @@ for pj in sorted(glob.glob(os.path.join(root, "plugins/*/.claude-plugin/plugin.j
     j = json.load(open(pj)); d = os.path.dirname(os.path.dirname(pj)); plugins[j["name"]] = (j, d)
 
 mk = json.load(open(os.path.join(root, ".claude-plugin/marketplace.json")))
-listed = {p["name"] for p in mk["plugins"]}
+# Entries whose code lives in another (private) repo, such as Partner, have no folder here.
+external = {p["name"] for p in mk["plugins"] if isinstance(p.get("source"), dict) and not str(p["source"].get("url", "")).rstrip("/").removesuffix(".git").endswith("sturdyai/sturdy-ai")}
+listed = {p["name"] for p in mk["plugins"]} - external
 for n in plugins:
     if n not in listed: err(f"{n}: not listed in marketplace.json")
 for n in listed:
