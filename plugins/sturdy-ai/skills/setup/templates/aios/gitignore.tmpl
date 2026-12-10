@@ -1,5 +1,5 @@
 # ─── AIOS .gitignore ───
-# This repo commits the owner's instructions, settings and notes. NEVER secrets, never the brains.
+# This repo commits the owner's instructions, settings, notes and its brains. NEVER secrets.
 
 # ── Secrets: NEVER commit (local-only) ──
 .env
@@ -12,9 +12,7 @@
 credentials.json
 token.json
 
-# ── Each brain is its own repo, cloned here. The AIOS repo never tracks them ──
-brains/*/
-!brains/README.md
+# ── Brains are tracked here (brains/<name>/). Their heavy media is ignored below ──
 
 # ── Websites and other repos cloned under os/workspace ──
 os/workspace/*/

@@ -3,13 +3,13 @@ created: {{DATE}}
 type: index
 area: root
 ---
-# {{FULL_NAME}}'s AIOS: index / map
+# {{AIOS_TITLE}}: index / map
 
 The top-level map. One vocabulary everywhere: **`raw/` → `wiki/` → `outputs/`**. From here you are at most two hops from any fact: brain index, then page.
 
 ```
 raw/      ← the in-tray. Drop anything; the AIOS routes it into a brain. Kept empty, local only.
-brains/   ← one git repo per stream, each raw/ → wiki/ → outputs/
+brains/   ← this repo's brains, each raw/ → wiki/ → outputs/
 os/       ← machinery: references, connections, decisions, context, handoff, workspace
 ```
 
@@ -18,6 +18,14 @@ Map files: [[CLAUDE|CLAUDE.md]] · [[BRAINS|BRAINS.md]] · [[Home]] · [[README]
 ## Brains
 
 {{INDEX_BRAIN_LINKS}}
+
+## Your AIOS repos
+
+Side by side in one parent folder (`../<repo>/`). Each has its own Claude project and cloud environment.
+
+| Repo | Holds | Claude project · cloud env |
+|---|---|---|
+{{FLEET_ROWS}}
 
 ## Key pointers
 

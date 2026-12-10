@@ -1,21 +1,24 @@
-# Cloud environment (claude.ai/code and cloud scheduled tasks)
+# Cloud environment (Claude projects, claude.ai/code and cloud scheduled tasks)
 
-Docs: https://code.claude.com/docs/en/cloud-environments (checked 18 Nov 2026).
+Docs: https://code.claude.com/docs/en/cloud-environments and https://code.claude.com/docs/en/plugins/install (checked 10 Dec 2026).
 
-A cloud session clones your AIOS repo from GitHub into a fresh Linux VM. What carries over:
+**The rule: one AIOS repo = one Claude project = one cloud environment.** The personal repo pairs with a "Personal" environment, each company repo with an environment named after the company. An environment holds only that repo's keys (its prefix, e.g. `ABC_`). A cloud scheduled task runs in the environment of the repo it serves.
 
-| Yes, from the clone | No |
+A cloud session clones the attached repos from GitHub into a fresh Linux VM. What carries over:
+
+| Yes | No |
 |---|---|
-| `CLAUDE.md`, `.claude/settings.json` deny rules, `.claude/skills/` in this repo | Plugins on your Mac or enabled in the repo's settings (a cloud session does not install them) |
-| Skills you turn on in your **claude.ai account** (Customize → Skills) | The brains: they are gitignored here, so a cloud session sees only the AIOS repo unless the brain repos are added to the session |
-| The environment's setup script and its environment variables | Your Mac's keychain, CLI logins, MCP logins |
+| `CLAUDE.md`, `.claude/settings.json` deny rules, `.claude/skills/` and every brain in the attached repos | Your Mac's keychain, CLI logins, local key file and MCP logins |
+| Plugins **added to your claude.ai account** at claude.ai/customize/plugins (start a new session after adding) | A marketplace listed only in a repo's `extraKnownMarketplaces`: a cloud session does not add it, so `enabledPlugins` alone is not enough |
+| Connectors added on claude.ai | `.mcp.json` servers |
+| The environment's setup script, its variables and its network secrets | Repo hooks in project threads: deny rules still apply, hooks may not run, so keep cloud connectors read or draft scoped |
 
-So in the cloud: the plugin's skills and hooks do **not** run. Put anything a cloud scheduled task needs in this repo's `.claude/skills/`, or turn the skill on in your claude.ai account.
+So: add the `sturdy-ai` plugin to your claude.ai account once, and every cloud session and scheduled task gets the shared skills.
 
-## Setup
+## Setup, once per repo
 
-1. claude.ai/code → environment (gear) → **Setup script**: paste `os/cloud-env/setup.sh` from this repo. It installs the CLIs you chose and nothing secret.
-2. Add secrets as environment variables in the environment dialog, never in the script (the script is plain text and the cache snapshots the disk).
-3. For a scheduled task that needs a brain, add that brain's repo to the session (the scheduled task editor lets you attach repos) so it is cloned beside the AIOS repo.
-
-Keep the setup script under about five minutes so the environment cache can build.
+1. claude.ai/code → environment picker → **New environment**, named after the repo's area (Personal, the company name).
+2. **Setup script:** paste `os/cloud-env/setup.sh` from this repo. It installs the CLIs you chose and nothing secret. Keep it under about five minutes so the cache can build.
+3. **Secrets** go in the environment dialog as variables or network secrets, never in the script (the script is plain text and the cache snapshots the disk). Only this repo's prefix.
+4. **Claude project:** create one for this repo (claude.ai → Code → New project), attach this repo, pick this environment. Creating a project may ask you to verify your device: you do that click.
+5. **Cross-area work** (a morning brief that reads every area): attach the extra repos; they clone as siblings (`../<repo>/`).

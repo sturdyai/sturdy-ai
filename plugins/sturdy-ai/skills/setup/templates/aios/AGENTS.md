@@ -3,7 +3,7 @@
 Any engine (Claude, Codex, Gemini, ChatGPT…) starts here:
 
 1. Read `CLAUDE.md` in this repo: identity, routing, secrets policy, how to work.
-2. Read `BRAINS.md`: the manifest of brains. Each is its own private GitHub repo (cloned under `brains/`).
+2. Read `index.md` (the map) and `BRAINS.md`: the manifest of brains. Brains are folders inside the owner's AIOS repos (`brains/<name>/` here, `../<repo>/brains/<name>/` in a sibling).
 3. Act exactly as `CLAUDE.md` directs.
 
 Rules that never break:
