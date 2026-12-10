@@ -1,11 +1,13 @@
 ---
 name: agent-build
-description: Build or rebuild a voice agent for a client on the current ElevenLabs platform, from the vendor's live docs, with free validation before any paid run. Use when the owner says "build an agent for", "set up an ElevenLabs agent", "rebuild the agent", "the agent keeps failing, start again", "design the call flow", "which model should the agent use", "what can ElevenLabs do now". NOT for running tests (→ agent-test-loop), changing a live agent (→ agent-change-control) or onboarding the end business (→ client-onboarding).
+description: Build or rebuild a voice agent for a client on the current ElevenLabs platform, from the vendor's live docs, with free validation before any paid run. Use when the owner says "build an agent for", "set up an ElevenLabs agent", "rebuild the agent", "the agent keeps failing, start again", "design the call flow", "which model should the agent use", "what can ElevenLabs do now", or for a quick pitch demo: "build a demo for this website", "demo for this prospect". NOT for running tests (→ agent-test-loop), changing a live agent (→ agent-change-control) or onboarding the end business (→ client-onboarding).
 ---
 
 # Agent build
 
 The platform changes weekly. This skill sets the order and the rules; ElevenLabs' own docs and plugin supply the mechanics. The platform map is in `references/elevenlabs-platform.md` (dated: check the changelog since that date).
+
+**Pitch demo for a prospect?** (a website URL and a 2-3 line brief, no real tools or phone number): follow `references/prospect-demo.md` instead of the steps below. It's free and takes minutes.
 
 0. **Toolchain check (free).**
    - The official ElevenLabs plugin is installed and signed in (`claude plugin marketplace add elevenlabs/plugin`, `claude plugin install elevenlabs@elevenlabs`, then `/mcp`). It brings the hosted MCP and ElevenLabs' Architect skills; lean on them for how each call works.

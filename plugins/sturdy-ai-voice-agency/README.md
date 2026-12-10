@@ -15,7 +15,7 @@ Install both. Where they differ, this plugin wins on spend, testing bar and go-l
 
 | Skill | What it does |
 |---|---|
-| `agent-build` | Build or rebuild an agent from the vendor's live docs, versioned from day one, with free validation before any paid run. Carries a dated map of the whole platform (`skills/agent-build/references/elevenlabs-platform.md`) |
+| `agent-build` | Build or rebuild an agent from the vendor's live docs, versioned from day one, with free validation before any paid run. Carries a dated map of the whole platform (`skills/agent-build/references/elevenlabs-platform.md`). Also does quick pitch demos: a prospect's website in, a demo agent and talk-to link out, in minutes (`references/prospect-demo.md`) |
 | `agent-test-loop` | Run the paid test loop with a spend guard, judging silent faults (tool-call tests, zero tolerance) and catchable faults (pass rate over repeats) differently |
 | `agent-go-live` | Walk the go-live checklist (AI disclosure, guardrails, privacy, Twilio number, monitoring), ending with one unmocked live call |
 | `client-onboarding` | Onboard an end business (for example a salon): scope, access, data region, consent and handover |
