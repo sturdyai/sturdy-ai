@@ -54,6 +54,6 @@ To end the arrangement, remove the partner from each row above, then mark it rem
 
 | System | Route | Auth | Last checked |
 |---|---|---|---|
-| **sturdy-ai-foundation plugin** (skills, guard hooks, agents) | Claude Code plugin, marketplace `sturdyai` (private; read access given by Sturdy Ai) | your own `gh` login | {{DATE}} |
+| **sturdy-ai-foundation plugin** (skills, guard hooks, agents) | Claude Code plugin, marketplace `sturdyai-stable` (public: `sturdyai/sturdy-ai#stable`) | your own `gh` login | {{DATE}} |
 
-The plugin updates itself when auto-update is on for the `sturdyai` marketplace. Sturdy Ai has no access to your repos. Details: `os/references/updates-and-plugin.md`.
+The plugin updates itself when auto-update is on for the `sturdyai-stable` marketplace. Sturdy Ai has no access to your repos. Details: `os/references/updates-and-plugin.md`.

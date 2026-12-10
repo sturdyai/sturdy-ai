@@ -4,29 +4,29 @@ Your AIOS has two parts. Keep them apart in your head:
 
 | Part | Lives in | Who changes it | Updates |
 |---|---|---|---|
-| **Logic**: skills, guard hooks, reviewer agents, the setup wizard | The `sturdy-ai-foundation` Claude Code plugin (marketplace `sturdyai`) | Sturdy Ai | Automatic, once auto-update is on |
+| **Logic**: skills, guard hooks, reviewer agents, the setup wizard | The `sturdy-ai-foundation` Claude Code plugin (marketplace `sturdyai-stable`) | Sturdy Ai | Automatic, once auto-update is on |
 | **Yours**: CLAUDE.md, settings, `os/` notes, every brain | Your own GitHub repos | You and your Claude | Never touched by an update |
 
 Sturdy Ai has **no access to your repos**. The plugin is the same for every client and holds no data of yours.
 
 ## Channel: stable
 
-You install from the **stable** channel: the `sturdyai` marketplace pins every plugin to Sturdy Ai's tested `stable` branch (your settings also carry `"ref": "stable"`). Sturdy Ai changes and tests the plugin on a separate test channel first; only a tested release reaches stable, so an update never lands half-finished.
+You install from the **stable** channel: `sturdyai/sturdy-ai#stable`, the marketplace named `sturdyai-stable` (your settings carry `"ref": "stable"`). Sturdy Ai changes and tests the plugins on the `latest` channel (`sturdyai/sturdy-ai#latest`, marketplace `sturdyai-latest`) first; only a tested release reaches stable, so an update never lands half-finished.
 
 ## Auto-update
 
-Setup switches it on for you: your `.claude/settings.json` marks the `sturdyai` marketplace with `"autoUpdate": true`. (Third-party marketplaces are off by default; that setting turns it on without any menu.)
+Setup switches it on for you: your `.claude/settings.json` marks the `sturdyai-stable` marketplace with `"autoUpdate": true`. (Third-party marketplaces are off by default; that setting turns it on without any menu.)
 
 - It runs in an interactive session, a random delay of up to ten minutes after your first message. The running session keeps the old version; you see `Plugin updated · Run /reload-plugins to apply`, and the next session loads it.
 - The marketplace is public, so the background check needs no login. `gh auth setup-git` is still worth running once, so git never stops to prompt. Never put a token in a file.
-- If you ever need to switch it by hand: `/plugin` → **Marketplaces** → `sturdyai` → **Enable auto-update**.
+- If you ever need to switch it by hand: `/plugin` → **Marketplaces** → `sturdyai-stable` → **Enable auto-update**.
 - Without a GitHub SSH key, add `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to `~/.zshrc`.
 
 ## Update by hand
 
 ```bash
-claude plugin marketplace update sturdyai
-claude plugin update sturdy-ai-foundation@sturdyai
+claude plugin marketplace update sturdyai-stable
+claude plugin update sturdy-ai-foundation@sturdyai-stable
 ```
 
 Then restart Claude Code, or run `/reload-plugins`.
