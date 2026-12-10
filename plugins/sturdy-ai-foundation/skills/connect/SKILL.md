@@ -67,8 +67,18 @@ Then these rules, in order:
 7. **One key per platform per caller.** If a key already connects that platform to the caller (Claude, or another tool calling it), widen that key's permissions; never create a second. Create a key only when that caller has none on that platform. Claude on the Mac and in the cloud is one caller: the cloud secret holds the same key.
 8. **Checked, not assumed.** A route is ✓ only after a read-only call from that place (Mac or cloud). Status says where and when.
 9. **Official connectors only.** Use the connector directory's official entry (from the vendor or Anthropic). A third-party or custom connector only when no official one exists, or the official one lacks a tool a job needs: say which, and get the owner's OK.
+10. **A missing tool is a failed route, not a missing capability.** If a route has no tool for the job, or is signed in to the wrong account, treat it as failed and use the next route in the register that has one. Never tell the owner something can't be done until every route has been tried. Google is the usual case: the claude.ai Gmail, Calendar and Drive connectors cover mail, events and whole files for one account only. Everything else goes to that account's `gws` login (the core scope set covers it):
 
-**Routing rule** (it sits at the top of `os/connections.md`, and you follow it): use the first route. If it fails, say which route failed and use the next. Reads may switch after telling the user. Anything that sends, posts, spends, deletes or changes asks "OK?" before a second route. Email is drafts only. Never read a key file. API keys are pasted by the user into the gitignored local key file only.
+    | Job | Connector gap | gws route |
+    |---|---|---|
+    | A person's address, phone or email | no Contacts tool | `gws people people searchContacts --params '{"query":"<name>","readMask":"names,emailAddresses,phoneNumbers,addresses"}'`. Send it once with `"query":""` first: Google warms its cache. No match? Search their emails (`gws gmail users messages list --params '{"userId":"me","q":"<name>"}'`) before saying "not found", because auto-saved "other contacts" aren't in the core scopes |
+    | To-dos, forms, Meet records | no tool | `gws tasks`, `gws forms`, `gws meet` |
+    | Signatures, forwarding, filters, vacation reply | no settings tools | `gws gmail users settings` |
+    | Edit part of a Doc, Sheet or Slide | Drive reads and writes whole files | `gws docs`, `gws sheets`, `gws slides` |
+    | Another Google account (personal, a dormant venture) | connectors see one login | that account's `gws` login: its venture's cloud environment, or its Mac profile |
+    | GA4, Tag Manager, Search Console | no connector | Google REST with the `gws` login's token, where those scopes are granted |
+
+**Routing rule** (it sits at the top of `os/connections.md`, and you follow it): use the first route. If it fails, or has no tool for the job (rule 10), say which route failed and use the next. Reads may switch after telling the user. Anything that sends, posts, spends, deletes or changes asks "OK?" before a second route. Email is drafts only. Never read a key file. API keys are pasted by the user into the gitignored local key file only.
 
 ---
 
