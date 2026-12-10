@@ -40,7 +40,7 @@ Every route gets **only the access the solutions in use need**, set when it is c
 
 ## Partner access
 
-Admin invites given to your support partner so they can help you without ever holding your passwords. Recorded by `/sturdy-ai-foundation:setup` (step "partner admin access"). Your company AIOS repo only if you said yes during setup. **Never** on your personal repo, your inbox, meeting notes, your Claude account or your bank.
+Admin invites given to your support partner so they can help you without ever holding your passwords. Recorded by `/sturdy-ai-foundation:setup` (step "partner admin access"). **Never** on personal repos, your inbox, meeting notes, your Claude account or your bank.
 
 Partner email: `{{PARTNER_EMAIL}}`
 
@@ -56,4 +56,4 @@ To end the arrangement, remove the partner from each row above, then mark it rem
 |---|---|---|---|
 | **sturdy-ai-foundation plugin** (skills, guard hooks, agents) | Claude Code plugin, marketplace `sturdyai-stable` (public: `sturdyai/sturdy-ai#stable`) | your own `gh` login | {{DATE}} |
 
-The plugin updates itself when auto-update is on for the `sturdyai-stable` marketplace. Sturdy Ai has no access to your repos, except admin on the company repo if you said yes during setup (see Partner access). Details: `os/references/updates-and-plugin.md`.
+The plugin updates itself when auto-update is on for the `sturdyai-stable` marketplace. Sturdy Ai has no access to your repos. Details: `os/references/updates-and-plugin.md`.
