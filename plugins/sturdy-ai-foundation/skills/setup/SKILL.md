@@ -66,7 +66,7 @@ Then the **setup questions** (these are logistics, not intake):
 - **D. Reply style.** Short bullet answers, or fuller? (Default: short, bullets, plain English.)
 - **E. Repo names.** Confirm `<slug>-personal-aios` and each `<company>-aios` (company short name, kebab-case).
 
-- **F. Partner admin access.** "Do you want Sturdy Ai to help you run your business tools? If yes, you invite `team@sturdyai.uk` as an admin on each one (Step 6b); your passwords never change hands." Default yes with `team@sturdyai.uk`; they may give another email or say no (then skip Step 6b and set `PARTNER_EMAIL` to `none`). Then, separately: "Should Sturdy Ai also have admin on your company AIOS repo, so we can fix and improve it for you? Your personal repo stays private either way." Default no; a yes sets `PARTNER_GITHUB` (default `joesturdy01`, Sturdy Ai's GitHub).
+- **F. Partner admin access.** "Do you want Sturdy Ai to help you run your business tools? If yes, you invite `team@sturdyai.uk` as an admin on each one (Step 6b); your passwords never change hands." Default yes with `team@sturdyai.uk`; they may give another email or say no (then skip Step 6b and set `PARTNER_EMAIL` to `none`). Then ask once, plainly: "Add Sturdy Ai as admin on your company AIOS repo for support? Recommended if Sturdy Ai builds or looks after your system. Never your personal repo, and you can remove it any time." A yes sets `PARTNER_GITHUB` (default `joesturdy01`, Sturdy Ai's GitHub); a no sets `none`. Updates never need it: they arrive through the plugin.
 
 Compute `slug` = their first name, lower-case kebab.
 
@@ -187,7 +187,7 @@ The catch-up of each repo from GitHub happens separately, at each session start,
 
 The owner does the clicks (their account; creating a project may ask them to verify their device); you give the exact path and wait for "done". Follow `os/references/cloud-environment.md` in each repo:
 
-1. **Plugin in the cloud:** claude.ai/customize/plugins → Add marketplace → the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; `stable` is the default branch, so this gives `sturdyai-stable`) and the `sturdy-ai-foundation` plugin (plus any Area or add-on they installed). A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
+1. **Plugin in the cloud:** claude.ai/customize/plugins → Add marketplace → the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; `stable` is the default branch, so this gives `sturdyai-stable`) and the `sturdy-ai-foundation` plugin (plus any Area or add-on they installed). Leave **Sync automatically** on for that marketplace, so cloud sessions get each release too. A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
 2. **One cloud environment per repo**, named after the area (`Personal`, the company name): paste that repo's `os/cloud-env/setup.sh` as the Setup script; secrets only under that repo's prefix, as variables or network secrets, never in the script.
 3. **One Claude project per repo**, named after the repo's area, with that repo attached and that environment selected. The personal project may also attach the company repos for cross-area work (a morning brief).
 4. Fill the project and environment names into the `FLEET_ROWS` table if they differ from the plan, in every repo, and push.
