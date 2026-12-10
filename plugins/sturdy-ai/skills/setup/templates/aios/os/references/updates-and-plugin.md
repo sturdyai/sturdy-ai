@@ -18,7 +18,7 @@ You install from the **stable** channel (`#stable`, and `"ref": "stable"` in you
 Setup switches it on for you: your `.claude/settings.json` marks the `sturdyai` marketplace with `"autoUpdate": true`. (Third-party marketplaces are off by default; that setting turns it on without any menu.)
 
 - It runs in an interactive session, a random delay of up to ten minutes after your first message. The running session keeps the old version; you see `Plugin updated · Run /reload-plugins to apply`, and the next session loads it.
-- Because the marketplace is private, the background check needs git to hold your GitHub login. `gh auth setup-git` does that once. A `GITHUB_TOKEN` in your environment is not enough on its own, and you never put a token in a file.
+- The marketplace is public, so the background check needs no login. `gh auth setup-git` is still worth running once, so git never stops to prompt. Never put a token in a file.
 - If you ever need to switch it by hand: `/plugin` → **Marketplaces** → `sturdyai` → **Enable auto-update**.
 - Without a GitHub SSH key, add `export CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` to `~/.zshrc`.
 

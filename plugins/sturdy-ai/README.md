@@ -30,7 +30,7 @@ claude plugin install sturdy-ai@sturdyai
 claude plugin update sturdy-ai@sturdyai   # later, to update by hand
 ```
 
-The marketplace is private: see the repo README for access. `hooks/` guard is best-effort, a safety net and not a security boundary; the deny rules the wizard writes are the primary control.
+The marketplace is public (source-available, PolyForm Shield): no access invite needed. `hooks/` guard is best-effort, a safety net and not a security boundary; the deny rules the wizard writes are the primary control.
 
 Nothing here is specific to one client. A plugin cannot ship CLAUDE.md or deny rules as live config, so the wizard writes those into the client's own repo.
 
