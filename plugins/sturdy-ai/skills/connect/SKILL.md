@@ -46,6 +46,28 @@ Why: Claude Code's tool search (on by default) loads only MCP tool names until a
 
 > Override only with a stated reason.
 
+### Which route, where (the rule set on top)
+
+The job picks the route (the integration rule above). **Where Claude is running decides which routes exist.** Check that first, every time:
+
+| Where Claude runs | MCP | CLI | API |
+|---|---|---|---|
+| **Mac session** (Claude Desktop or Code) | connectors added in Claude Desktop | CLIs installed and logged in on the Mac | keys in the local key file, through a script in the repo |
+| **Cloud thread or project** | claude.ai connectors only (`.mcp.json` is not loaded) | only CLIs the environment's setup script installs | the environment's network secrets: the proxy adds the key on the way out, so the session never holds it. A CLI that refuses to start without a key gets a dummy value |
+| **Cloud scheduled task** | the connectors the task was given | as a cloud thread | as a cloud thread. Route 1 for anything unattended |
+
+Then these rules, in order:
+
+1. **Route 1 not available here?** Use the next route that is, and say so in one line ("Stripe CLI isn't in this environment, used the API").
+2. **Reads:** MCP for a quick look in chat, CLI for bulk or repeat reads, an API script when the same read runs on a schedule.
+3. **Writes** (send, post, spend, delete, change): one writer per item. Use the route the job's skill names. A second route asks "OK?" first. Email is drafts only, on every route.
+4. **Never fake a route.** No CLI or no MCP exists: the cell says `none`. Don't build a custom tool to fill it.
+5. **Cloud parity.** Every route a cloud job needs is set up in that venture's environment: host allowed, secret added, CLI installed by the setup script. The register's **Cloud** column says which routes work there. Install the vendor's official CLI in the setup script and give it a placeholder key (an environment variable such as `STRIPE_API_KEY=sk_live_proxy_injected`); the proxy swaps in the real one. Node CLIs ignore the proxy unless `NODE_USE_ENV_PROXY=1`, so the setup script gives them a one-line wrapper.
+6. **One account, one register.** A tool sits in the `os/connections.md` of the repo whose account (key prefix) it uses. Another repo that borrows the account lists it as `uses <repo>'s account` and points there; it doesn't repeat the detail. Tool reference docs live in the same repo as the register row.
+7. **One key per platform per caller.** If a key already connects that platform to the caller (Claude, or another tool calling it), widen that key's permissions; never create a second. Create a key only when that caller has none on that platform. Claude on the Mac and in the cloud is one caller: the cloud secret holds the same key.
+8. **Checked, not assumed.** A route is ✓ only after a read-only call from that place (Mac or cloud). Status says where and when.
+9. **Official connectors only.** Use the connector directory's official entry (from the vendor or Anthropic). A third-party or custom connector only when no official one exists, or the official one lacks a tool a job needs: say which, and get the owner's OK.
+
 **Routing rule** (it sits at the top of `os/connections.md`, and you follow it): use the first route. If it fails, say which route failed and use the next. Reads may switch after telling the user. Anything that sends, posts, spends, deletes or changes asks "OK?" before a second route. Email is drafts only. Never read a key file. API keys are pasted by the user into the gitignored local key file only.
 
 ---
@@ -70,7 +92,7 @@ Ask which they want. Let them tick several; you'll do them one at a time.
    - Run the auth / login for the chosen mechanism (`heygen auth status`, `gws auth login`, etc.).
    - **Verify with a read-only call** ("who am I", "list 3"). If it errors, diagnose and fix live — wrong key, missing scope, env not exported — and append the fix to the reference doc.
 4. **Do the other routes the tool has.** Repeat 1 to 3 for route 2 and route 3 (MCP, CLI, API: whichever exist; say "no CLI exists" rather than invent one). Each one is verified with its own read-only call.
-5. **Confirm:** "✓ {tool} connected on <routes>." Write the `os/connections.md` row as `job | route 1 | route 2 | route 3 | status | account`, with `mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`, `cli:<command>`, `api:<script>`, and status `✓ <date>` only when every listed route verified (an MCP only once it is added on claude.ai **and** in Claude Desktop), otherwise `partial: <which route fails>`. Move to the next ticked tool.
+5. **Confirm:** "✓ {tool} connected on <routes>." Write the `os/connections.md` row as `job | tool | route 1 | route 2 | route 3 | cloud | status | account` (**cloud** = the routes that work in that venture's cloud environment, or `none`), with `mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`, `cli:<command>`, `api:<script>`, and status `✓ <date>` only when every listed route verified (an MCP only once it is added on claude.ai **and** in Claude Desktop), otherwise `partial: <which route fails>`. Move to the next ticked tool.
 
 ### Step W3 — Wire the tools to each other
 Once every ticked tool is connected to Claude (or when the owner asks), connect the tools **to each other**, so data moves between them on its own and Claude does not have to be asked each time.
@@ -105,7 +127,7 @@ Trigger: "connect {tool}" or a docs URL.
 
 ## Rules
 
-- **Route by the integration rule** (API if unattended, a known CLI for control, MCP for everything else; connect all three where they exist, and fall back MCP → CLI → API → browser, following the routing rule above), unless the user gives an explicit override reason. Record every route, in order, in the `os/connections.md` row (`job | route 1 | route 2 | route 3 | status`).
+- **Route by the integration rule** (API if unattended, a known CLI for control, MCP for everything else; connect all three where they exist, and fall back MCP → CLI → API → browser, following the routing rule above), unless the user gives an explicit override reason. Record every route, in order, in the `os/connections.md` row (`job | tool | route 1 | route 2 | route 3 | cloud | status | account`), and pick by **Which route, where**.
 - **Secrets live only in the local key file (`.env`, gitignored); the user pastes them there and you never read it.** `os/connections.md` and every `os/references/` doc record *that* a tool is connected and *how* — never the credential. Confirm `.env` is gitignored; never echo a pasted key back.
 - **Never make a non-technical user edit a file or run a raw command.** They paste a key; you do the rest. Always end a tool on a green ✓ verification, not "it should work now."
 - **Official docs only.** Cite the source URL. Don't reconstruct an API from memory — go read current docs.
