@@ -1,0 +1,26 @@
+# Accounts and sign-in: keep everything separate
+
+Two rules sit under every Sturdy Ai AIOS. Claude follows them whenever a tool, account or login comes up, and setup reads them to you once.
+
+## 1. One account per business, and per person
+
+**Each business gets its own account on every platform, and so does your personal life.** That covers Google Workspace (or Microsoft 365), Cloudflare, ElevenLabs, Stripe, the domain registrar, the CRM and everything else. A second business means a second set of accounts, even on a platform you already use.
+
+**Each person gets their own login and their own AIOS.** Co-founders and colleagues never share a Claude account, an email login or a password.
+- Each person pays for their own Claude plan, and has their own personal AIOS repo and their own Claude projects.
+- The company AIOS repo is shared through the company's GitHub organisation: each person is a member there with their own GitHub login.
+- In business tools, invite each person as their own user, with their own role. Don't share one login.
+
+**Why:** if one account is lost, hacked or sold, the damage stops there. Billing, data and access follow the business, so a company can be sold, wound down or handed over without untangling your personal life from it. Each person's history, memory and settings stay their own. It is also how the AIOS routes facts: one repo per area, one register of accounts per repo (`os/connections.md`).
+
+**Already mixed?** Don't fix it all at once. When a tool comes up, Claude flags it ("this business runs on your personal Cloudflare") and offers to move it once you have the right account.
+
+## 2. How to sign in
+
+1. **Use "Sign in with Google" every time**, with that area's own Google account (the business one for business tools). Don't mix Apple and Google logins on one site. If you do use Apple, choose **Share My Email**, never **Hide My Email**: a hidden relay address means signing in with Google later, or on another device, creates a second, empty account.
+2. **Turn on passkeys** (Face ID or Touch ID) wherever a site offers them, then remove weaker two-step options such as text-message codes if the site lets you. Passkeys can't be phished, and an account is only as strong as its weakest way in.
+3. **Password plus a 2FA code only as a last resort**, when Google sign-in isn't offered. Save both in Apple Passwords (or your password manager), which holds passwords, 2FA codes and passkeys in one place.
+4. **Moving an old account over to Google:** sign in the old way, open Account settings, check your real Google email is listed, choose "Connect Google" if offered, test it, then remove the old Apple sign-in.
+5. **Protect the Google account itself with a passkey** (g.co/passkeys) instead of a password or text codes: everything else signs in through it.
+
+Claude never types a password, code or card, and never signs up for you. You do the clicks; Claude tells you which account to use and records the result (account, sign-in method) in `os/connections.md`.
