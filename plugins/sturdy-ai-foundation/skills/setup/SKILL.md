@@ -5,7 +5,7 @@ description: Fresh-install wizard for a new Sturdy Ai AIOS. Use on "run setup", 
 
 # Setup: build a fresh AIOS (done with the owner, beside them)
 
-Outcome: a working AIOS in this folder, every repo created **in the owner's own GitHub accounts with their own `gh` login**, so Sturdy Ai has no access to any of it unless the owner opts in to one company-repo invite (question F, Step 6b). Fresh installs only; there is no migrate mode (converting an old single-repo or repo-per-brain AIOS follows "Converting someone" in Sturdy Ai's structure guide, by hand with the owner).
+Outcome: a working AIOS in this folder, every repo created **in the owner's own GitHub accounts with their own `gh` login**, so Sturdy Ai has no access to any of it. Fresh installs only; there is no migrate mode (converting an old single-repo or repo-per-brain AIOS follows "Converting someone" in Sturdy Ai's structure guide, by hand with the owner).
 
 **The shape you are building (Sturdy Ai standard since 9 Dec 2026)**
 
@@ -66,7 +66,7 @@ Then the **setup questions** (these are logistics, not intake):
 - **D. Reply style.** Short bullet answers, or fuller? (Default: short, bullets, plain English.)
 - **E. Repo names.** Confirm `<slug>-personal-aios` and each `<company>-aios` (company short name, kebab-case).
 
-- **F. Partner admin access.** "Do you want Sturdy Ai to help you run your business tools? If yes, you invite `team@sturdyai.uk` as an admin on each one (Step 6b); your passwords never change hands." Default yes with `team@sturdyai.uk`; they may give another email or say no (then skip Step 6b and set `PARTNER_EMAIL` to `none`). Then ask once, plainly: "Add Sturdy Ai as admin on your company AIOS repo for support? Recommended if Sturdy Ai builds or looks after your system. Never your personal repo, and you can remove it any time." A yes sets `PARTNER_GITHUB` (default `joesturdy01`, Sturdy Ai's GitHub); a no sets `none`. Updates never need it: they arrive through the plugin.
+- **F. Partner admin access.** "Do you want Sturdy Ai to help you run your business tools? If yes, you invite `team@sturdyai.uk` as an admin on each one (Step 6b); your passwords never change hands." Default yes with `team@sturdyai.uk`; they may give another email or say no (then skip Step 6b and set `PARTNER_EMAIL` to `none`).
 
 Compute `slug` = their first name, lower-case kebab.
 
@@ -95,7 +95,6 @@ Write **one `answers-<repo>.json` per repo** (outside every repo: use the sessio
 | `AIOS_PATH` | per repo: absolute path of that repo's folder |
 | `PLIST_LABEL` | per repo: `uk.sturdyai.aios-raw-watch.<repo>` |
 | `PARTNER_EMAIL` | the partner's email for admin invites (question F). Default `team@sturdyai.uk` (Sturdy Ai). |
-| `PARTNER_GITHUB` | the partner's GitHub login for the company-repo invite (question F), or `none`. Default `none`; `joesturdy01` (Sturdy Ai) when the owner opts in. |
 
 Validate each before writing anything real: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/scaffold.py" aios answers-<repo>.json <repo> --check` must report no UNRESOLVED placeholders.
 
@@ -164,9 +163,7 @@ Skip if the owner said no in question F. Otherwise, with their yes, they invite 
 
 Only tools the owner actually uses and that belong to the business. The owner does the click (it is their account); you give the exact path, wait for "done", and never ask for a password or code. Then add one row each to **Partner access** in the company repo's `os/connections.md`: tool, role, date invited, accepted yes/no.
 
-**Company AIOS repo (opt-in only).** If `PARTNER_GITHUB` is not `none`, invite it as an admin collaborator on each **company** repo, never the org as a whole: `gh api -X PUT repos/<org>/<company>-aios/collaborators/<PARTNER_GITHUB> -f permission=admin`. Confirm with `gh api repos/<org>/<company>-aios/invitations --jq '.[].invitee.login'`, add a **Partner access** row (GitHub, admin on `<company>-aios`, date, accepted no), and tell the owner they can remove it any time in the repo's Settings → Collaborators.
-
-**Never invite the partner to:** their personal AIOS repo, their inbox, meeting notes, their Claude account or the bank, even if asked during setup. If a tool holds one of those, skip it and say why in one line.
+**Never invite the partner to:** any of their AIOS repos (personal or company), their GitHub org, their inbox, meeting notes, their Claude account or the bank. Their data stays theirs: updates arrive through the plugin, drift is fixed by the weekly AIOS check (Step 8), and support runs on shared session links and screenshots. If a tool holds one of those, skip it and say why in one line.
 
 ## Step 7: raw/ auto-sync (in-tray watcher)
 
@@ -187,10 +184,11 @@ The catch-up of each repo from GitHub happens separately, at each session start,
 
 The owner does the clicks (their account; creating a project may ask them to verify their device); you give the exact path and wait for "done". Follow `os/references/cloud-environment.md` in each repo:
 
-1. **Plugin in the cloud:** claude.ai/customize/plugins → Add marketplace → the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; `stable` is the default branch, so this gives `sturdyai-stable`) and the `sturdy-ai-foundation` plugin (plus any Area or add-on they installed). Leave **Sync automatically** on for that marketplace, so cloud sessions get each release too. A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
+1. **Plugin in the cloud:** claude.ai/customize/plugins → Add marketplace → the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; `stable` is the default branch, so this gives `sturdyai-stable`) and the `sturdy-ai-foundation` plugin (plus any Area or add-on they installed). In the Add marketplace dialog, leave **Sync automatically** on, so cloud sessions get each release too. A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
 2. **One cloud environment per repo**, named after the area (`Personal`, the company name): paste that repo's `os/cloud-env/setup.sh` as the Setup script; secrets only under that repo's prefix, as variables or network secrets, never in the script.
 3. **One Claude project per repo**, named after the repo's area, with that repo attached and that environment selected. The personal project may also attach the company repos for cross-area work (a morning brief).
 4. Fill the project and environment names into the `FLEET_ROWS` table if they differ from the plan, in every repo, and push.
+5. **Weekly AIOS check, one cloud scheduled task per repo** (desktop app: Scheduled → New task → **Cloud**, or `/schedule`): every Monday 07:00 their time, that repo attached, that repo's environment, the prompt from the repo's `os/ROUTINES.md` § "Weekly AIOS check". Ask them to press **Run now** once and check it writes a line to `os/maintenance-log.md`. This is how the AIOS stays on the current Sturdy Ai standard without Sturdy Ai ever having access.
 
 Read them the one limit that matters: in cloud project threads repo hooks may not run, so cloud connectors stay read or draft scoped, and a "send an email" request must be refused before go-live (test it once).
 

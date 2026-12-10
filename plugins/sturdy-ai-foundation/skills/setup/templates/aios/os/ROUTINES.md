@@ -1,10 +1,10 @@
 # Scheduled tasks — your AIOS working while your laptop is closed
 
-Scheduled tasks are Claude agents that run on a timetable. Two ship with every Sturdy AIOS. **Activate them at the END of onboarding — *after* you've wired your connections** (mail, calendar, etc.), because they depend on those.
+Scheduled tasks are Claude agents that run on a timetable. Three ship with every Sturdy AIOS. The **Weekly AIOS check** (§3) is set up during setup itself; the other two come once your connections are wired. **Activate them at the END of onboarding — *after* you've wired your connections** (mail, calendar, etc.), because they depend on those.
 
 > **Use CLOUD scheduled tasks** so they run on Anthropic's infrastructure with your laptop closed — create them with **`/schedule`** in the Claude Code CLI, or in the desktop app: **Scheduled → New task → Cloud**. Cloud scheduled tasks clone your repos from GitHub and use your wired connectors. *(Older versions of the app call this page **Routines**. Local tasks only run while the app is open — fine for testing, not for daily value.)*
 >
-> Heads-up: cloud scheduled tasks are rate-limited (~5 runs/day on Pro, 15 on Max). One daily + one weekly is well within that.
+> Heads-up: cloud scheduled tasks are rate-limited (~5 runs/day on Pro, 15 on Max). One daily + two weekly is well within that.
 
 ---
 
@@ -34,9 +34,20 @@ Scheduled tasks are Claude agents that run on a timetable. Two ship with every S
 
 ---
 
+## 3. Weekly AIOS check — keeps the system on the current standard
+
+**Schedule:** weekly, Monday 07:00. One per AIOS repo, in that repo's cloud environment.
+
+**What it does:** checks the Sturdy Ai plugins are current, runs the setup checks and `/sturdy-ai-foundation:audit` against the plugin's current standard, fixes structural drift itself (settings, missing standard files, plugin-owned reference docs) and logs every change in `os/maintenance-log.md`. It never edits your brains or `CLAUDE.md`: changes there are listed as suggestions for you. Sturdy Ai never needs access to your repos for this.
+
+**Scheduled task prompt (paste into `/schedule`):**
+> "Run the weekly AIOS check from the sturdy-ai-foundation update skill (§ Weekly AIOS check) on this repo. Fix structural drift only, never brains or CLAUDE.md, push only the files you changed, and append one dated entry to os/maintenance-log.md saying what you checked, fixed and suggest."
+
+---
+
 ## Activate at onboarding (after connections)
 
-`/sturdy-ai-foundation:setup` will offer to set these up once your connections are wired. Or do it yourself:
+`/sturdy-ai-foundation:setup` creates the Weekly AIOS check with you, and offers the other two once your connections are wired. Or do it yourself:
 - **CLI:** `/schedule` → paste the prompt → set the cadence → choose **cloud**.
 - **App:** Scheduled → New task → **Cloud** → paste prompt + schedule.
 
