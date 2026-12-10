@@ -90,6 +90,8 @@ Pick one. To switch, remove the one you have (`claude plugin marketplace remove 
 
 **Sturdy Ai · Partner** is for AI and automation partners who run the client journey (Identify, Develop, Adopt). It is listed in this marketplace (`sturdy-ai-partner@sturdyai-stable`), but its code lives in the private [sturdyai/sturdy-ai-partner](https://github.com/sturdyai/sturdy-ai-partner), so it installs only for licensed partners with access to that repository; anyone else gets a refused download. Ask team@sturdyai.uk.
 
+**On claude.ai:** claude.ai reads this catalogue without your GitHub login, so it leaves Partner out. Licensed partners add the partner repo as its own marketplace instead: Customize › Plugins › Add marketplace › `sturdyai/sturdy-ai-partner` (connect GitHub when asked), then install Sturdy Ai · Partner from `sturdyai-partner-stable`. Keep Foundation and Business from this marketplace.
+
 ## Updates
 
 Setup switches auto-update on for this marketplace (`"autoUpdate": true` in your AIOS `.claude/settings.json`). By hand:
@@ -110,7 +112,7 @@ IDs are `sturdy-ai-<word>`; display names are "Sturdy Ai · <Word>"; an add-on's
 - **Branches:** `latest` is where all work happens (pull requests go to `latest`, never to `stable`). `stable` is what clients get and is the default branch. Never push to `stable` by hand: `os/bin/plugin-release.sh promote` (in the AIOS) runs the test gate on `latest`, then publishes it to `stable`.
 - **Catalogues:** on `latest`, `.claude-plugin/marketplace.json` is the latest catalogue (`sturdyai-latest`, every pack). `.claude-plugin/marketplace.stable.json` is what `stable` will become (`sturdyai-stable`, live packs only). Promote copies `latest` to `stable` and swaps that file in as `stable`'s `marketplace.json`. Plugins in this repo use relative sources, so each channel serves the plugins on its own branch.
 - **Releasing a new pack:** list it in `marketplace.json` first, and add it to `marketplace.stable.json` in the PR that makes it live. Work in progress never goes in the stable file.
-- **Private plugins (Partner):** listed with a `git-subdir` source pointing at the private `sturdyai/sturdy-ai-partner`, pinned to its `latest` or `stable` branch. Promote moves that repo's `stable` too. Without access the install is refused cleanly (tested 10 Dec 2026).
+- **Private plugins (Partner):** listed with a `git-subdir` source pointing at the private `sturdyai/sturdy-ai-partner`, pinned to its `latest` or `stable` branch. Promote moves that repo's `stable` too. Without access the install is refused cleanly (tested 10 Dec 2026). For claude.ai the partner repo also carries its own catalogues (`sturdyai-partner-stable` / `-latest`); promote publishes its stable file the same way, and its default branch is `stable`.
 - **Removing a plugin:** delete its entry from both files and add `"<name>": null` to `renames` (append-only). `forceRemoveDeletedPlugins` is `true` on latest and `false` on stable, so unlisting a pack from stable never uninstalls anyone ([Anthropic](https://code.claude.com/docs/en/plugins/host-marketplace#uninstall-removed-plugins-from-users-machines)).
 - **Renaming a plugin:** never just change `name`. Add the old → new pair to `renames` in both files ([Anthropic](https://code.claude.com/docs/en/plugins/host-marketplace#rename-or-remove-a-plugin)). `sturdy-ai` → `sturdy-ai-foundation` on 10 Dec 2026.
 - Bump `version` in a plugin's `plugin.json` on every change, or installs stay on the cached copy.
