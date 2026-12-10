@@ -40,7 +40,7 @@ Every route gets **only the access the solutions in use need**, set when it is c
 
 ## Partner access
 
-Admin invites given to your support partner so they can help you without ever holding your passwords. Recorded by `/sturdy-ai-foundation:setup` (step "partner admin access"). **Never** on personal repos, your inbox, meeting notes, your Claude account or your bank.
+Admin invites given to your support partner so they can help you without ever holding your passwords. Recorded by `/sturdy-ai-foundation:setup` (step "partner admin access"). Your company AIOS repo only if you said yes during setup. **Never** on your personal repo, your inbox, meeting notes, your Claude account or your bank.
 
 Partner email: `{{PARTNER_EMAIL}}`
 
