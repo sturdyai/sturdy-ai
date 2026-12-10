@@ -1,6 +1,6 @@
 # Connections
 
-> **Routing rule (read first).** Check where you are running (Mac or cloud): the **Cloud** column says which routes work in a cloud thread or scheduled task. Use the first route that works there. If it fails, say which route failed and use the next. Reads may switch after telling the user. Anything that sends, posts, spends, deletes or changes asks "OK?" before a second route. Email is drafts only. Never read a key file.
+> **Routing rule (read first).** Check where you are running (Mac or cloud): the **Cloud** column says which routes work in a cloud thread or scheduled task. Use the first route that works there. If it fails, or has no tool for the job (the Gmail connector has no Contacts, for example), say which route failed and use the next: never say "can't" until every route has been tried. Reads may switch after telling the user. Anything that sends, posts, spends, deletes or changes asks "OK?" before a second route. Email is drafts only. Never read a key file.
 
 Registry of every system your AIOS can reach. Filled by `/sturdy-ai-foundation:setup` from your answers; expanded as you wire new tools with `/sturdy-ai-foundation:connect`. `/sturdy-ai-foundation:audit` checks this file for domain coverage and freshness.
 
