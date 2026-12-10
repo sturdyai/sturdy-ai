@@ -8,7 +8,6 @@
     "url": "https://sturdyai.uk"
   },
   "homepage": "https://sturdyai.uk",
-  "icon": "./assets/icon.png",
   "repository": "https://github.com/sturdyai/sturdy-ai",
   "license": "PolyForm-Shield-1.0.0",
   "keywords": [
