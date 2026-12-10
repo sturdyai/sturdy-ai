@@ -36,9 +36,9 @@ Scheduled tasks are Claude agents that run on a timetable. Three ship with every
 
 ## 3. Weekly AIOS check — keeps the system on the current standard
 
-**Schedule:** weekly, Monday 07:00. One per AIOS repo, in that repo's cloud environment.
+**Schedule:** weekly, Monday 07:00. Exactly one per AIOS repo, named `Weekly AIOS check · <repo>`, in that repo's cloud environment. If it already exists, don't make another.
 
-**What it does:** checks the Sturdy Ai plugins are current, runs the setup checks and `/sturdy-ai-foundation:audit` against the plugin's current standard, fixes structural drift itself (settings, missing standard files, plugin-owned reference docs) and logs every change in `os/maintenance-log.md`. It never edits your brains or `CLAUDE.md`: changes there are listed as suggestions for you. Sturdy Ai never needs access to your repos for this.
+**What it does:** updates the Sturdy Ai marketplace and the plugins you already have (never adds or installs anything, so nothing duplicates), runs the setup checks and `/sturdy-ai-foundation:audit` against the plugin's current standard, fixes structural drift itself (settings, missing standard files, plugin-owned reference docs) and logs every change in `os/maintenance-log.md`. It never edits your brains or `CLAUDE.md`: changes there are listed as suggestions for you. Sturdy Ai never needs access to your repos for this.
 
 **Scheduled task prompt (paste into `/schedule`):**
 > "Run the weekly AIOS check from the sturdy-ai-foundation update skill (§ Weekly AIOS check) on this repo. Fix structural drift only, never brains or CLAUDE.md, push only the files you changed, and append one dated entry to os/maintenance-log.md saying what you checked, fixed and suggest."
