@@ -75,7 +75,7 @@ claude plugin install sturdy-ai-self-storage@sturdyai --scope project
 
 ### Partner add-on (private)
 
-**Sturdy Ai · Partner** is for AI and automation partners who run the client journey (Identify, Develop, Adopt). It is listed in this marketplace (`sturdy-ai-partner@sturdyai`), but its code lives in the private [sturdyai/sturdy-ai-partner-marketplace](https://github.com/sturdyai/sturdy-ai-partner-marketplace), so it installs only for licensed partners with access to that repository; anyone else gets a refused download. Ask team@sturdyai.uk.
+**Sturdy Ai · Partner** is for AI and automation partners who run the client journey (Identify, Develop, Adopt). It is listed in this marketplace (`sturdy-ai-partner@sturdyai`), but its code lives in the private [sturdyai/sturdy-ai-partner](https://github.com/sturdyai/sturdy-ai-partner), so it installs only for licensed partners with access to that repository; anyone else gets a refused download. Ask team@sturdyai.uk.
 
 ## Updates
 

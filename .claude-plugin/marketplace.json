@@ -112,7 +112,7 @@
       ],
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/sturdyai/sturdy-ai-partner-marketplace.git",
+        "url": "https://github.com/sturdyai/sturdy-ai-partner.git",
         "path": "plugins/sturdy-ai-partner",
         "ref": "stable"
       }
