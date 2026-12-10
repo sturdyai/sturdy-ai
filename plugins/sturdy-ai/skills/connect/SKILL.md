@@ -61,11 +61,12 @@ Then these rules, in order:
 1. **Route 1 not available here?** Use the next route that is, and say so in one line ("Stripe CLI isn't in this environment, used the API").
 2. **Reads:** MCP for a quick look in chat, CLI for bulk or repeat reads, an API script when the same read runs on a schedule.
 3. **Writes** (send, post, spend, delete, change): one writer per item. Use the route the job's skill names. A second route asks "OK?" first. Email is drafts only, on every route.
-4. **Never fake a route.** No CLI or no MCP exists: the cell says `none`. Don't build a wrapper to fill it.
-5. **Cloud parity.** Every route a cloud job needs is set up in that venture's environment: host allowed, secret added, CLI installed by the setup script. The register's **Cloud** column says which routes work there.
+4. **Never fake a route.** No CLI or no MCP exists: the cell says `none`. Don't build a custom tool to fill it.
+5. **Cloud parity.** Every route a cloud job needs is set up in that venture's environment: host allowed, secret added, CLI installed by the setup script. The register's **Cloud** column says which routes work there. Install the vendor's official CLI in the setup script and give it a placeholder key (an environment variable such as `STRIPE_API_KEY=sk_live_proxy_injected`); the proxy swaps in the real one. Node CLIs ignore the proxy unless `NODE_USE_ENV_PROXY=1`, so the setup script gives them a one-line wrapper.
 6. **One account, one register.** A tool sits in the `os/connections.md` of the repo whose account (key prefix) it uses. Another repo that borrows the account lists it as `uses <repo>'s account` and points there; it doesn't repeat the detail. Tool reference docs live in the same repo as the register row.
-7. **Fewest keys.** Before creating a key, widen the scope of the one that already exists for that account. A second key only for a fully separate job.
+7. **One key per platform per caller.** If a key already connects that platform to the caller (Claude, or another tool calling it), widen that key's permissions; never create a second. Create a key only when that caller has none on that platform. Claude on the Mac and in the cloud is one caller: the cloud secret holds the same key.
 8. **Checked, not assumed.** A route is ✓ only after a read-only call from that place (Mac or cloud). Status says where and when.
+9. **Official connectors only.** Use the connector directory's official entry (from the vendor or Anthropic). A third-party or custom connector only when no official one exists, or the official one lacks a tool a job needs: say which, and get the owner's OK.
 
 **Routing rule** (it sits at the top of `os/connections.md`, and you follow it): use the first route. If it fails, say which route failed and use the next. Reads may switch after telling the user. Anything that sends, posts, spends, deletes or changes asks "OK?" before a second route. Email is drafts only. Never read a key file. API keys are pasted by the user into the gitignored local key file only.
 
