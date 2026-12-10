@@ -112,6 +112,7 @@ Print one table and ask "OK to create these?":
 | Company AIOS repo(s) (holds `brains/<company>/`) | `<org>/<company>-aios` | private |
 | Website (if any) | `<org>/<site>` | private or public as chosen |
 | One Claude project + one cloud environment per repo | your claude.ai account (you click Create) | private to you |
+| Plugins for each repo (Step 4.1b), listed by name | installed in that repo, and on claude.ai by you | your account |
 | Partner admin invites (if yes) | your business tools, invited by you in each one | in your tools |
 | In-tray watcher | a macOS LaunchAgent, notification only | local |
 
@@ -122,6 +123,14 @@ Say: "These are all in your accounts. Sturdy Ai gets no access. Colleagues each 
 For each repo, from the parent folder, with `R=<repo-folder>`:
 
 1. `python3 "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/scaffold.py" aios answers-<repo>.json "$R"` : writes CLAUDE.md, BRAINS.md, index.md, `.claude/settings.json` (deny rules, plugin marketplace with auto-update), `.gitignore`, `os/…`, `raw/README.md`, `brains/README.md`, `.obsidian/`.
+1b. **Plugins for this repo, each by name.** Never rely on one plugin pulling in another through its dependencies: that is only a safety net. From the identities in question A, recommend the full list for this repo and show it before installing:
+
+    | Repo | Install each of these |
+    |---|---|
+    | `<slug>-personal-aios` | `sturdy-ai-foundation`, `sturdy-ai-personal`, plus `sturdy-ai-work` if they work for an employer |
+    | `<company>-aios` | `sturdy-ai-foundation`, `sturdy-ai-business`, plus the sector plugin if one fits (today on stable: `sturdy-ai-voice-agency`, `sturdy-ai-artist`; check `claude plugin marketplace list`) |
+
+    Then, from inside `$R`, for each one that `claude plugin list` doesn't already show enabled for this project: `claude plugin install <plugin>@sturdyai-stable --scope project` (this writes it into `enabledPlugins` in `$R/.claude/settings.json`). Partner is never installed here: it is by licence only. Keep the list: Step 8 has them press **Install** on the same plugins on claude.ai.
 2. **Each brain in this repo:** write `brain-answers.json` (BRAIN_NAME, BRAIN_TYPE, BRAIN_SCOPE, BRAIN_OUT_OF_SCOPE, BRAIN_VISIBILITY=private, DATE), then `python3 "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/scaffold.py" brain brain-answers.json "$R/brains/<name>"`. The brain is a folder tracked by this repo, not a repo of its own.
 3. `mkdir -p "$R/os/context" "$R/os/workspace"`, then write by hand from the answers (idempotent, short):
    - Both repos: `os/context/about-me.md` (Q1, Q7) and `os/references/voice.md` (header "Match this register when drafting. Never fake my voice on external content without showing me a draft first." then the pasted samples **verbatim**). Company repo also: `os/context/about-business.md` (Q1, Q4) and `os/context/priorities.md` (Q3, the business ones). Personal repo: `os/context/priorities.md` (Q3, the personal ones).
@@ -190,7 +199,7 @@ The catch-up of each repo from GitHub happens separately, at each session start,
 
 The owner does the clicks (their account; creating a project may ask them to verify their device); you give the exact path and wait for "done". Follow `os/references/cloud-environment.md` in each repo:
 
-1. **Plugin in the cloud:** claude.ai/customize/plugins → Add marketplace → the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; `stable` is the default branch, so this gives `sturdyai-stable`) and the `sturdy-ai-foundation` plugin (plus any Area or add-on they installed). In the Add marketplace dialog, leave **Sync automatically** on, so cloud sessions get each release too. A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
+1. **Plugin in the cloud:** claude.ai/customize/plugins → Add marketplace → the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; `stable` is the default branch, so this gives `sturdyai-stable`) then press **Install** on every plugin from Step 4.1b's lists, one by one, by name (Foundation, Business, Personal, Work, the sector plugin: whichever their repos use). In the Add marketplace dialog, leave **Sync automatically** on, so cloud sessions get each release too. A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud.
 2. **One cloud environment per repo**, named after the area (`Personal`, the company name): paste that repo's `os/cloud-env/setup.sh` as the Setup script; secrets only under that repo's prefix, as variables or network secrets, never in the script.
 3. **One Claude project per repo**, named after the repo's area, with that repo attached and that environment selected. The personal project may also attach the company repos for cross-area work (a morning brief).
 4. Fill the project and environment names into the `FLEET_ROWS` table if they differ from the plan, in every repo, and push.
