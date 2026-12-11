@@ -53,7 +53,7 @@ claude plugin list
 Ask **one at a time**; keep the answers for Step 2 (the scaffold writes `os/aios-intake.md` from `INTAKE_ANSWERS`). Seven core questions, hard cap, then the setup questions.
 
 1. **Who are you, what do you do or sell, and to whom?** Name (full and first), role, offer, customers.
-2. **Paste one or two things you wrote recently, raw.** Voice samples must be *pasted*, not typed fresh. If they type new prose: "Stop, paste it raw from your last email or post. If we write it now, our chat has already shaped it." One email, one post, or two of either.
+2. **Optional: paste one thing you wrote recently, raw.** A seed only: their full voice is learned from their sent mail, meetings and posts once tools are connected (Step 8e), so nobody types examples. If they paste, it must be raw, not typed fresh ("If we write it now, our chat has already shaped it"). Skip if they'd rather not.
 3. **Your 2 or 3 biggest priorities for the next 90 days.** Push back on "grow my business": ask for a number, a deadline or a deliverable.
 4. **Where does revenue land, and where is it tracked?**
 5. **Where do you talk to customers, your team and the world?** Email, chat, social.
@@ -133,7 +133,7 @@ For each repo, from the parent folder, with `R=<repo-folder>`:
     Then, from inside `$R`, for each one that `claude plugin list` doesn't already show enabled for this project: `claude plugin install <plugin>@sturdyai-stable --scope project` (this writes it into `enabledPlugins` in `$R/.claude/settings.json`). Partner is never installed here: it is by licence only. Afterwards check `$R/.claude/settings.json` still has `"autoUpdate": true` on the `sturdyai-stable` entry: `claude plugin install --scope project` can rewrite the file without it, so put it back if missing. Keep the list: Step 8 has them press **Install** on the same plugins on claude.ai.
 2. **Each brain in this repo:** write `brain-answers.json` (BRAIN_NAME, BRAIN_TYPE, BRAIN_SCOPE, BRAIN_OUT_OF_SCOPE, BRAIN_VISIBILITY=private, DATE), then `python3 "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/scaffold.py" brain brain-answers.json "$R/brains/<name>"`. The brain is a folder tracked by this repo, not a repo of its own.
 3. `mkdir -p "$R/os/context" "$R/os/workspace"`, then write by hand from the answers (idempotent, short):
-   - Both repos: `os/context/about-me.md` (Q1, Q7) and `os/references/voice.md` (header "Match this register when drafting. Never fake my voice on external content without showing me a draft first." then the pasted samples **verbatim**). Company repo also: `os/context/about-business.md` (Q1, Q4) and `os/context/priorities.md` (Q3, the business ones). Personal repo: `os/context/priorities.md` (Q3, the personal ones).
+   - Both repos: `os/context/about-me.md` (Q1, Q7) and `os/references/voice.md` from `${CLAUDE_PLUGIN_ROOT}/skills/voice/references/profile-template.md` (owner, identity and today's date filled in; any Q2 sample under `Examples`, verbatim). Step 8e fills in the rest. Company repo also: `os/context/about-business.md` (Q1, Q4) and `os/context/priorities.md` (Q3, the business ones). Personal repo: `os/context/priorities.md` (Q3, the personal ones).
    - `os/connections.md` (already has the routing rule at the top): **one account, one register.** Each repo's file lists only the tools on *that* area's accounts: business tools in the company repo, personal ones in the personal repo. A repo that borrows another's account writes "uses `<repo>`'s account" instead of a second row. Fill the 7 job rows with the tool name in Route 1 for now (Q4 → Revenue/financials; Q5 → Customer interactions, Calendar, Communication; Q6 → Meeting intelligence, Knowledge/files; Q7 → Project/task tracking). Say "not decided" where they have no tool. Step 6 fills every route and the status.
    - `os/aios-intake.md` is written by the scaffold from `INTAKE_ANSWERS`; check it reads well.
 4. Personal repo only: draft **`os/context/claude-account-instructions.md`**: a block of at most about 1,500 characters for claude.ai → Settings → Profile ("What personal preferences should Claude consider?"). It carries: who they are in two sentences, reply style, voice rules, "never send, post, pay or delete without my yes", "my knowledge lives in my AIOS repos; read the repo's CLAUDE.md and index.md first". The file holds paste-ready text only, no heading line. Tell the owner **they** paste it (account settings are theirs to change); do not try to automate it.
@@ -224,6 +224,10 @@ Project threads are the default place for work (Step 8). Only if the owner also 
 ## Step 8d: vertical add-on
 
 If a company's business matches an add-on in the `sturdyai-stable` marketplace (`claude plugin marketplace list` / the marketplace README; today: `sturdy-ai-artist` for artists), offer it: `claude plugin install <add-on>@sturdyai-stable --scope project` from inside that company's repo, then run its own setup skill (for the artist add-on: `/sturdy-ai-artist:artist-setup`). Then connect any tools in its README's **Needs** section the Step 6 way (`os/references/recommended-stack.md` § 5). Nothing client-specific goes into a plugin.
+
+## Step 8e: learn their voice
+
+A standard step, once tools are wired. For each repo, run `/sturdy-ai-foundation:voice` in Learn mode: it finds every connected source for that identity (mail, meetings, Slack, Drive, website, posts, CRM, brand guide), asks "am I missing anywhere your voice lives?", reads them read-only (MCP, CLI or API, then Chrome, then computer use), asks 5 to 8 questions and calibrates on three drafts. They never type examples. Ask before texts or WhatsApp. Only if the session runs out of time, make it the first job of their next session.
 
 ## Step 9: verify, push, close
 
