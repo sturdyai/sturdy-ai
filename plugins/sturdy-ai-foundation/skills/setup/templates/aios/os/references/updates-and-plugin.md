@@ -13,7 +13,7 @@ Sturdy Ai has **no access to your repos**, your GitHub org or your personal AIOS
 
 You install from the **stable** channel: `sturdyai/sturdy-ai#stable`, the marketplace named `sturdyai-stable` (your settings carry `"ref": "stable"`). Sturdy Ai changes and tests the plugins on the `latest` channel (`sturdyai/sturdy-ai#latest`, marketplace `sturdyai-latest`) first; only a tested release reaches stable, so an update never lands half-finished.
 
-On claude.ai (Customize › Plugins › Add marketplace) enter the plain `sturdyai/sturdy-ai`: the box rejects `#stable`, and `stable` is the default branch, so plain is the stable channel. In that same Add marketplace dialog, leave **Sync automatically** on: that is auto-update for cloud sessions. Latest is Claude Code only.
+On claude.ai (Customize › Plugins › Add marketplace) enter the plain `sturdyai/sturdy-ai`: the box rejects `#stable`, and `stable` is the default branch, so plain is the stable channel. In that same Add marketplace dialog, leave **Sync automatically** on: that is auto-update for chat, cloud sessions and the desktop app's Code tab, which all run your account copy (the Code tab prefers it over a copy installed on your Mac). Latest is Claude Code only.
 
 ## Auto-update
 
@@ -35,7 +35,7 @@ claude plugin marketplace update sturdyai-stable
 claude plugin update sturdy-ai-foundation@sturdyai-stable
 ```
 
-Then restart Claude Code, or run `/reload-plugins`.
+Then restart Claude Code, or run `/reload-plugins`. Those commands update Claude Code in a terminal. For the desktop app's Code tab, update the account copy: Customize › Plugins › the plugin › ⋯ › **Check for updates**, then quit and reopen the desktop app and start a new session.
 
 ## What the plugin can't do
 
