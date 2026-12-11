@@ -14,25 +14,38 @@
 
 **Which route Claude uses** (the same rule as `/connect`): anything repeated or unattended runs a **script** saved in the repo that returns only what the job needs; a known job in Claude Code (Mac, cloud, phone or web) uses a **CLI** Claude knows well, output filtered; exploring, one-offs and plain Chat (claude.ai or the apps outside Claude Code) use the **MCP**. If a route fails, Claude takes the next, then Claude in Chrome, then computer use as the very last resort. That is why Gold matters: every job and every surface has its best route.
 
-**Vendor plugins: install the maker's own, official only.** If a stack tool's maker publishes an official Claude plugin, install it for every tool you use. Official means published by the maker or by Anthropic (the Anthropic Directory); never a community plugin or marketplace, unless the owner approves that one by name (record it under "Approved third-party plugins" in `os/connections.md`, with its source and licence; nothing else unofficial goes on). Install it in **both** places, because they don't share: on the **claude.ai account** (Customize › Plugins, or Add marketplace for one hosted on GitHub), which covers the Claude app's chat (Cowork is part of chat since September 2026) and cloud sessions; and in **Claude Code on the Mac** (`claude plugin install <plugin>@<marketplace>`; user scope for a vendor plugin, project scope for a Sturdy Ai pack). Anthropic's docs sync claude.ai plugins only to chat, cloud sessions and a Terminal Claude Code signed in with the Claude account, not to the desktop app's Code tab (confirmed on a Mac, 11 December 2026), so setup installs on both. Skip a plugin only when it is nothing but an MCP that duplicates a connector or CLI already on. Checked 11 December 2026:
-
-| Tool | Official plugin | Do |
-|---|---|---|
-| Cloudflare | **Cloudflare** (Anthropic Directory) | Install |
-| Apify | **Apify** (Anthropic Directory) | Install |
-| Twilio | **twilio-developer-kit** (Anthropic Directory) | Install with a voice build |
-| ElevenLabs | **ElevenLabs** (marketplace `elevenlabs/plugin`): skills plus the full ElevenLabs MCP, creative tools included | Install. It replaces a custom ElevenLabs connector; never run both. The Directory's ElevenLabs entry is agents-only (79 tools), so use the marketplace one. On claude.ai it can't **Sync automatically** (that needs the Claude GitHub App on ElevenLabs' repo), so tap ⋯ › **Check for updates** weekly; its MCP is hosted and always current, only the skills go stale |
-| HeyGen | **HyperFrames** (in `claude-plugins-official`, from HeyGen's repo) for video compositions | Install for video work, from Anthropic's marketplace so it updates itself. Claude Code only: over claude.ai's 200 MB plugin limit |
-| Clay | **Clay** (in `claude-plugins-official`, from Clay's repo) | Install from Anthropic's marketplace so it updates itself, not from `clay-run/agent-plugins` |
-| GitHub | Directory plugin is an MCP only | Skip: the `gh` CLI covers it |
-| Stripe | Directory plugin: developer skills and an MCP | Watchlist (§ 7); install when Stripe joins, in place of the connector |
-| Google Workspace, Attio, Granola, Cal.com | None yet | Use the connector and CLI; AI Watch flags a new one |
-
 **The one list of tools we recommend for every AIOS**, in the same layers as the plugins: Core, Business, Personal, Work, plus build and sector add-ons. It is what Sturdy Ai runs on itself, so most tools already have a reference doc in `os/references/`. Setup, `/connect` and the Develop blueprint all point here.
 
 **Only tools Sturdy Ai uses every day go on this list.** Tools we rate but don't run yet sit on the Watchlist (§ 7) until they are proven.
 
 **Already on something else?** A tool stays only if Claude can reach it by **API, CLI or MCP**: `/connect` wires it. If it can't (an old custom-built CRM, a desktop-only app, a spreadsheet doing a tool's job), Claude moves it to the tool here during the Develop week, working in your own Claude and your own accounts: export the data, import it, check it with you, then switch the old one off once you're happy. Driving an old tool through the browser is a last resort, not a plan. The Develop blueprint prices any move. The last column of each table says what usually happens.
+
+## Adding a tool to Claude: the one rule
+
+**In plain words:** a **marketplace** is the app store, a **plugin** is the app (skills that teach Claude the tool, and usually a connector inside), and a **connector** is the sign-in that lets Claude reach your account on that tool. Anthropic runs one vetted app store. claude.ai shows it on **Customize › Plugins** (the "Directory"); Claude Code on the Mac calls it `claude-plugins-official`. Same store, two doors.
+
+1. **Anthropic's store first.** If the tool's maker has its full plugin there, install it from there: Anthropic reviews every version and it updates itself.
+2. **The maker's own repo only when Anthropic's store has none, or only a cut-down one.** Add that repo as a marketplace (claude.ai: Customize › Plugins › Add › Add marketplace; Mac: `claude plugin marketplace add <owner/repo>`), then install. It doesn't update itself on claude.ai (Sync automatically needs the Claude GitHub App on the maker's repo), so tap ⋯ › **Check for updates** weekly; on the Mac turn its auto-update on, and the weekly AIOS check updates it too.
+3. **Official only.** Published by the maker or by Anthropic. A community plugin or marketplace only if the owner approves that one by name: record it under "Approved third-party plugins" in `os/connections.md` (source, licence, date).
+4. **One copy of each connector.** When a plugin brings a connector, it replaces any standalone connector for that tool: remove the other one. Never run two versions of the same tool's connector.
+5. **Install in both places.** On the claude.ai account (covers chat, Cowork and cloud sessions) **and** in Claude Code on the Mac at user scope: the desktop app's Code tab doesn't pick up claude.ai plugins (Anthropic's docs; checked on a Mac 11 December 2026). Sturdy Ai's own packs go in at project scope (setup does it).
+6. **Too big for claude.ai?** claude.ai takes plugins up to 200 MB. A bigger one (HyperFrames, 324 MB) is Claude Code on the Mac only.
+7. **Sign the connector in with the business's own account** on that tool, never a personal or shared one (`accounts-and-sign-in.md`). Grant the least that does the job; the table says where a sign-in screen needs a choice.
+8. **Every stack tool gets all three routes:** MCP (the plugin's connector, or a Directory connector when the plugin has none), CLI and API. `/connect` wires and tests each one.
+
+Skip a plugin that is nothing but an MCP duplicating a connector or CLI already on. Checked 11 December 2026:
+
+| Tool | Plugin (maker's repo) | claude.ai | Mac (Claude Code) | Connector | Notes |
+|---|---|---|---|---|---|
+| Cloudflare | **Cloudflare** (`cloudflare/skills`) | Store: Customize › Plugins | `cloudflare@claude-plugins-official` | Brings `mcp.cloudflare.com`: remove the separate Cloudflare Developer Platform connector | At sign-in: Full access, **API Tokens: Write off** |
+| Apify | **Apify** (`apify/apify-claude-code-plugin`) | Store | Not in `claude-plugins-official`: `claude plugin marketplace add apify/apify-claude-code-plugin`, then `apify@apify`, auto-update on | Brings `mcp.apify.com`: remove a standalone Apify connector | |
+| Twilio | **twilio-developer-kit** (`twilio/ai`) | Store | `twilio-developer-kit@claude-plugins-official` | Docs MCP only; account work runs by CLI and API | With a voice build |
+| Clay | **Clay** (`clay-run/agent-plugins`) | Store | `clay@claude-plugins-official`, not the `clay-run` marketplace | None in the plugin (it drives the `clay` CLI): keep the Directory Clay connector for the MCP route | |
+| HeyGen | **HyperFrames** (`heygen-com/hyperframes`) | No: over 200 MB | `hyperframes@claude-plugins-official` | None | Video work only |
+| ElevenLabs | **ElevenLabs** (`elevenlabs/plugin`) | Add marketplace `elevenlabs/plugin`; ⋯ › Check for updates weekly | `claude plugin marketplace add elevenlabs/plugin`, then `elevenlabs@elevenlabs`, auto-update on | Brings the full `/v1/mcp` (creative tools too): remove the Directory ElevenLabs connector, which is agents-only (`/v1/mcp-claude-marketplace`) | The one tool on rule 2 for both surfaces. Its MCP is hosted and always current; only the skills go stale |
+| GitHub | Store plugin is an MCP only | Skip | Skip | | The `gh` CLI covers it |
+| Stripe | **Stripe** (store) | Watchlist (§ 7) | Watchlist | Replaces the Stripe connector when installed | Install when Stripe joins the stack |
+| Google Workspace, Attio, Granola, Cal.com | None yet | | | Directory connector | Connector plus CLI; AI Watch flags a new plugin |
 
 ## How to sign up (every tool, every layer)
 
