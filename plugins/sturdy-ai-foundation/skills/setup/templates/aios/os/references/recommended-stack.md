@@ -12,7 +12,7 @@
 - **Bronze:** API only. Kept if a client already has it; never a new pick.
 - **Out:** no API, CLI or MCP. Claude migrates it in the Develop week.
 
-**Which route Claude uses** (the same rule as `/connect`). **The surface decides, not the device.** In **Claude Code** (on the Mac, in a cloud project thread or scheduled task, on the phone or the web) Claude always has a shell: anything repeated runs a **script** saved in the repo, written once against the CLI or API; everything else uses the **CLI** first, output filtered so Claude reads only what it needs, with the **MCP** as fallback. In plain **Chat** (claude.ai, the desktop or phone app outside Claude Code) there is no shell, so it is **MCP only**. If a route fails, Claude takes the next, then the browser as a last resort. That is why Gold matters: every surface has a route.
+**Which route Claude uses** (the same rule as `/connect`): anything repeated or unattended runs a **script** saved in the repo that returns only what the job needs; a known job in Claude Code (Mac, cloud, phone or web) uses a **CLI** Claude knows well, output filtered; exploring, one-offs and plain Chat (claude.ai or the apps outside Claude Code) use the **MCP**. If a route fails, Claude takes the next, then the browser as a last resort. That is why Gold matters: every job and every surface has its best route.
 
 **The one list of tools we recommend for every AIOS**, in the same layers as the plugins: Core, Business, Personal, Work, plus build and sector add-ons. It is what Sturdy Ai runs on itself, so most tools already have a reference doc in `os/references/`. Setup, `/connect` and the Develop blueprint all point here.
 

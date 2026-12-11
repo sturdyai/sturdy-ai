@@ -53,11 +53,11 @@ The website (if any) lives in `os/workspace/<site>/` of the company repo, its ow
 
 ## The integration rule
 
-**The surface decides, not the device.** Claude Code (Mac, cloud threads, scheduled tasks, phone included) always has a shell: a script for anything repeated, the CLI first, the MCP as fallback. Plain Chat has no shell: MCP only. Each job gets one default route, in this order:
+**Known jobs by script or CLI, exploring by MCP, plain Chat MCP only.** Each job gets one default route, in this order:
 
-1. Repeated or runs with nobody there (scheduled task, website, webhook) → a **script** saved in the repo, written once against the CLI or API.
-2. Claude Code and the tool has a CLI → **CLI**, output filtered (`--json`, `jq`, `head`) to save tokens.
-3. Plain Chat (no shell) or no CLI → **MCP** over OAuth, tools deferred.
+1. Repeated or runs with nobody there (scheduled task, website, webhook) → a **script** saved in the repo, written once against the CLI or API, returning only the fields needed.
+2. A known job in Claude Code (Mac, cloud, phone or web: all have a shell) with a CLI the model knows well → **CLI**, output filtered (`--json`, `jq`).
+3. Exploring, one-offs and look-ups, or plain Chat (no shell) → **MCP** over OAuth, tools deferred.
 4. A route fails → the next one, then the browser as a last resort. Say which route you used.
 
 One writer per thing: two routes never post, send or edit the same item. Override only with a stated reason. Wiring a tool: `/sturdy-ai-foundation:connect`.

@@ -1,6 +1,6 @@
 ---
 name: connect
-description: Use to wire tools into the AIOS: the guided wizard ("connect my tools", "wire up my stack", "connect my connectors") or a single tool ("connect X", "add an API / CLI / MCP", or a docs URL), or tool to tool once they are connected ("wire my tools together", "connect Granola to Attio", "sync my CRM with my email"). Researches the official docs for new tools, picks the route by the integration rule (CLI where there's a shell, MCP where there isn't, a script for anything repeated), walks the key flow, verifies with a read-only call, and registers the tool in os/connections.md.
+description: Use to wire tools into the AIOS: the guided wizard ("connect my tools", "wire up my stack", "connect my connectors") or a single tool ("connect X", "add an API / CLI / MCP", or a docs URL), or tool to tool once they are connected ("wire my tools together", "connect Granola to Attio", "sync my CRM with my email"). Researches the official docs for new tools, picks the route by the integration rule (known jobs by script or CLI, exploring by MCP, plain Chat MCP only), walks the key flow, verifies with a read-only call, and registers the tool in os/connections.md.
 ---
 
 ## What this skill does
@@ -15,12 +15,14 @@ The human only ever does the one thing they must — log into *their own* accoun
 
 ## The integration rule (the whole point)
 
-**The surface decides, not the device.** Claude Code always has a shell, so: **a script for anything repeated, the CLI first, the MCP as fallback.** Plain Chat has no shell, so: **MCP only.** **Connect every route a tool offers** (MCP, CLI and API), not just one: the more routes, the higher its grade and the less a failure stops the job. Route 1 for each job, in this order; the others are fallbacks:
+**Known jobs by script or CLI, exploring by MCP, and plain Chat is MCP only.** **Connect every route a tool offers** (MCP, CLI and API), not just one: the more routes, the higher its grade and the less a failure stops the job. Route 1 for each job, in this order; the others are fallbacks:
 
-1. **Repeated or runs with nobody there** (scheduled task, webhook, website) → a **script** saved in the repo, written once against the CLI or API. The task runs the script; the model doesn't work it out again each run. Cheapest and most reliable.
-2. **Claude Code** (any surface: Mac, a cloud project thread or scheduled task, the phone or the web) **and the tool has a CLI** → **CLI**. Its output can be filtered (`--json`, `jq`, `head`, `grep`) before Claude reads it, so it costs far fewer tokens than a full MCP reply, and the vendor maintains it.
-3. **Plain Chat** (claude.ai, Claude Desktop or the phone app outside Claude Code: no shell with your tools and keys) **or no CLI** → **MCP** over OAuth, its tools deferred. The user can reconnect it themselves.
+1. **Repeated or runs with nobody there** (scheduled task, webhook, website) → a **script** saved in the repo, written once against the CLI or API, that returns only the fields the job needs. The task runs the script; the model doesn't work it out again each run.
+2. **A known job in Claude Code** (any surface: Mac, cloud thread, scheduled task, phone or web all have a shell) **with a CLI the model knows well** (`gh`, `wrangler`, `gws`, `stripe`) → **CLI**, output filtered (`--json`, `jq`) to just those fields. Unfiltered API or CLI output is often bigger than the MCP's, so filter or use the MCP.
+3. **Exploring, one-offs and look-ups**, or **plain Chat** (claude.ai, Claude Desktop or the phone app outside Claude Code, which reach tools through connectors only) → **MCP** over OAuth, its tools deferred. The user can reconnect it themselves.
 4. **A route fails** → the next route in the register, then the browser as a last resort. Say which route was used.
+
+Why (checked 11 Dec 2026): Claude Code's tool search defers MCP tool definitions, loading only names until a tool is used (code.claude.com/docs/en/mcp), so connecting MCPs is nearly free. Replies are not: an MCP reply can run to 25,000 tokens by default and can't be trimmed before Claude reads it. Measured on Attio (five companies): MCP reply about 4,700 characters; raw API 28,400; the same call filtered to name and domain 257.
 
 **MCP: the connector directory first.** Before adding any MCP, look for the tool in Claude's connector directory (claude.ai → Settings → Connectors → Browse, or the in-app Plugins/Connectors list) and use the official entry. Add a custom connector by URL only when the directory has none, or its version lacks a tool the job needs: say which tool is missing and get the user's OK first. **Search hard before deciding there is none:** the directory is large and official entries are easy to miss. Search by the vendor name, the product name and the job (for example "GitHub", "ElevenLabs", "voice"), look in both lists, and check the vendor's own docs for an official connector. Only when all of those come up empty is it a custom connector. A tool with a CLI may still have an official connector (GitHub does): connect both. Record it in the route cell as `mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`.
 
@@ -60,7 +62,7 @@ The job picks the route (the integration rule above). **Where Claude is running 
 Then these rules, in order:
 
 1. **Route 1 not available here?** Use the next route that is, and say so in one line ("Stripe CLI isn't in this environment, used the API").
-2. **Reads:** the CLI with filtered output wherever there's a shell, the MCP in chat with no shell, a saved script when the same read runs on a schedule.
+2. **Reads:** the MCP for a quick look or exploring, the CLI with filtered output for bulk or known reads, a saved script when the same read runs on a schedule.
 3. **Writes** (send, post, spend, delete, change): one writer per item. Use the route the job's skill names. A second route asks "OK?" first. Email is drafts only, on every route.
 4. **Never fake a route.** No CLI or no MCP exists: the cell says `none`. Don't build a custom tool to fill it.
 5. **Cloud parity.** Every route a cloud job needs is set up in that venture's environment: host allowed, secret added, CLI installed by the setup script. The register's **Cloud** column says which routes work there. Install the vendor's official CLI in the setup script and give it a placeholder key (an environment variable such as `STRIPE_API_KEY=sk_live_proxy_injected`); the proxy swaps in the real one. Node CLIs ignore the proxy unless `NODE_USE_ENV_PROXY=1`, so the setup script gives them a one-line wrapper.
@@ -129,7 +131,7 @@ Trigger: "connect {tool}" or a docs URL.
 1. **Known tool** (has a reference doc) → jump straight to the guided loop (Step W2) for that one tool.
 2. **New tool** (no reference doc) → research first (the sign-up link and cheapest plan come from its docs), run the account check (Step W2, item 0), then connect:
    - **a. Discover** — web-search `"{tool} official API docs"`, `"{tool} CLI"`, `"{tool} MCP server"` to see what exists.
-   - **b. Choose the route(s)** — apply the integration rule above: a script (CLI or API) for anything repeated or unattended, the CLI where Claude has a shell, the MCP where it doesn't (directory entry first, custom URL only per the MCP rule above). Connect each route the user will actually use, and test each. State which and why in one line.
+   - **b. Choose the route(s)** — apply the integration rule above: a filtered script (CLI or API) for anything repeated or unattended, a known CLI for known jobs in Claude Code, the MCP for exploring and in plain Chat (directory entry first, custom URL only per the MCP rule above). Connect each route the user will actually use, and test each. State which and why in one line.
    - **c. Research the official docs** (vendor source, not a blog). Extract only what you'll use: auth (how to get the key, header format, scopes, **exact settings path**), connection basics (base URL / install+auth command / server config), 10–20 common operations, gotchas + limits. Record the official doc URL.
    - **d. Write `os/references/{tool}-{mechanism}.md`** — follow the shape of an existing `os/references/*-api.md` or `*-cli.md` (e.g. `stripe-cli.md`) (connection table, object model, common operations with copy-paste examples, gotchas, "append fixes here" footer). **Include a `## 🔑 Get your key` block** (the plain-English 2–4 steps the wizard reads).
    - **e. Register + connect** — add the `.env` placeholder, fill the `os/connections.md` row, then run the guided loop (Step W2) to get the key and verify.
@@ -138,7 +140,7 @@ Trigger: "connect {tool}" or a docs URL.
 
 ## Rules
 
-- **Route by the integration rule** (a script for repeats, the CLI where there's a shell, the MCP where there isn't; connect all three where they exist, and fall back through the register, then the browser, following the routing rule above), unless the user gives an explicit override reason. Record every route, in order, in the `os/connections.md` row (`job | tool | route 1 | route 2 | route 3 | cloud | status | account`), and pick by **Which route, where**.
+- **Route by the integration rule** (a filtered script for repeats, a known CLI for known jobs, the MCP for exploring and in plain Chat; connect all three where they exist, and fall back through the register, then the browser, following the routing rule above), unless the user gives an explicit override reason. Record every route, in order, in the `os/connections.md` row (`job | tool | route 1 | route 2 | route 3 | cloud | status | account`), and pick by **Which route, where**.
 - **Secrets live only in the local key file (`.env`, gitignored); the user pastes them there and you never read it.** `os/connections.md` and every `os/references/` doc record *that* a tool is connected and *how* — never the credential. Confirm `.env` is gitignored; never echo a pasted key back.
 - **Never make a non-technical user edit a file or run a raw command.** They paste a key; you do the rest. Always end a tool on a green ✓ verification, not "it should work now."
 - **Official docs only.** Cite the source URL. Don't reconstruct an API from memory — go read current docs.
