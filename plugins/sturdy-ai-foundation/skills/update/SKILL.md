@@ -33,6 +33,7 @@ A small client-facing maintenance job: audit, fix drift, log. Nothing else (no b
    - Missing standard files (a missing `os/` file or a brain's missing `index.md`, `log.md`, `wiki/`, `raw/`, `outputs/`): add from the templates. Never overwrite an existing file.
    - Reference docs under `os/references/` that ship in the templates and hold no `{{…}}` placeholders: replace with the plugin's current copy when they differ. They are plugin-owned.
 4. **Never edit** `CLAUDE.md`, `BRAINS.md`, `index.md`, `os/connections.md` rows, anything under `brains/`, or any secret. Drift there goes in the log as a suggestion for the owner's next session.
+4b. **Stack check (suggest only).** Compare the tools in `os/connections.md` with `os/references/recommended-stack.md`. A tool the stack now replaces, or a slot the stack fills that has no tool, goes in the log as one suggestion line. Never switch or connect anything.
 5. **Ship.** Push only the files you changed with the `push` skill (grep them for secrets first; abort on a match). Append one dated entry to `os/maintenance-log.md` (create it if missing): versions, checks passed or failed, what you fixed, suggestions. Then push that too. If nothing changed, log "no drift".
 
 Explainer: `os/references/updates-and-plugin.md`.

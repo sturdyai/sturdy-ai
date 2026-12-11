@@ -21,6 +21,10 @@ Install both. Where they differ, this plugin wins on spend, testing bar and go-l
 | `client-onboarding` | Onboard an end business (for example a salon): scope, access, data region, consent and handover |
 | `agent-change-control` | Change a live agent safely: one test branch plus main, drafts, safe tool edits, merge preview, a settings log and a rollback |
 
+## Stack
+
+The [standard stack](../sturdy-ai-foundation/skills/setup/templates/aios/os/references/recommended-stack.md)'s core plus its B2B layer (Cal.com books the calls the agent takes), plus **ElevenLabs** (agents) and **Twilio** (the phone number), each on the end business's own account.
+
 ## Install
 
 ```bash

@@ -1,7 +1,7 @@
 {
   "name": "sturdy-ai-chalet-host",
   "displayName": "Sturdy Ai · Chalet host",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Work add-on: seasonal chalet hosts: guest handover notes, a weekly menu and shopping plan, a local-only allergy sheet and an end-of-season CV pack. Needs Work (installed with it).",
   "author": {
     "name": "Sturdy Ai",

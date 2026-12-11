@@ -61,10 +61,24 @@ Each sector plugin lists its own extra tools in its README's **Needs** section (
 | Passwords, codes, passkeys | **Apple Passwords** (or one password manager) |
 | Browser | A **Personal** Chrome profile |
 
+## 7. Work layer: someone with an employer (with the Work plugin)
+
+Your own career notes only. Employer data never enters your accounts (the `employer-data-guard` skill stops it).
+
+| Job | Tool |
+|---|---|
+| Wins log, one-to-ones, promotion case | A **work brain** inside your personal AIOS (Sturdy Ai · Work plugin) |
+| Browser | An **employer Chrome profile**, signed in only to the employer's account |
+| Work tools and Claude for work data | **Whatever the employer provides**, on the employer's account. Never sign up to work tools personally, and never connect work email or files to your personal Claude unless the employer says you may |
+
 ## Using it
 
 - **Before the Develop meeting** the client works through *Get your accounts ready* (https://claude.ai/artifact/5mpphhC8UXRvwXuZQNXKZD): accounts, billing, passkeys and 2FA only. No connecting yet.
 - **The Develop blueprint** lists, per build, which tools from this page it needs and on whose account.
 - **Setup Step 6** connects them, and logs each one in `os/connections.md`.
 
-> Sturdy Ai's working stack as of December 2026. When ours changes, this page changes with it.
+## How it stays current
+
+Sturdy Ai's weekly AI Watch flags any tool here that a newer one beats or that another tool now covers (fewer tools wins). The change lands once, on this page in Foundation, and reaches every client through plugin auto-update. Your weekly AIOS check then flags anything in `os/connections.md` that is no longer on the list; nothing is switched without your yes.
+
+**Last reviewed: 11 December 2026.**

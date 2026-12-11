@@ -17,6 +17,7 @@
 
 - **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai-foundation) (`sturdy-ai-foundation`), [Sturdy Ai · Work](../sturdy-ai-work) (`sturdy-ai-work`)
 - **Usually installed together:** Sturdy Ai · Work, whose wins log feeds the CV pack.
+- **Stack:** the [standard stack](../sturdy-ai-foundation/skills/setup/templates/aios/os/references/recommended-stack.md)'s personal stack plus its Work layer. Work tools belong to the employer: never sign up to them on a personal account.
 
 ## Install
 

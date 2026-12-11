@@ -18,6 +18,7 @@
 
 - **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai-foundation) (`sturdy-ai-foundation`), [Sturdy Ai · Business](../sturdy-ai-business) (`sturdy-ai-business`)
 - **Usually installed together:** Sturdy Ai · Business, and your storage management software.
+- **Stack:** the [standard stack](../sturdy-ai-foundation/skills/setup/templates/aios/os/references/recommended-stack.md)'s core plus its B2C layer (Google Business Profile matters most: reviews and local search), plus the site's own storage management software. Add the voice-agent build (ElevenLabs + Twilio) if the site wants calls answered out of hours.
 
 ## Install
 
