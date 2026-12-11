@@ -1,6 +1,6 @@
 ---
 name: hq-and-missions
-description: Use to organise the day in the Claude desktop app as one HQ chat plus one Mission chat per task: "start my day", "open an HQ", "start a mission for X", "how are we doing", "rename my chats", or when several tasks arrive at once. Names, starts, tracks and closes the chats; the end-of-day HQ report is run through session-handoff. NOT for sub-agents inside one chat.
+description: Use to organise the day in the Claude desktop app as one HQ chat plus one Mission chat per task: "start my day", "open an HQ", "start a mission for X", "how are we doing", "rename my chats", or when several tasks arrive at once. Names, starts, tracks and closes the chats; the end-of-day HQ report is run through session-handoff. NOT for work in a Claude project (the default, set up in setup Step 8) or sub-agents inside one chat.
 ---
 
 # HQ and Missions
