@@ -16,7 +16,7 @@
 
 - **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai-foundation) (`sturdy-ai-foundation`), [Sturdy Ai · Work](../sturdy-ai-work) (`sturdy-ai-work`)
 - **Usually installed together:** Sturdy Ai · Work, whose wins log feeds your appraisal.
-- **Stack:** the [standard stack](../sturdy-ai-foundation/skills/setup/templates/aios/os/references/recommended-stack.md)'s personal stack plus its Work layer. School systems belong to the school: never copy pupil data into your own accounts.
+- **Stack:** the [standard stack](../sturdy-ai-foundation/skills/setup/templates/aios/os/references/recommended-stack.md)'s Personal and Work layers. School systems belong to the school: never copy pupil data into your own accounts.
 
 ## Install
 

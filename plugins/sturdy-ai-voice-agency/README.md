@@ -23,7 +23,7 @@ Install both. Where they differ, this plugin wins on spend, testing bar and go-l
 
 ## Stack
 
-The [standard stack](../sturdy-ai-foundation/skills/setup/templates/aios/os/references/recommended-stack.md)'s core plus its B2B layer (Cal.com books the calls the agent takes), plus **ElevenLabs** (agents) and **Twilio** (the phone number), each on the end business's own account.
+The [standard stack](../sturdy-ai-foundation/skills/setup/templates/aios/os/references/recommended-stack.md)'s Core and Business layers (Cal.com books the calls the agent takes), plus **ElevenLabs** (agents) and **Twilio** (the phone number), each on the end business's own account.
 
 ## Install
 

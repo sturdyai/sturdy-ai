@@ -17,7 +17,7 @@
 
 - **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai-foundation) (`sturdy-ai-foundation`)
 - **Usually installed together:** A Work add-on for your job (Teacher, Chalet host, Sales, Healthcare, Office and admin). Many people also add Sturdy Ai · Personal, and Sturdy Ai · Job seeker when changing jobs.
-- **Stack:** the [standard stack](../sturdy-ai-foundation/skills/setup/templates/aios/os/references/recommended-stack.md)'s personal stack plus its Work layer. Employer tools and data stay on the employer's accounts.
+- **Stack:** the [standard stack](../sturdy-ai-foundation/skills/setup/templates/aios/os/references/recommended-stack.md)'s Personal and Work layers. Employer tools and data stay on the employer's accounts.
 
 ## Install
 

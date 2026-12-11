@@ -19,7 +19,7 @@
 
 - **Required (installs with it):** [Sturdy Ai · Foundation](../sturdy-ai-foundation) (`sturdy-ai-foundation`), [Sturdy Ai · Business](../sturdy-ai-business) (`sturdy-ai-business`)
 - **Usually installed together:** Sturdy Ai · Business. Many artists also add Sturdy Ai · Personal.
-- **Stack:** the [standard stack](../sturdy-ai-foundation/skills/setup/templates/aios/os/references/recommended-stack.md)'s core (the website runs on Cloudflare Pages) plus its B2C layer (Shopify only if selling prints online), plus Instagram for posts.
+- **Stack:** the [standard stack](../sturdy-ai-foundation/skills/setup/templates/aios/os/references/recommended-stack.md)'s Core and Business layers (the website runs on Cloudflare Pages; Shopify only if selling prints online), plus Instagram for posts.
 
 ## Install
 

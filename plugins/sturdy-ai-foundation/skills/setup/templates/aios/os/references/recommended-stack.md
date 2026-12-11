@@ -1,6 +1,6 @@
 # The Sturdy Ai standard stack
 
-**The one list of tools we recommend for every AIOS.** It is what Sturdy Ai runs on itself, so each tool comes with a reference doc in `os/references/` and setup, `/connect` and the Develop blueprint all point here.
+**The one list of tools we recommend for every AIOS**, in the same layers as the plugins: Core, Business, Personal, Work, plus sector extras. It is what Sturdy Ai runs on itself, so most tools already have a reference doc in `os/references/`. Setup, `/connect` and the Develop blueprint all point here.
 
 Already run something in a slot (Outlook, HubSpot, Xero)? Keep it: `/connect` wires any tool with an MCP, CLI or API. This list is for the gaps, and for greenfield businesses.
 
@@ -10,7 +10,7 @@ Every tool must be agent-friendly, have a solid API and ideally an official MCP.
 
 Follow `accounts-and-sign-in.md`: the **business's own** account on each tool, never a personal or shared one; **Sign in with Google** with that person's work account; a **passkey** where offered, SMS codes off; one person creates the workspace and **invites** colleagues as their own users. Pick the cheapest plan that does the job; any paid plan needs the owner's yes. The client does the sign-ups and card details themselves; Claude never does.
 
-## 1. Core: every business, any sector
+## 1. Core: every AIOS (Foundation)
 
 | Job | Tool | Sign up | Notes |
 |---|---|---|---|
@@ -18,40 +18,34 @@ Follow `accounts-and-sign-in.md`: the **business's own** account on each tool, n
 | Email, calendar, files, docs | **Google Workspace** | https://workspace.google.com | On the company domain; one user per person, shared inboxes as Groups. Everything else signs in with it |
 | Code and the AIOS repos | **GitHub** (free organisation) | https://github.com/signup | One org per company; each person a member on their own login |
 | Domain, DNS, website, file storage | **Cloudflare** | https://dash.cloudflare.com/sign-up | Move the domain to Cloudflare Registrar where possible (at-cost renewals, DNS and site in one place); `.uk` moves by IPS tag: https://developers.cloudflare.com/registrar/get-started/transfer-uk-domain/ . Sites on Pages, big files in R2 |
-| Taking payments, invoices | **Stripe** | https://dashboard.stripe.com/register | Only if the business takes card payments or sends invoices |
 | Browser | **Chrome + Claude in Chrome** | https://www.google.com/chrome/ | One profile per identity (`accounts-and-sign-in.md` § 0) |
 
-## 2. B2B layer: you sell to other businesses
+## 2. Business: every company AIOS (Business plugin)
 
 | Job | Tool | Sign up |
 |---|---|---|
 | CRM | **Attio** | https://attio.com |
 | Meeting notes | **Granola** | https://www.granola.ai |
 | Bookings | **Cal.com** | https://cal.com/signup |
-| Prospecting lists *(when outbound is in scope)* | **Clay** | https://www.clay.com |
-
-## 3. B2C layer: you sell to the public (starter, refine with real clients)
-
-| Job | Tool | Sign up |
-|---|---|---|
-| Online shop | **Shopify** (payments built in) | https://www.shopify.com/uk |
-| Appointments *(services, not products)* | **Cal.com**, or the sector's own booking system (vertical plugin) | https://cal.com/signup |
-| Email and SMS marketing | **Klaviyo** (official MCP) | https://www.klaviyo.com |
+| Payments and invoices | **Stripe** | https://dashboard.stripe.com/register |
 | Reviews and local search | **Google Business Profile** | https://business.google.com |
 
-## 4. Build add-ons: only when a build in the blueprint needs them
+**Sell to the public rather than other businesses?** Swap in (starter, refine with real clients): **Shopify** for an online shop, payments built in (https://www.shopify.com/uk), and **Klaviyo** for email and SMS marketing (official MCP, https://www.klaviyo.com). Keep Attio only if you sell high-value one-to-one; keep Cal.com for appointments.
+
+## 3. Build add-ons: only when a build in the blueprint needs them
 
 | Build | Tools |
 |---|---|
 | Voice agent on a phone line | **ElevenLabs** (https://elevenlabs.io) + **Twilio** (https://www.twilio.com) |
 | Avatar or explainer video | **HeyGen** (https://www.heygen.com) |
 | Web scraping and research | **Apify** (https://apify.com) |
+| Prospecting lists for outbound | **Clay** (https://www.clay.com) |
 
-## 5. Vertical add-ons
+## 4. Vertical add-ons
 
-Each sector plugin lists its own extra tools in its README's **Needs** section (for example self-storage: the site's storage management software). Setup Step 8d adds them to the plan. A sector plugin never repeats the core or the layers above.
+Each sector plugin lists its own extra tools in its README's **Needs** section (for example self-storage: the site's storage management software). Setup Step 8d adds them to the plan. A sector plugin never repeats Core or Business.
 
-## 6. Personal stack: each person's own AIOS (starter, refine with real clients)
+## 5. Personal: each person's own AIOS (Personal plugin; starter, refine with real clients)
 
 | Job | Tool |
 |---|---|
@@ -61,7 +55,7 @@ Each sector plugin lists its own extra tools in its README's **Needs** section (
 | Passwords, codes, passkeys | **Apple Passwords** (or one password manager) |
 | Browser | A **Personal** Chrome profile |
 
-## 7. Work layer: someone with an employer (with the Work plugin)
+## 6. Work: someone with an employer (Work plugin)
 
 Your own career notes only. Employer data never enters your accounts (the `employer-data-guard` skill stops it).
 
