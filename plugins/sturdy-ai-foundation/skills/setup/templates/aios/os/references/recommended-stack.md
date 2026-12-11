@@ -21,9 +21,9 @@
 | Cloudflare | **Cloudflare** (Anthropic Directory) | Install |
 | Apify | **Apify** (Anthropic Directory) | Install |
 | Twilio | **twilio-developer-kit** (Anthropic Directory) | Install with a voice build |
-| ElevenLabs | **ElevenLabs** (marketplace `elevenlabs/plugin`): skills plus the full ElevenLabs MCP, creative tools included | Install. It replaces a custom ElevenLabs connector; never run both. The Directory's ElevenLabs entry is agents-only (79 tools), so use the marketplace one |
-| HeyGen | **HyperFrames** (marketplace `heygen-com/hyperframes`) for video compositions | Install for video work |
-| Clay | **Clay** (marketplace `clay-run/agent-plugins`) | Install |
+| ElevenLabs | **ElevenLabs** (marketplace `elevenlabs/plugin`): skills plus the full ElevenLabs MCP, creative tools included | Install. It replaces a custom ElevenLabs connector; never run both. The Directory's ElevenLabs entry is agents-only (79 tools), so use the marketplace one. On claude.ai it can't **Sync automatically** (that needs the Claude GitHub App on ElevenLabs' repo), so tap ⋯ › **Check for updates** weekly; its MCP is hosted and always current, only the skills go stale |
+| HeyGen | **HyperFrames** (in `claude-plugins-official`, from HeyGen's repo) for video compositions | Install for video work, from Anthropic's marketplace so it updates itself. Claude Code only: over claude.ai's 200 MB plugin limit |
+| Clay | **Clay** (in `claude-plugins-official`, from Clay's repo) | Install from Anthropic's marketplace so it updates itself, not from `clay-run/agent-plugins` |
 | GitHub | Directory plugin is an MCP only | Skip: the `gh` CLI covers it |
 | Stripe | Directory plugin: developer skills and an MCP | Watchlist (§ 7); install when Stripe joins, in place of the connector |
 | Google Workspace, Attio, Granola, Cal.com | None yet | Use the connector and CLI; AI Watch flags a new one |
