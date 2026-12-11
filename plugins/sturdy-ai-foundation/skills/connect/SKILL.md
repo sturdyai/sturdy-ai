@@ -1,6 +1,6 @@
 ---
 name: connect
-description: Use to wire tools into the AIOS: the guided wizard ("connect my tools", "wire up my stack", "connect my connectors") or a single tool ("connect X", "add an API / CLI / MCP", or a docs URL), or tool to tool once they are connected ("wire my tools together", "connect Granola to Attio", "sync my CRM with my email"). Researches the official docs for new tools, picks the route by the integration rule (MCP first, CLI for control, API for automation), walks the key flow, verifies with a read-only call, and registers the tool in os/connections.md.
+description: Use to wire tools into the AIOS: the guided wizard ("connect my tools", "wire up my stack", "connect my connectors") or a single tool ("connect X", "add an API / CLI / MCP", or a docs URL), or tool to tool once they are connected ("wire my tools together", "connect Granola to Attio", "sync my CRM with my email"). Researches the official docs for new tools, picks the route by the integration rule (CLI where there's a shell, MCP where there isn't, a script for anything repeated), walks the key flow, verifies with a read-only call, and registers the tool in os/connections.md.
 ---
 
 ## What this skill does
@@ -15,12 +15,12 @@ The human only ever does the one thing they must — log into *their own* accoun
 
 ## The integration rule (the whole point)
 
-**MCP first, CLI for control, API for automation.** **Connect every route a tool offers** (MCP, CLI and API), not just one. Route 1 is the default for each job, picked in this order; the others are the fallbacks:
+**CLI where there's a shell, MCP where there isn't, a script for anything repeated.** **Connect every route a tool offers** (MCP, CLI and API), not just one: the more routes, the higher its grade and the less a failure stops the job. Route 1 for each job, in this order; the others are fallbacks:
 
-1. **Runs with nobody there** (scheduled task, website, webhook) → **API**, through a script saved in the repo.
-2. **A CLI the model already knows well** (`gh`, `git`, `wrangler`, `stripe`) → **CLI**. Token-light, the vendor maintains it, login built in.
-3. **Everything else** (chat, one-offs, research) → **MCP** over OAuth, its tools deferred. The user can reconnect it themselves.
-4. **MCP can't do it** → CLI, then API, then the browser as a last resort. Say which route was used.
+1. **Repeated or runs with nobody there** (scheduled task, webhook, website) → a **script** saved in the repo, written once against the CLI or API. The task runs the script; the model doesn't work it out again each run. Cheapest and most reliable.
+2. **Claude has a shell** (Mac session or cloud thread) **and the tool has a CLI** → **CLI**. Its output can be filtered (`--json`, `jq`, `head`, `grep`) before Claude reads it, so it costs far fewer tokens than a full MCP reply, and the vendor maintains it.
+3. **No shell** (claude.ai chat, the phone, Claude Desktop chat) **or no CLI** → **MCP** over OAuth, its tools deferred. The user can reconnect it themselves.
+4. **A route fails** → the next route in the register, then the browser as a last resort. Say which route was used.
 
 **MCP: the connector directory first.** Before adding any MCP, look for the tool in Claude's connector directory (claude.ai → Settings → Connectors → Browse, or the in-app Plugins/Connectors list) and use the official entry. Add a custom connector by URL only when the directory has none, or its version lacks a tool the job needs: say which tool is missing and get the user's OK first. **Search hard before deciding there is none:** the directory is large and official entries are easy to miss. Search by the vendor name, the product name and the job (for example "GitHub", "ElevenLabs", "voice"), look in both lists, and check the vendor's own docs for an official connector. Only when all of those come up empty is it a custom connector. A tool with a CLI may still have an official connector (GitHub does): connect both. Record it in the route cell as `mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`.
 
@@ -59,7 +59,7 @@ The job picks the route (the integration rule above). **Where Claude is running 
 Then these rules, in order:
 
 1. **Route 1 not available here?** Use the next route that is, and say so in one line ("Stripe CLI isn't in this environment, used the API").
-2. **Reads:** MCP for a quick look in chat, CLI for bulk or repeat reads, an API script when the same read runs on a schedule.
+2. **Reads:** the CLI with filtered output wherever there's a shell, the MCP in chat with no shell, a saved script when the same read runs on a schedule.
 3. **Writes** (send, post, spend, delete, change): one writer per item. Use the route the job's skill names. A second route asks "OK?" first. Email is drafts only, on every route.
 4. **Never fake a route.** No CLI or no MCP exists: the cell says `none`. Don't build a custom tool to fill it.
 5. **Cloud parity.** Every route a cloud job needs is set up in that venture's environment: host allowed, secret added, CLI installed by the setup script. The register's **Cloud** column says which routes work there. Install the vendor's official CLI in the setup script and give it a placeholder key (an environment variable such as `STRIPE_API_KEY=sk_live_proxy_injected`); the proxy swaps in the real one. Node CLIs ignore the proxy unless `NODE_USE_ENV_PROXY=1`, so the setup script gives them a one-line wrapper.
@@ -128,7 +128,7 @@ Trigger: "connect {tool}" or a docs URL.
 1. **Known tool** (has a reference doc) → jump straight to the guided loop (Step W2) for that one tool.
 2. **New tool** (no reference doc) → research first (the sign-up link and cheapest plan come from its docs), run the account check (Step W2, item 0), then connect:
    - **a. Discover** — web-search `"{tool} official API docs"`, `"{tool} CLI"`, `"{tool} MCP server"` to see what exists.
-   - **b. Choose the route(s)** — apply the integration rule above: MCP for chat use if one exists (directory entry first, custom URL only per the MCP rule above), a known CLI for local or repeat jobs, an API script for anything unattended. Connect each route the user will actually use, and test each. State which and why in one line.
+   - **b. Choose the route(s)** — apply the integration rule above: a script (CLI or API) for anything repeated or unattended, the CLI where Claude has a shell, the MCP where it doesn't (directory entry first, custom URL only per the MCP rule above). Connect each route the user will actually use, and test each. State which and why in one line.
    - **c. Research the official docs** (vendor source, not a blog). Extract only what you'll use: auth (how to get the key, header format, scopes, **exact settings path**), connection basics (base URL / install+auth command / server config), 10–20 common operations, gotchas + limits. Record the official doc URL.
    - **d. Write `os/references/{tool}-{mechanism}.md`** — follow the shape of an existing `os/references/*-api.md` or `*-cli.md` (e.g. `stripe-cli.md`) (connection table, object model, common operations with copy-paste examples, gotchas, "append fixes here" footer). **Include a `## 🔑 Get your key` block** (the plain-English 2–4 steps the wizard reads).
    - **e. Register + connect** — add the `.env` placeholder, fill the `os/connections.md` row, then run the guided loop (Step W2) to get the key and verify.
@@ -137,7 +137,7 @@ Trigger: "connect {tool}" or a docs URL.
 
 ## Rules
 
-- **Route by the integration rule** (API if unattended, a known CLI for control, MCP for everything else; connect all three where they exist, and fall back MCP → CLI → API → browser, following the routing rule above), unless the user gives an explicit override reason. Record every route, in order, in the `os/connections.md` row (`job | tool | route 1 | route 2 | route 3 | cloud | status | account`), and pick by **Which route, where**.
+- **Route by the integration rule** (a script for repeats, the CLI where there's a shell, the MCP where there isn't; connect all three where they exist, and fall back through the register, then the browser, following the routing rule above), unless the user gives an explicit override reason. Record every route, in order, in the `os/connections.md` row (`job | tool | route 1 | route 2 | route 3 | cloud | status | account`), and pick by **Which route, where**.
 - **Secrets live only in the local key file (`.env`, gitignored); the user pastes them there and you never read it.** `os/connections.md` and every `os/references/` doc record *that* a tool is connected and *how* — never the credential. Confirm `.env` is gitignored; never echo a pasted key back.
 - **Never make a non-technical user edit a file or run a raw command.** They paste a key; you do the rest. Always end a tool on a green ✓ verification, not "it should work now."
 - **Official docs only.** Cite the source URL. Don't reconstruct an API from memory — go read current docs.

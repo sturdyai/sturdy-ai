@@ -53,12 +53,12 @@ The website (if any) lives in `os/workspace/<site>/` of the company repo, its ow
 
 ## The integration rule
 
-**MCP first, CLI for control, API for automation.** Each job gets one default route, in this order:
+**CLI where there's a shell, MCP where there isn't, a script for anything repeated.** Each job gets one default route, in this order:
 
-1. Runs with nobody there (scheduled task, website, webhook) → **API**, through a script saved in the repo.
-2. A CLI the model already knows well (`gh`, `git`, `wrangler`, `stripe`) → **CLI**.
-3. Everything else (chat, one-offs, research) → **MCP** over OAuth, tools deferred.
-4. MCP can't do it → CLI, then API, then the browser as a last resort. Say which route you used.
+1. Repeated or runs with nobody there (scheduled task, website, webhook) → a **script** saved in the repo, written once against the CLI or API.
+2. Claude has a shell and the tool has a CLI → **CLI**, output filtered (`--json`, `jq`, `head`) to save tokens.
+3. No shell (chat, phone) or no CLI → **MCP** over OAuth, tools deferred.
+4. A route fails → the next one, then the browser as a last resort. Say which route you used.
 
 One writer per thing: two routes never post, send or edit the same item. Override only with a stated reason. Wiring a tool: `/sturdy-ai-foundation:connect`.
 

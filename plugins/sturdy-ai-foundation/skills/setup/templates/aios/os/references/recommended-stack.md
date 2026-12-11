@@ -12,7 +12,7 @@
 - **Bronze:** API only. Kept if a client already has it; never a new pick.
 - **Out:** no API, CLI or MCP. Claude migrates it in the Develop week.
 
-**Which route Claude uses** (the same rule as `/connect`): anything that runs with nobody there (a scheduled task, a webhook) uses the **API**, through a script in the repo; a **CLI** Claude already knows well (`gh`, `wrangler`, `gws`) for control and bulk work; the **MCP** for everything else (chat, one-offs, research). If a route fails, fall back MCP, then CLI, then API, then the browser as a last resort.
+**Which route Claude uses** (the same rule as `/connect`): anything repeated or unattended runs a **script** saved in the repo, written once against the CLI or API; where Claude has a shell (Mac or cloud thread) it uses the **CLI**, filtering the output so it reads only what it needs; with no shell (chat, phone) it uses the **MCP**. If a route fails, it takes the next, then the browser as a last resort. This is why Gold matters: every place Claude runs has a route.
 
 **The one list of tools we recommend for every AIOS**, in the same layers as the plugins: Core, Business, Personal, Work, plus build and sector add-ons. It is what Sturdy Ai runs on itself, so most tools already have a reference doc in `os/references/`. Setup, `/connect` and the Develop blueprint all point here.
 
