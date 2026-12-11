@@ -1,17 +1,18 @@
 # Sturdy Ai · Business
 
-> **In plain words:** For people who run a business and sell to clients. It raises invoices and keeps the register, turns a brief into a priced proposal, writes client reports and prepares you for client calls, all kept in your own business brain. It drafts and never sends.
+> **In plain words:** For people who run a business and sell to clients. It raises invoices and keeps the register, turns a brief into a priced proposal, writes client reports and prepares you for client calls and their follow-ups, wins back customers who have gone quiet, all kept in your own business brain. It drafts and never sends.
 
-**Tier:** Area · **ID:** `sturdy-ai-business` · **Version:** 0.1.4
+**Tier:** Area · **ID:** `sturdy-ai-business` · **Version:** 0.1.8
 
 ## What it does
 
 | Skill | What it does |
 |---|---|
-| `client-call-brief` | Prepare a one-page brief before a client or prospect call: who they are, history, open items and three questions to ask. |
+| `client-call-brief` | Prepare a one-page brief before a client or prospect call (who they are, history, open items, three questions), then draft the follow-up after it. |
 | `client-invoice` | Raise a customer invoice, log it in the invoice register and leave a draft email. |
 | `client-proposal` | Turn a client's brief or enquiry into a priced, branded proposal ready to approve. |
 | `client-report` | Write a structured report or memo for a client from the brain's notes and research, ready to send. |
+| `customer-winback` | Find customers who have gone quiet against their usual rhythm, rank them by value and draft a personal win-back for each. |
 
 ## Needs
 

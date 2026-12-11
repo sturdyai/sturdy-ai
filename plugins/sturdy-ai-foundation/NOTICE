@@ -107,7 +107,15 @@ licences. Those notices must be kept with the files.
    Copyright (c) 2025 Siqi Chen. Licensed under the MIT License. The full MIT
    notice is kept at the foot of that file.
 
-4. [Add any other third-party file here, with its licence text.]
+4. The "Reading the outside world" rules in skills/setup/templates/aios/CLAUDE.md.tmpl
+   (in plugins/sturdy-ai-foundation/), and the Business pack's customer-winback skill
+   Ideas adapted from knowledge-work-plugins by Anthropic, https://github.com/anthropics/knowledge-work-plugins
+   Copyright (c) Anthropic, PBC. Licensed under the Apache License, Version 2.0
+   (https://www.apache.org/licenses/LICENSE-2.0). Written fresh by STURDY AI LTD in its own words;
+   no upstream files are copied. Changes: rewritten for UK small businesses and the Sturdy Ai brain
+   layout (Dec 2026). [Solicitor to confirm.]
+
+5. [Add any other third-party file here, with its licence text.]
 
 Security
 --------
