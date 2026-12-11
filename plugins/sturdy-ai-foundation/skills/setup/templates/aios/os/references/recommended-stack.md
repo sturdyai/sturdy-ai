@@ -1,12 +1,16 @@
 # The Sturdy Ai standard stack
 
+## Why these tools
+
+**AI-first, agentic and automation-friendly, always the most capable tools available.** Every tool here is one Claude can drive directly (an official MCP first, then a CLI, then an API) and is built by a company heading the same way we are. You inherit that: your business runs on tools your AIOS can operate today and that keep getting better at it.
+
+**The test for joining the stack or leaving the Watchlist:** Claude can drive it by MCP, CLI or API; it is built for agents and automation, not just people clicking; and Sturdy Ai runs it every day. A tool you already use only has to pass the first part. Routes go **MCP first, CLI for control, API for automation**.
+
 **The one list of tools we recommend for every AIOS**, in the same layers as the plugins: Core, Business, Personal, Work, plus build and sector add-ons. It is what Sturdy Ai runs on itself, so most tools already have a reference doc in `os/references/`. Setup, `/connect` and the Develop blueprint all point here.
 
 **Only tools Sturdy Ai uses every day go on this list.** Tools we rate but don't run yet sit on the Watchlist (§ 7) until they are proven.
 
 **Already on something else?** A tool stays only if Claude can reach it by **API, CLI or MCP**: `/connect` wires it. If it can't (an old custom-built CRM, a desktop-only app, a spreadsheet doing a tool's job), Claude moves it to the tool here during the Develop week, working in your own Claude and your own accounts: export the data, import it, check it with you, then switch the old one off once you're happy. Driving an old tool through the browser is a last resort, not a plan. The Develop blueprint prices any move. The last column of each table says what usually happens.
-
-Every tool must be agent-friendly, have a solid API and ideally an official MCP. Routes go **MCP first, CLI for control, API for automation**.
 
 ## How to sign up (every tool, every layer)
 
@@ -71,7 +75,7 @@ Your own career notes only. Employer data never enters your accounts (the `emplo
 
 ## 7. Watchlist: not in the stack yet
 
-We are always looking for the most capable agentic tools. These are tools we rate but don't run every day, so they are offered only when a client fits and you agree, and they join the stack once proven.
+We are always looking for the most capable agentic tools. These pass the first two parts of the test but we don't run them every day yet, so they are offered only when a client fits and you agree, and they join the stack once proven.
 
 | Tool | Instead of | When |
 |---|---|---|
