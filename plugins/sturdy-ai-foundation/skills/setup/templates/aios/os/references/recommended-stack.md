@@ -4,7 +4,7 @@
 
 **Only tools Sturdy Ai uses every day go on this list.** Tools we rate but don't run yet sit on the Watchlist (§ 7) until they are proven.
 
-**Already on something else?** Keep it if it has an official MCP or a solid API: `/connect` wires it. If it has neither (or it is a spreadsheet doing a tool's job), we move it to the tool here during the Develop week: export, import, check, then switch off the old one once you're happy. The last column of each table says what usually happens.
+**Already on something else?** A tool stays only if Claude can reach it by **API, CLI or MCP**: `/connect` wires it. If it can't (an old custom-built CRM, a desktop-only app, a spreadsheet doing a tool's job), Claude moves it to the tool here during the Develop week, working in your own Claude and your own accounts: export the data, import it, check it with you, then switch the old one off once you're happy. Driving an old tool through the browser is a last resort, not a plan. The Develop blueprint prices any move. The last column of each table says what usually happens.
 
 Every tool must be agent-friendly, have a solid API and ideally an official MCP. Routes go **MCP first, CLI for control, API for automation**.
 
@@ -29,7 +29,6 @@ Follow `accounts-and-sign-in.md`: the **business's own** account on each tool, n
 | CRM | **Attio** | https://attio.com | HubSpot, Pipedrive or similar with an API: keep. A spreadsheet or no CRM: Attio, imported in the Develop week |
 | Meeting notes | **Granola** | https://www.granola.ai | Another notetaker with an API or MCP: keep. None: Granola |
 | Bookings | **Cal.com** | https://cal.com/signup | Calendly or a sector booking system with an API: keep |
-| Payments and invoices | **Stripe** | https://dashboard.stripe.com/register | Another processor with an API: keep. Bank transfer only: add Stripe when you want card payments or pay links |
 
 ## 3. Build add-ons: only when a build in the blueprint needs them
 
@@ -77,7 +76,8 @@ We are always looking for the most capable agentic tools. These are tools we rat
 | Tool | Instead of | When |
 |---|---|---|
 | **Lightfield** (agentic CRM) | Attio | Bigger clients with the budget, who want the CRM to do the follow-up work itself |
-| **Shopify** (shop, payments built in) | Stripe alone | Selling products to the public online |
+| **Stripe** (card payments, invoices, pay links) | Bank transfer | Connected at Sturdy Ai but not yet taking payments; offered when a client wants card payments |
+| **Shopify** (shop, payments built in) | — | Selling products to the public online |
 | **Klaviyo** (email and SMS marketing, official MCP) | — | Selling to the public with a mailing list |
 | **Google Business Profile** (reviews, local search) | — | Local businesses that win on reviews |
 
