@@ -15,11 +15,11 @@ The human only ever does the one thing they must — log into *their own* accoun
 
 ## The integration rule (the whole point)
 
-**CLI where there's a shell, MCP where there isn't, a script for anything repeated.** **Connect every route a tool offers** (MCP, CLI and API), not just one: the more routes, the higher its grade and the less a failure stops the job. Route 1 for each job, in this order; the others are fallbacks:
+**The surface decides, not the device.** Claude Code always has a shell, so: **a script for anything repeated, the CLI first, the MCP as fallback.** Plain Chat has no shell, so: **MCP only.** **Connect every route a tool offers** (MCP, CLI and API), not just one: the more routes, the higher its grade and the less a failure stops the job. Route 1 for each job, in this order; the others are fallbacks:
 
 1. **Repeated or runs with nobody there** (scheduled task, webhook, website) → a **script** saved in the repo, written once against the CLI or API. The task runs the script; the model doesn't work it out again each run. Cheapest and most reliable.
-2. **Claude has a shell** (Mac session or cloud thread) **and the tool has a CLI** → **CLI**. Its output can be filtered (`--json`, `jq`, `head`, `grep`) before Claude reads it, so it costs far fewer tokens than a full MCP reply, and the vendor maintains it.
-3. **No shell** (claude.ai chat, the phone, Claude Desktop chat) **or no CLI** → **MCP** over OAuth, its tools deferred. The user can reconnect it themselves.
+2. **Claude Code** (any surface: Mac, a cloud project thread or scheduled task, the phone or the web) **and the tool has a CLI** → **CLI**. Its output can be filtered (`--json`, `jq`, `head`, `grep`) before Claude reads it, so it costs far fewer tokens than a full MCP reply, and the vendor maintains it.
+3. **Plain Chat** (claude.ai, Claude Desktop or the phone app outside Claude Code: no shell with your tools and keys) **or no CLI** → **MCP** over OAuth, its tools deferred. The user can reconnect it themselves.
 4. **A route fails** → the next route in the register, then the browser as a last resort. Say which route was used.
 
 **MCP: the connector directory first.** Before adding any MCP, look for the tool in Claude's connector directory (claude.ai → Settings → Connectors → Browse, or the in-app Plugins/Connectors list) and use the official entry. Add a custom connector by URL only when the directory has none, or its version lacks a tool the job needs: say which tool is missing and get the user's OK first. **Search hard before deciding there is none:** the directory is large and official entries are easy to miss. Search by the vendor name, the product name and the job (for example "GitHub", "ElevenLabs", "voice"), look in both lists, and check the vendor's own docs for an official connector. Only when all of those come up empty is it a custom connector. A tool with a CLI may still have an official connector (GitHub does): connect both. Record it in the route cell as `mcp:<server> (directory)` or `mcp:<server> (custom: <reason>)`.
@@ -55,6 +55,7 @@ The job picks the route (the integration rule above). **Where Claude is running 
 | **Mac session** (Claude Desktop or Code) | connectors added in Claude Desktop | CLIs installed and logged in on the Mac | keys in the local key file, through a script in the repo |
 | **Cloud thread or project** | claude.ai connectors only (`.mcp.json` is not loaded) | only CLIs the environment's setup script installs | the environment's network secrets: the proxy adds the key on the way out, so the session never holds it. A CLI that refuses to start without a key gets a dummy value |
 | **Cloud scheduled task** | the connectors the task was given | as a cloud thread | as a cloud thread. Route 1 for anything unattended |
+| **Plain Chat** (claude.ai, Claude Desktop or phone app, outside Claude Code) | claude.ai connectors | none (no shell) | none |
 
 Then these rules, in order:
 
