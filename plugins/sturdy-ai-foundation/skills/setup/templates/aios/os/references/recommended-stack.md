@@ -1,45 +1,78 @@
-# Sturdy Ai — Recommended Stack
+# The Sturdy Ai standard stack
 
-**Read this only if you're choosing tools, not if you've already chosen.**
+**The one list of tools we recommend for every AIOS**, in the same layers as the plugins: Core, Business, Personal, Work, plus sector extras. It is what Sturdy Ai runs on itself, so most tools already have a reference doc in `os/references/`. Setup, `/connect` and the Develop blueprint all point here.
 
-Your AIOS is tool-agnostic by design. Already run something in a slot — Asana, QuickBooks, whatever? Keep it; `/connect` wires any tool with an API/CLI/MCP. This doc is for the other case: you're early, greenfield, or want a steer from people who build on these every day.
+Already run something in a slot (Outlook, HubSpot, Xero)? Keep it: `/connect` wires any tool with an MCP, CLI or API. This list is for the gaps, and for greenfield businesses.
 
-**What makes this list different: it's what Sturdy Ai actually runs on** — a working picture of a modern AI-first company. Because we use every tool here ourselves, each one already ships with a **pre-built reference doc in `references/`** — so you're minutes from connected, not hours of doc-hunting.
+Every tool must be agent-friendly, have a solid API and ideally an official MCP. Routes go **MCP first, CLI for control, API for automation**.
 
-Criteria for anything that joins the stack: (1) agentic-friendly, (2) solid API, (3) bonus MCP. And we route by the integration rule: **MCP first, CLI for control, API for automation** (see the *Connecting Your Tools* guide and the `/connect` skill).
+## How to sign up (every tool, every layer)
 
----
+Follow `accounts-and-sign-in.md`: the **business's own** account on each tool, never a personal or shared one; **Sign in with Google** with that person's work account; a **passkey** where offered, SMS codes off; one person creates the workspace and **invites** colleagues as their own users. Pick the cheapest plan that does the job; any paid plan needs the owner's yes. The client does the sign-ups and card details themselves; Claude never does.
 
-## The stack
+## 1. Core: every AIOS (Foundation)
 
-| Role | Sturdy Ai tool | Mechanism | Pre-built doc |
+| Job | Tool | Sign up | Notes |
 |---|---|---|---|
-| **Harness — the AIOS itself** | Claude Code | native | — |
-| **Mission Control** — projects, tasks, light CRM, ops | **Monday.com** | API | `monday-api.md` |
-| **Workspace** — email, calendar, Drive, Docs/Sheets/Slides, **Meet** | **Google Workspace CLI** (`gws`) | CLI | `google-workspace-cli.md` |
-| **Automation** — scenarios, webhooks, data stores | **Make.com** (N8N as self-host alt) | CLI | `make-cli.md` |
-| **Voice & audio AI** — agents, TTS, SFX | **ElevenLabs** | CLI (agents) · API/MCP (TTS/SFX) | `elevenlabs-cli.md` |
-| **Live phone numbers** — put a voice agent on a business line | **Twilio** | CLI | `twilio-cli.md` |
-| **Scheduling / booking** — let an agent book meetings on your calendar | **Cal.com** | CLI (`@calcom/cli`) · API | `calcom-cli.md` |
-| **AI video** | **HeyGen** | CLI (v3) | `heygen-cli.md` |
-| **Design & decks** | **Canva** (Figma for UI) | API | `canva-api.md` |
-| **Hosting & edge** — Workers, Pages, DNS | **Cloudflare** | Wrangler CLI · API | `cloudflare-cli.md` |
-| **Code & version control** | **GitHub** | `gh` CLI | `github-cli.md` |
-| **Research** | **Google NotebookLM** | MCP | — (MCP self-describes) |
-| **Payments** *(planned)* | **Stripe** | CLI · API | `stripe-cli.md` |
-| **Accounting** *(planned)* | **Xero** | API | `xero-api.md` |
-| **Brain front-end** *(optional)* | **Obsidian** | local | — |
+| The AIOS itself | **Claude** (Max per person; weigh Team from about 5 people) | https://claude.com/pricing | Each person's own paid plan on their work email |
+| Email, calendar, files, docs | **Google Workspace** | https://workspace.google.com | On the company domain; one user per person, shared inboxes as Groups. Everything else signs in with it |
+| Code and the AIOS repos | **GitHub** (free organisation) | https://github.com/signup | One org per company; each person a member on their own login |
+| Domain, DNS, website, file storage | **Cloudflare** | https://dash.cloudflare.com/sign-up | Move the domain to Cloudflare Registrar where possible (at-cost renewals, DNS and site in one place); `.uk` moves by IPS tag: https://developers.cloudflare.com/registrar/get-started/transfer-uk-domain/ . Sites on Pages, big files in R2 |
+| Browser | **Chrome + Claude in Chrome** | https://www.google.com/chrome/ | One profile per identity (`accounts-and-sign-in.md` § 0) |
 
-Monday.com is the hub: projects up top, tasks as subitems, and it doubles as a light CRM and knowledge store — which is why we lead with it over a separate CRM or Notion.
+## 2. Business: every company AIOS (Business plugin)
 
----
+| Job | Tool | Sign up |
+|---|---|---|
+| CRM | **Attio** | https://attio.com |
+| Meeting notes | **Granola** | https://www.granola.ai |
+| Bookings | **Cal.com** | https://cal.com/signup |
+| Payments and invoices | **Stripe** | https://dashboard.stripe.com/register |
+| Reviews and local search | **Google Business Profile** | https://business.google.com |
 
-## How to use this
+**Sell to the public rather than other businesses?** Swap in (starter, refine with real clients): **Shopify** for an online shop, payments built in (https://www.shopify.com/uk), and **Klaviyo** for email and SMS marketing (official MCP, https://www.klaviyo.com). Keep Attio only if you sell high-value one-to-one; keep Cal.com for appointments.
 
-1. **Already have a tool for a role?** Keep it — run `/connect` to wire it. The `references/{tool}-{mechanism}.md` pattern works for anything.
-2. **Greenfield?** Take our pick. The reference doc is already in `references/`, so you're minutes from connected.
-3. **Mixed?** Normal. Wire what you have, fill the gaps from here.
+## 3. Build add-ons: only when a build in the blueprint needs them
 
-Whatever you choose, log it in `connections.md`.
+| Build | Tools |
+|---|---|
+| Voice agent on a phone line | **ElevenLabs** (https://elevenlabs.io) + **Twilio** (https://www.twilio.com) |
+| Avatar or explainer video | **HeyGen** (https://www.heygen.com) |
+| Web scraping and research | **Apify** (https://apify.com) |
+| Prospecting lists for outbound | **Clay** (https://www.clay.com) |
 
-> Sturdy Ai's working stack as of mid-2026. Tools change — when ours do, this doc and the `references/` docs change with them. Items marked *planned* are chosen but not yet live.
+## 4. Vertical add-ons
+
+Each sector plugin lists its own extra tools in its README's **Needs** section (for example self-storage: the site's storage management software). Setup Step 8d adds them to the plan. A sector plugin never repeats Core or Business.
+
+## 5. Personal: each person's own AIOS (Personal plugin; starter, refine with real clients)
+
+| Job | Tool |
+|---|---|
+| Identity | A personal **Google account** with a passkey (g.co/passkeys), never the work one |
+| The AIOS | **Claude**: the same account and plan as work; the personal AIOS is its own repo and project |
+| Repos | A personal **GitHub** account (the same login they use in the company org) |
+| Passwords, codes, passkeys | **Apple Passwords** (or one password manager) |
+| Browser | A **Personal** Chrome profile |
+
+## 6. Work: someone with an employer (Work plugin)
+
+Your own career notes only. Employer data never enters your accounts (the `employer-data-guard` skill stops it).
+
+| Job | Tool |
+|---|---|
+| Wins log, one-to-ones, promotion case | A **work brain** inside your personal AIOS (Sturdy Ai · Work plugin) |
+| Browser | An **employer Chrome profile**, signed in only to the employer's account |
+| Work tools and Claude for work data | **Whatever the employer provides**, on the employer's account. Never sign up to work tools personally, and never connect work email or files to your personal Claude unless the employer says you may |
+
+## Using it
+
+- **Before the Develop meeting** the client works through *Get your accounts ready* (https://claude.ai/artifact/5mpphhC8UXRvwXuZQNXKZD): accounts, billing, passkeys and 2FA only. No connecting yet.
+- **The Develop blueprint** lists, per build, which tools from this page it needs and on whose account.
+- **Setup Step 6** connects them, and logs each one in `os/connections.md`.
+
+## How it stays current
+
+Sturdy Ai's weekly AI Watch flags any tool here that a newer one beats or that another tool now covers (fewer tools wins). The change lands once, on this page in Foundation, and reaches every client through plugin auto-update. Your weekly AIOS check then flags anything in `os/connections.md` that is no longer on the list; nothing is switched without your yes.
+
+**Last reviewed: 11 December 2026.**
