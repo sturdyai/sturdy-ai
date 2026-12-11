@@ -1,7 +1,7 @@
 {
   "name": "sturdy-ai-self-storage",
   "displayName": "Sturdy Ai · Self-storage",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Business add-on: self-storage operators: enquiry replies, rate reviews and friendly rent nudges on top of your own storage software. Needs Business (installed with it).",
   "author": {
     "name": "Sturdy Ai",

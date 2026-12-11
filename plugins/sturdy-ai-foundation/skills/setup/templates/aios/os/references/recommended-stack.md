@@ -1,8 +1,10 @@
 # The Sturdy Ai standard stack
 
-**The one list of tools we recommend for every AIOS**, in the same layers as the plugins: Core, Business, Personal, Work, plus sector extras. It is what Sturdy Ai runs on itself, so most tools already have a reference doc in `os/references/`. Setup, `/connect` and the Develop blueprint all point here.
+**The one list of tools we recommend for every AIOS**, in the same layers as the plugins: Core, Business, Personal, Work, plus build and sector add-ons. It is what Sturdy Ai runs on itself, so most tools already have a reference doc in `os/references/`. Setup, `/connect` and the Develop blueprint all point here.
 
-Already run something in a slot (Outlook, HubSpot, Xero)? Keep it: `/connect` wires any tool with an MCP, CLI or API. This list is for the gaps, and for greenfield businesses.
+**Only tools Sturdy Ai uses every day go on this list.** Tools we rate but don't run yet sit on the Watchlist (§ 7) until they are proven.
+
+**Already on something else?** Keep it if it has an official MCP or a solid API: `/connect` wires it. If it has neither (or it is a spreadsheet doing a tool's job), we move it to the tool here during the Develop week: export, import, check, then switch off the old one once you're happy. The last column of each table says what usually happens.
 
 Every tool must be agent-friendly, have a solid API and ideally an official MCP. Routes go **MCP first, CLI for control, API for automation**.
 
@@ -12,25 +14,22 @@ Follow `accounts-and-sign-in.md`: the **business's own** account on each tool, n
 
 ## 1. Core: every AIOS (Foundation)
 
-| Job | Tool | Sign up | Notes |
-|---|---|---|---|
-| The AIOS itself | **Claude** (Max per person; weigh Team from about 5 people) | https://claude.com/pricing | Each person's own paid plan on their work email |
-| Email, calendar, files, docs | **Google Workspace** | https://workspace.google.com | On the company domain; one user per person, shared inboxes as Groups. Everything else signs in with it |
-| Code and the AIOS repos | **GitHub** (free organisation) | https://github.com/signup | One org per company; each person a member on their own login |
-| Domain, DNS, website, file storage | **Cloudflare** | https://dash.cloudflare.com/sign-up | Move the domain to Cloudflare Registrar where possible (at-cost renewals, DNS and site in one place); `.uk` moves by IPS tag: https://developers.cloudflare.com/registrar/get-started/transfer-uk-domain/ . Sites on Pages, big files in R2 |
-| Browser | **Chrome + Claude in Chrome** | https://www.google.com/chrome/ | One profile per identity (`accounts-and-sign-in.md` § 0) |
+| Job | Tool | Sign up | Notes | Already on something else? |
+|---|---|---|---|---|
+| The AIOS itself | **Claude** (Max per person; weigh Team from about 5 people) | https://claude.com/pricing | Each person's own paid plan on their work email | Required. A personal or shared Claude account gets a fresh one on the work email |
+| Email, calendar, files, docs | **Google Workspace** | https://workspace.google.com | On the company domain; one user per person, shared inboxes as Groups. Everything else signs in with it | Microsoft 365: keep it. Personal Gmail or a web host's mailbox: move to Workspace |
+| Code and the AIOS repos | **GitHub** (free organisation) | https://github.com/signup | One org per company; each person a member on their own login | Required |
+| Domain, DNS, website, file storage | **Cloudflare** | https://dash.cloudflare.com/sign-up | Move the domain to Cloudflare Registrar where possible (at-cost renewals, DNS and site in one place); `.uk` moves by IPS tag: https://developers.cloudflare.com/registrar/get-started/transfer-uk-domain/ . Sites on Pages, big files in R2 | A working site elsewhere stays; we move the domain and DNS when it suits you, and the site only if we rebuild it |
+| Browser | **Chrome + Claude in Chrome** | https://www.google.com/chrome/ | One profile per identity (`accounts-and-sign-in.md` § 0) | Required for Claude to work in your browser |
 
 ## 2. Business: every company AIOS (Business plugin)
 
-| Job | Tool | Sign up |
-|---|---|---|
-| CRM | **Attio** | https://attio.com |
-| Meeting notes | **Granola** | https://www.granola.ai |
-| Bookings | **Cal.com** | https://cal.com/signup |
-| Payments and invoices | **Stripe** | https://dashboard.stripe.com/register |
-| Reviews and local search | **Google Business Profile** | https://business.google.com |
-
-**Sell to the public rather than other businesses?** Swap in (starter, refine with real clients): **Shopify** for an online shop, payments built in (https://www.shopify.com/uk), and **Klaviyo** for email and SMS marketing (official MCP, https://www.klaviyo.com). Keep Attio only if you sell high-value one-to-one; keep Cal.com for appointments.
+| Job | Tool | Sign up | Already on something else? |
+|---|---|---|---|
+| CRM | **Attio** | https://attio.com | HubSpot, Pipedrive or similar with an API: keep. A spreadsheet or no CRM: Attio, imported in the Develop week |
+| Meeting notes | **Granola** | https://www.granola.ai | Another notetaker with an API or MCP: keep. None: Granola |
+| Bookings | **Cal.com** | https://cal.com/signup | Calendly or a sector booking system with an API: keep |
+| Payments and invoices | **Stripe** | https://dashboard.stripe.com/register | Another processor with an API: keep. Bank transfer only: add Stripe when you want card payments or pay links |
 
 ## 3. Build add-ons: only when a build in the blueprint needs them
 
@@ -71,8 +70,19 @@ Your own career notes only. Employer data never enters your accounts (the `emplo
 - **The Develop blueprint** lists, per build, which tools from this page it needs and on whose account.
 - **Setup Step 6** connects them, and logs each one in `os/connections.md`.
 
+## 7. Watchlist: not in the stack yet
+
+We are always looking for the most capable agentic tools. These are tools we rate but don't run every day, so they are offered only when a client fits and you agree, and they join the stack once proven.
+
+| Tool | Instead of | When |
+|---|---|---|
+| **Lightfield** (agentic CRM) | Attio | Bigger clients with the budget, who want the CRM to do the follow-up work itself |
+| **Shopify** (shop, payments built in) | Stripe alone | Selling products to the public online |
+| **Klaviyo** (email and SMS marketing, official MCP) | — | Selling to the public with a mailing list |
+| **Google Business Profile** (reviews, local search) | — | Local businesses that win on reviews |
+
 ## How it stays current
 
-Sturdy Ai's weekly AI Watch flags any tool here that a newer one beats or that another tool now covers (fewer tools wins). The change lands once, on this page in Foundation, and reaches every client through plugin auto-update. Your weekly AIOS check then flags anything in `os/connections.md` that is no longer on the list; nothing is switched without your yes.
+Sturdy Ai's weekly AI Watch flags any tool here that a newer one beats or that another tool now covers (fewer tools wins), and any Watchlist tool now ready to join. The change lands once, on this page in Foundation, and reaches every client through plugin auto-update. Your weekly AIOS check then flags anything in `os/connections.md` that is no longer on the list; nothing is switched without your yes.
 
 **Last reviewed: 11 December 2026.**
