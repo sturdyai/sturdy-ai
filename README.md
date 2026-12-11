@@ -47,7 +47,7 @@ claude plugin install sturdy-ai-business@sturdyai-stable --scope project
 claude plugin install sturdy-ai-artist@sturdyai-stable --scope project
 ```
 
-On claude.ai: Customize › Plugins › Add › Add marketplace › `sturdyai/sturdy-ai` (the default branch is `stable`, so this is the stable channel too).
+On claude.ai: Customize › Plugins › Add › Add marketplace › `sturdyai/sturdy-ai` (the default branch is `stable`, so this is the stable channel too). That account install also reaches the Claude desktop app's Code tab, so the commands above are only needed for Claude Code in a terminal.
 
 ### Two channels: stable and latest
 

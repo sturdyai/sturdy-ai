@@ -40,7 +40,7 @@
 
 Skip a plugin that is nothing but an MCP duplicating a connector or CLI already on. Checked 11 December 2026:
 
-| Tool | Plugin (maker's repo) | claude.ai | Mac (Claude Code) | Connector | Notes |
+| Tool | Plugin (maker's repo) | claude.ai (also the Code tab) | Claude Code in a terminal | Connector | Notes |
 |---|---|---|---|---|---|
 | Cloudflare | **Cloudflare** (`cloudflare/skills`) | Store: Customize › Plugins | `cloudflare@claude-plugins-official` | Brings `mcp.cloudflare.com`: remove the separate Cloudflare Developer Platform connector | At sign-in: Full access, **API Tokens: Write off** |
 | Apify | **Apify** (`apify/apify-claude-code-plugin`) | Store | Not in `claude-plugins-official`: `claude plugin marketplace add apify/apify-claude-code-plugin`, then `apify@apify`, auto-update on | Brings `mcp.apify.com`: remove a standalone Apify connector | |
