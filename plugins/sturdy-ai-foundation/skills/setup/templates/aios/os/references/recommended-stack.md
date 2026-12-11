@@ -14,6 +14,20 @@
 
 **Which route Claude uses** (the same rule as `/connect`): anything repeated or unattended runs a **script** saved in the repo that returns only what the job needs; a known job in Claude Code (Mac, cloud, phone or web) uses a **CLI** Claude knows well, output filtered; exploring, one-offs and plain Chat (claude.ai or the apps outside Claude Code) use the **MCP**. If a route fails, Claude takes the next, then the browser as a last resort. That is why Gold matters: every job and every surface has its best route.
 
+**Vendor plugins: install the maker's own.** If a stack tool's maker publishes an official Claude plugin, install it for every tool you use, on the **claude.ai account** (Customize › Plugins, or Add marketplace for one hosted on GitHub). One install there reaches Chat, Cowork, cloud sessions and Claude Code on the Mac (it syncs down as `<name>@synced`; a local `claude plugin install` never syncs up, so install it in one place only). Skip a plugin only when it is nothing but an MCP that duplicates a connector or CLI already on. Checked 11 December 2026:
+
+| Tool | Official plugin | Do |
+|---|---|---|
+| Cloudflare | **Cloudflare** (Anthropic Directory) | Install |
+| Apify | **Apify** (Anthropic Directory) | Install |
+| Twilio | **twilio-developer-kit** (Anthropic Directory) | Install with a voice build |
+| ElevenLabs | **ElevenLabs** (marketplace `elevenlabs/plugin`): skills plus the full ElevenLabs MCP, creative tools included | Install. It replaces a custom ElevenLabs connector; never run both. The Directory's ElevenLabs entry is agents-only (79 tools), so use the marketplace one |
+| HeyGen | **HyperFrames** (marketplace `heygen-com/hyperframes`) for video compositions | Install for video work |
+| Clay | **Clay** (marketplace `clay-run/agent-plugins`) | Install |
+| GitHub | Directory plugin is an MCP only | Skip: the `gh` CLI covers it |
+| Stripe | Directory plugin: developer skills and an MCP | Watchlist (§ 7); install when Stripe joins, in place of the connector |
+| Google Workspace, Attio, Granola, Cal.com | None yet | Use the connector and CLI; AI Watch flags a new one |
+
 **The one list of tools we recommend for every AIOS**, in the same layers as the plugins: Core, Business, Personal, Work, plus build and sector add-ons. It is what Sturdy Ai runs on itself, so most tools already have a reference doc in `os/references/`. Setup, `/connect` and the Develop blueprint all point here.
 
 **Only tools Sturdy Ai uses every day go on this list.** Tools we rate but don't run yet sit on the Watchlist (§ 7) until they are proven.
