@@ -29,6 +29,10 @@
 3. **Official only.** Published by the maker or by Anthropic. A community plugin or marketplace only if the owner approves that one by name: record it under "Approved third-party plugins" in `os/connections.md` (source, licence, date).
 4. **One copy of each connector.** When a plugin brings a connector, it replaces any standalone connector for that tool: remove the other one. Never run two versions of the same tool's connector.
 5. **Install in both places.** On the claude.ai account (covers chat, Cowork and cloud sessions) **and** in Claude Code on the Mac at user scope: the desktop app's Code tab doesn't pick up claude.ai plugins (Anthropic's docs; checked on a Mac 11 December 2026). Sturdy Ai's own packs go in at project scope (setup does it).
+   **Where to press Add for the account:** the **Plugins** page (or **Connectors** for a connector or custom connector), in the Claude desktop app or on claude.ai. They are the same account list and both sync, so add each item once, in one of them.
+   - **Prefer the desktop app.** It shows the new item straight away, with no restart.
+   - **Added it on claude.ai?** Quit and reopen the desktop app before you look for it there. Until it restarts, the desktop app still shows an **Add** button for it; don't press it, because that risks a second copy.
+   - **Never "Install locally"** (or any install that lives in one app on one Mac) for an account tool: it stays on that Mac and nothing else gets it. The Claude Code install above is a second copy for the Code tab, on top of the account one, never instead of it.
 6. **Too big for claude.ai?** claude.ai takes plugins up to 200 MB. A bigger one (HyperFrames, 324 MB) is Claude Code on the Mac only.
 7. **Sign the connector in with the business's own account** on that tool, never a personal or shared one (`accounts-and-sign-in.md`). Grant the least that does the job; the table says where a sign-in screen needs a choice.
 8. **Every stack tool gets all three routes:** MCP (the plugin's connector, or a Directory connector when the plugin has none), CLI and API. `/connect` wires and tests each one.
