@@ -4,7 +4,9 @@ Two rules sit under every Sturdy Ai AIOS. Claude follows them whenever a tool, a
 
 ## 0. Before setup: get your accounts ready
 
-Do these first. Everything else depends on them. Checklist page with ticks: https://claude.ai/artifact/5mpphhC8UXRvwXuZQNXKZD ("Get your accounts ready · Sturdy Ai").
+Do these first. Everything else depends on them.
+
+**Personal use only** (no business of your own, whether you have a job, are between jobs or not working): you don't need a company domain or Google Workspace. Use your own personal Google account (Gmail is fine) for everything, sign up to Claude with that same personal email on your own paid plan, and have one Chrome profile, **Personal** (plus one per employer if you have a job). Skip steps 1 and 4. If you start a business later, it gets its own accounts then, and your Claude account stays as it is. Checklist page with ticks: https://claude.ai/artifact/5mpphhC8UXRvwXuZQNXKZD ("Get your accounts ready · Sturdy Ai").
 
 1. **One work Google account per person** on the company's own domain (Google Workspace: Directory → Users), never a shared login. A shared address like `hello@` or `info@` becomes a **Google Group** (Directory → Groups) that delivers to everyone who needs it; nobody signs in to it.
 2. **A Claude account on each person's work email**, on their own paid plan. Claude can't change an account's email address later, so anyone signed up with a personal or shared address starts a fresh account (export the old one's data first, then cancel its plan).
