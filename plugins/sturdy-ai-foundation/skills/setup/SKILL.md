@@ -198,7 +198,10 @@ The catch-up of each repo from GitHub happens separately, at each session start,
 
 ## Step 8: Claude projects and cloud environments (one each per repo)
 
-The owner does the clicks (their account; creating a project may ask them to verify their device); you give the exact path and wait for "done". Follow `os/references/cloud-environment.md` in each repo:
+The owner does the clicks (their account; creating a project may ask them to verify their device); you give the exact path and wait for "done". Follow `os/references/cloud-environment.md` in each repo.
+
+**Say this plainly first:** "I can't install to your Claude account, so I'll name each plugin and connector and you press **Install** or **Connect** on the Plugins page in the desktop app, then sign in where asked. It's usually 3 or 4 Install clicks plus the sign-ins; I do everything else." Then give one list, by name: the Sturdy Ai plugins from Step 4.1b, each tool's plugin from Step 6 (`recommended-stack.md` table, claude.ai column) and each connector that still needs adding. Never install any of them locally for the owner (`claude plugin install` at user scope, or **Install locally**): a local install stays on that Mac and never reaches claude.ai or cloud sessions. The Step 4.1b project-scope entries are the one exception, for Claude Code in a terminal.
+
 
 1. **Plugin in the cloud:** claude.ai/customize/plugins → Add marketplace → the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; `stable` is the default branch, so this gives `sturdyai-stable`) then press **Install** on every plugin from Step 4.1b's lists, one by one, by name (Foundation, Business, Personal, Work, the sector plugin: whichever their repos use). In the Add marketplace dialog, leave **Sync automatically** on, so cloud sessions get each release too. A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud. The claude.ai install covers the Claude app's chat (Cowork merged into it in September 2026), cloud sessions and the desktop app's Code tab: the desktop app hands every account plugin to each new Code tab session and uses it in place of a Mac copy (checked on a Mac 11 Dec 2026). The Step 4.1b project-scope install is for Claude Code in a terminal. A Mac install never goes up to claude.ai.
 2. **One cloud environment per repo**, named after the area (`Personal`, the company name): paste that repo's `os/cloud-env/setup.sh` as the Setup script; secrets only under that repo's prefix, as variables or network secrets, never in the script.
@@ -230,7 +233,7 @@ Project threads are the default place for work (Step 8). Only if the owner also 
 
 ## Step 8d: vertical add-on
 
-If a company's business matches an add-on in the `sturdyai-stable` marketplace (`claude plugin marketplace list` / the marketplace README; today: `sturdy-ai-artist` for artists), offer it: `claude plugin install <add-on>@sturdyai-stable --scope project` from inside that company's repo, then run its own setup skill (for the artist add-on: `/sturdy-ai-artist:artist-setup`). Then connect any tools in its README's **Needs** section the Step 6 way (`os/references/recommended-stack.md` § 5). Nothing client-specific goes into a plugin.
+If a company's business matches an add-on in the `sturdyai-stable` marketplace (`claude plugin marketplace list` / the marketplace README; today: `sturdy-ai-artist` for artists), offer it: add it to the owner's Step 8 Install list (they press **Install** on the Plugins page), and for the terminal run `claude plugin install <add-on>@sturdyai-stable --scope project` from inside that company's repo, then run its own setup skill (for the artist add-on: `/sturdy-ai-artist:artist-setup`). Then connect any tools in its README's **Needs** section the Step 6 way (`os/references/recommended-stack.md` § 5). Nothing client-specific goes into a plugin.
 
 ## Step 8e: learn their voice
 
