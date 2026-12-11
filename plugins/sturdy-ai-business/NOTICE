@@ -101,7 +101,16 @@ licences. Those notices must be kept with the files.
      USE OR OTHER DEALINGS IN THE SOFTWARE.
    [Found 1 Dec 2026 when checking third-party material; not in the first draft. Solicitor to confirm.]
 
-3. [Add any other third-party file here, with its licence text.]
+3. plugins/sturdy-ai-business/skills/customer-winback, and parts of client-invoice,
+   client-proposal and client-call-brief (in plugins/sturdy-ai-business/), plus the
+   "Reading the outside world" rules in the Foundation setup template CLAUDE.md.tmpl
+   Ideas adapted from knowledge-work-plugins by Anthropic, https://github.com/anthropics/knowledge-work-plugins
+   Copyright (c) Anthropic, PBC. Licensed under the Apache License, Version 2.0
+   (https://www.apache.org/licenses/LICENSE-2.0). Written fresh by STURDY AI LTD in its own words;
+   no upstream files are copied. Changes: rewritten for UK small businesses and the Sturdy Ai brain
+   layout (Dec 2026). [Solicitor to confirm.]
+
+4. [Add any other third-party file here, with its licence text.]
 
 Security
 --------

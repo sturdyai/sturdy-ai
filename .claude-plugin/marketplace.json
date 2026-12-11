@@ -31,7 +31,7 @@
     {
       "name": "sturdy-ai-business",
       "source": "./plugins/sturdy-ai-business",
-      "description": "Area pack for business owners on a Sturdy Ai AIOS: client invoices, proposals, client reports and call briefs, all kept in the business brain. Installs Sturdy Ai · Foundation with it.",
+      "description": "Area pack for business owners on a Sturdy Ai AIOS: client invoices, proposals, client reports, call briefs and customer win-backs, all kept in the business brain. Installs Sturdy Ai · Foundation with it.",
       "category": "productivity",
       "tags": [
         "aios",

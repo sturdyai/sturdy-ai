@@ -69,7 +69,7 @@ Pick one. To switch, remove the one you have (`claude plugin marketplace remove 
 | Plugin | ID | Skills | For |
 |---|---|---|---|
 | [Sturdy Ai · Foundation](plugins/sturdy-ai-foundation) | `sturdy-ai-foundation` | 22 | Sets up and maintains your AIOS: a Claude Code workspace of brains and skills. Install it, then say "run setup". |
-| [Sturdy Ai · Business](plugins/sturdy-ai-business) | `sturdy-ai-business` | 4 | Area pack for business owners on a Sturdy Ai AIOS: client invoices, proposals, client reports and call briefs, all kept in the business brain. |
+| [Sturdy Ai · Business](plugins/sturdy-ai-business) | `sturdy-ai-business` | 5 | Area pack for business owners on a Sturdy Ai AIOS: client invoices, proposals, client reports, call briefs and customer win-backs, all kept in the business brain. |
 | [Sturdy Ai · Work](plugins/sturdy-ai-work) | `sturdy-ai-work` | 4 | Area pack for employees on a Sturdy Ai AIOS: a wins log, one-to-one prep and a promotion case, with a guard that keeps employer personal data out. |
 | [Sturdy Ai · Personal](plugins/sturdy-ai-personal) | `sturdy-ai-personal` | 4 | Area pack for private life on a Sturdy Ai AIOS: health notes, a monthly money check, home admin and keeping in touch with people. |
 
