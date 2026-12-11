@@ -45,7 +45,8 @@ Skip a plugin that is nothing but an MCP duplicating a connector or CLI already 
 | ElevenLabs | **ElevenLabs** (`elevenlabs/plugin`) | Add marketplace `elevenlabs/plugin`; ⋯ › Check for updates weekly | `claude plugin marketplace add elevenlabs/plugin`, then `elevenlabs@elevenlabs`, auto-update on | Brings the full `/v1/mcp` (creative tools too): remove the Directory ElevenLabs connector, which is agents-only (`/v1/mcp-claude-marketplace`) | The one tool on rule 2 for both surfaces. Its MCP is hosted and always current; only the skills go stale |
 | GitHub | Store plugin is an MCP only | Skip | Skip | | The `gh` CLI covers it |
 | Stripe | **Stripe** (store) | Watchlist (§ 7) | Watchlist | Replaces the Stripe connector when installed | Install when Stripe joins the stack |
-| Google Workspace, Attio, Granola, Cal.com | None yet | | | Directory connector | Connector plus CLI; AI Watch flags a new plugin |
+| Google Workspace, Attio, Granola | None yet | | | Directory connector | Connector plus CLI; AI Watch flags a new plugin |
+| Cal.com | None yet | | | **Custom connector** (vendor's own, not in the Directory): Customize › Connectors › Add custom connector, name `Cal.com`, URL `https://mcp.cal.com/mcp`, then sign in to the business's Cal.com account | Official Cal.com MCP (https://cal.com/blog/how-to-connect-calcom-to-claude-using-mcp; docs https://cal.com/docs/mcp-server). Add once on the account; Mac and cloud get it too. CLI stays the route for known jobs |
 
 ## How to sign up (every tool, every layer)
 
@@ -67,7 +68,7 @@ Follow `accounts-and-sign-in.md`: the **business's own** account on each tool, n
 |---|---|---|---|---|
 | CRM | **Attio** | Silver (MCP, API) | https://attio.com | HubSpot, Pipedrive or similar with an API: keep. A spreadsheet or no CRM: Attio, imported in the Develop week |
 | Meeting notes | **Granola** | Silver (MCP, API) | https://www.granola.ai | Another notetaker with an API or MCP: keep. None: Granola |
-| Bookings | **Cal.com** | Silver (CLI, API) | https://cal.com/signup | Calendly or a sector booking system with an API: keep |
+| Bookings | **Cal.com** | Gold (MCP, CLI, API) | https://cal.com/signup | Calendly or a sector booking system with an API: keep |
 
 ## 3. Build add-ons: only when a build in the blueprint needs them
 
