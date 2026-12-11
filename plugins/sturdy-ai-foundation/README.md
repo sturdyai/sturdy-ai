@@ -30,7 +30,7 @@ claude plugin install sturdy-ai-foundation@sturdyai-stable
 claude plugin update sturdy-ai-foundation@sturdyai-stable   # later, to update by hand
 ```
 
-On claude.ai (Customize › Plugins › Add marketplace) enter the plain `sturdyai/sturdy-ai`: the box rejects `#stable`, and `stable` is the default branch, so plain is the stable channel. Latest is Claude Code only.
+On claude.ai (Customize › Plugins › Add marketplace) enter the plain `sturdyai/sturdy-ai`: the box rejects `#stable`, and `stable` is the default branch, so plain is the stable channel. Latest is Claude Code only. The account install also reaches the desktop app's Code tab; the commands above are for Claude Code in a terminal.
 
 The marketplace is public (source-available, PolyForm Shield): no access invite needed. `hooks/` guard is best-effort, a safety net and not a security boundary; the deny rules the wizard writes are the primary control.
 
