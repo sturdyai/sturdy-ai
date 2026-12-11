@@ -4,12 +4,15 @@ Two rules sit under every Sturdy Ai AIOS. Claude follows them whenever a tool, a
 
 ## 0. Before setup: get your accounts ready
 
-Do these first. Everything else depends on them. Checklist page with ticks: https://claude.ai/artifact/5mpphhC8UXRvwXuZQNXKZD ("Get your accounts ready · Sturdy Ai").
+Do these first. Everything else depends on them.
+
+**Personal use only** (no business of your own, whether you have a job, are between jobs or not working): you don't need a company domain or Google Workspace. Use your own personal Google account (Gmail is fine) for everything, sign up to Claude with that same personal email on your own paid plan, and have one Chrome profile, **Personal** (plus one per employer if you have a job). Skip steps 1 and 4. If you start a business later, it gets its own accounts then, and your Claude account stays as it is. Checklist page with ticks: https://claude.ai/artifact/5mpphhC8UXRvwXuZQNXKZD ("Get your accounts ready · Sturdy Ai").
 
 1. **One work Google account per person** on the company's own domain (Google Workspace: Directory → Users), never a shared login. A shared address like `hello@` or `info@` becomes a **Google Group** (Directory → Groups) that delivers to everyone who needs it; nobody signs in to it.
 2. **A Claude account on each person's work email**, on their own paid plan. Claude can't change an account's email address later, so anyone signed up with a personal or shared address starts a fresh account (export the old one's data first, then cancel its plan).
 3. **One Chrome profile per identity**: Personal (their own Google account), one per business they run, and one per employer if they have a job (a job plus two businesses is four profiles). Each profile is named plainly after its identity (`Personal`, the company name, the employer's name), shows the person's own name and photo underneath, has its own theme colour (the brand colour for a business or employer, their own pick for Personal), is signed in to that identity's Google account only, has Claude in Chrome added, and is where that identity's sites are signed in. Tick **Show on startup** in Chrome's profile picker so it asks which identity each time. Claude in Chrome then always acts as the right identity, and tabs never mix.
-4. **Plugins:** in the Claude app, Customize → Plugins → Add marketplace → the plain `sturdyai/sturdy-ai` with **Sync automatically** on. Claude Code uses `sturdyai/sturdy-ai#stable` (setup handles it).
+4. **The standard stack's accounts:** sign up to each tool the business needs from `recommended-stack.md` (Core, plus Business for a company), on the business's own Google account, with billing and a passkey or 2FA set. Accounts only: connecting them to Claude happens in setup.
+5. **Plugins:** in the Claude app, Customize → Plugins → Add marketplace → the plain `sturdyai/sturdy-ai` with **Sync automatically** on. Claude Code uses `sturdyai/sturdy-ai#stable` (setup handles it).
 
 ## 1. One account per business, and per person
 
