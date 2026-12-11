@@ -13,7 +13,7 @@ Skills, guard hooks and reviewer agents for a Sturdy Ai AIOS. Say **"run setup"*
 | Part | What it is |
 |---|---|
 | `skills/setup` | Fresh-install wizard: interview, one private AIOS repo per area (personal, each company) with its brains inside, CLAUDE.md and settings, tools, in-tray watcher, one Claude project and cloud environment per repo |
-| `skills/` | `sync` `save` `ingest` `push` `session-handoff` `connect` `update` `audit` `level-up` `insights` `lint` `brain-compact` `model-picker` `hq-and-missions` `panel-review` `laptop-tidy` `weekly-tidy` and the Obsidian trio |
+| `skills/` | `sync` `save` `ingest` `push` `session-handoff` `connect` `update` `audit` `level-up` `insights` `lint` `brain-compact` `model-picker` `hq-and-missions` `panel-review` `voice` `laptop-tidy` `weekly-tidy` and the Obsidian trio |
 | `hooks/` | SessionStart catch-up of the AIOS and every brain (`safe-ff.py`) and handoff load; PreToolUse guard that blocks reading secrets files through Bash |
 | `agents/` | `reviewer-beginner`, `reviewer-skeptic`, `reviewer-audience`, `evidence-checker` |
 | `scripts/` | The hook scripts, `push-paths.sh`, `safe-ff.py` |

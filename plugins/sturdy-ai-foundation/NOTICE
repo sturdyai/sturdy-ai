@@ -101,7 +101,13 @@ licences. Those notices must be kept with the files.
      USE OR OTHER DEALINGS IN THE SOFTWARE.
    [Found 1 Dec 2026 when checking third-party material; not in the first draft. Solicitor to confirm.]
 
-3. [Add any other third-party file here, with its licence text.]
+3. skills/voice/references/ai-tells.md (in plugins/sturdy-ai-foundation/)
+   Written fresh by STURDY AI LTD; its grouping of AI-writing patterns is adapted
+   from Humanizer by Siqi Chen, https://github.com/blader/humanizer
+   Copyright (c) 2025 Siqi Chen. Licensed under the MIT License. The full MIT
+   notice is kept at the foot of that file.
+
+4. [Add any other third-party file here, with its licence text.]
 
 Security
 --------
