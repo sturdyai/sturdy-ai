@@ -20,5 +20,5 @@ So: add the marketplace on claude.ai once (Add marketplace › the plain `sturdy
 1. claude.ai/code → environment picker → **New environment**, named after the repo's area (Personal, the company name).
 2. **Setup script:** paste `os/cloud-env/setup.sh` from this repo. It installs the CLIs you chose and nothing secret. Keep it under about five minutes so the cache can build.
 3. **Secrets** go in the environment dialog as variables or network secrets, never in the script (the script is plain text and the cache snapshots the disk). Only this repo's prefix.
-4. **Claude project:** create one for this repo (claude.ai → Code → New project), attach this repo, pick this environment. Creating a project may ask you to verify your device: you do that click.
+4. **Claude project:** create one for this repo (claude.ai → Code → New project), attach this repo, pick this environment, add this repo's Mac folder under Your computer, and paste `os/context/claude-project-instructions.md` (Goal line into General, the rest into Memory → Project instructions). Creating a project may ask you to verify your device: you do that click. All work in this area then runs in this project: one thread per task, titled by its goal, resolved when done.
 5. **Cross-area work** (a morning brief that reads every area): attach the extra repos; they clone as siblings (`../<repo>/`).
