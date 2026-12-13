@@ -66,7 +66,7 @@ The website (if any) lives in `os/workspace/<site>/` of the company repo, its ow
 1. Repeated or runs with nobody there (scheduled task, website, webhook) → a **script** saved in the repo, written once against the CLI or API, returning only the fields needed.
 2. A known job in Claude Code (Mac, cloud, phone or web: all have a shell) with a CLI the model knows well → **CLI**, output filtered (`--json`, `jq`).
 3. Exploring, one-offs and look-ups, or plain Chat (no shell) → **MCP** over OAuth, tools deferred.
-4. A route fails → the next one, then the browser as a last resort. Say which route you used.
+4. A route fails → the next one, then the browser as a last resort (`browser-pick` chooses Chrome or the built-in browser and checks the Chrome profile's signed-in email first). Say which route you used.
 
 One writer per thing: two routes never post, send or edit the same item. Override only with a stated reason. Wiring a tool: `/sturdy-ai-foundation:connect`.
 
