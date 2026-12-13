@@ -68,11 +68,15 @@ gws drive files list --params '{"pageSize": 5}'   # smoke test
 4. **Enable the APIs** you'll use (Drive, Gmail, Calendar, Sheets, Slides, Docs, Meet) for that project.
 5. Run `gws auth login`. It opens a browser, you consent, encrypted credentials are saved.
 
-### Scope your login (do this — don't grab everything)
+### Standard scope set: every profile, same list
+Every `gws` profile in this AIOS (one per Google account: the business, personal life, any other company) carries **the same standard set**. Always pass it with `--scopes`: a bare `gws auth login` silently drops Contacts, Meet and Gmail settings.
 ```bash
-gws auth login --scopes drive,gmail,calendar     # or -s for short
+STANDARD="https://mail.google.com/,https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/gmail.settings.sharing,https://www.googleapis.com/auth/calendar,https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/documents,https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/presentations,https://www.googleapis.com/auth/forms.body,https://www.googleapis.com/auth/contacts,https://www.googleapis.com/auth/tasks,https://www.googleapis.com/auth/meetings.space.created,https://www.googleapis.com/auth/meetings.space.readonly,https://www.googleapis.com/auth/meetings.space.settings,https://www.googleapis.com/auth/analytics,https://www.googleapis.com/auth/analytics.edit,https://www.googleapis.com/auth/webmasters,https://www.googleapis.com/auth/tagmanager.edit.containers,https://www.googleapis.com/auth/tagmanager.edit.containerversions,https://www.googleapis.com/auth/tagmanager.publish,openid,https://www.googleapis.com/auth/userinfo.email"
+gws auth login --scopes "$STANDARD"
 ```
-Pick only the services you need. The `recommended` preset pulls 85+ scopes and **fails on unverified apps** (see gotchas). Default the AI account to read-only services and add write scopes only when a scheduled task genuinely needs them.
+22 scopes: Gmail with settings (signatures, filters), Calendar, Drive, Docs, Sheets, Slides, Forms, Contacts, Tasks, Meet, Analytics, Search Console and Tag Manager. That sits just under the ~24 where Google starts refusing a bundle (see gotchas); if a grant dies with "Something went wrong", drop the Meet trio first. The owner may trim the set at setup (least access); whatever they pick becomes the set for **every** profile, so the profiles never drift apart. Never the `recommended` preset: it pulls 85+ scopes and fails.
+
+**Extras, per profile, only where needed.** An API outside the set (for example the Places API for a lead-finding job) goes on the one profile whose job calls it: enable it on that profile's existing Google Cloud project and add only its scope there, or, if it takes an API key, restrict that project's one key to it. Never a second project, OAuth client or login for it (reuse before you add). Record each extra in `os/connections.md` against that profile, with the job that needs it.
 
 ---
 
