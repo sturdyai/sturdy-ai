@@ -136,10 +136,11 @@ gws gmail users messages list --params '{"userId": "me", "q": "is:unread newer_t
 # Read one message
 gws gmail users messages get --params '{"userId": "me", "id": "<MESSAGE_ID>"}'
 
-# Send / reply (reply handles threading automatically)
-gws gmail +send  --to alice@example.com --subject "Hello" --body "Hi there"
-gws gmail +reply --message <MESSAGE_ID> --body "On it — sending the deck over."
+# Send / reply (reply handles threading automatically); add --draft to save instead of sending
+gws gmail +send  --to alice@example.com --subject "Hello" --body "<p>Hi there</p>$SIG" --html
+gws gmail +reply --message-id <MESSAGE_ID> --body "<p>On it, sending the deck over.</p>$SIG" --html
 ```
+**Signature:** `gws` never adds the Gmail signature. Read it once per send-as address and append it to an HTML body, as above: `SIG="<br>$(gws gmail users settings sendAs get --params '{"userId":"me","sendAsEmail":"<from address>"}' | jq -r .signature)"`. Empty means no signature is set: tell the owner. The voice skill holds the rule.
 
 ### Calendar — create an event **with a Google Meet link**
 ```bash
