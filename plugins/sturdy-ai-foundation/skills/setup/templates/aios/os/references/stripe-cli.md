@@ -37,11 +37,12 @@ These rules override convenience. A wrong write here costs real money or real cu
 | Step | Command / action |
 |---|---|
 | **Install** (macOS, Homebrew) | `brew install stripe/stripe-cli/stripe` |
+| **Install** (Linux / cloud, npm) | `npm install -g @stripe/cli` (Stripe's own npm package); in the cloud, put the line in `os/cloud-env/setup.sh` (`os/references/cloud-readiness.md`), with a placeholder `STRIPE_API_KEY` and the real key as a network secret |
 | **Verify install** | `stripe version` |
 | **Authenticate** | `stripe login` — opens a browser, you confirm a pairing code, it stores a restricted key in the local config |
 | **Authenticate (headless)** | `stripe login --interactive` then paste a key, or pass `--api-key sk_test_…` per command |
 | **Check who you are** | `stripe config --list` (shows the active account/keys the CLI holds) |
-| **Upgrade** | `brew upgrade stripe` |
+| **Upgrade** | `brew upgrade stripe` (npm: `npm install -g @stripe/cli@latest`) |
 
 Docs: install <https://docs.stripe.com/stripe-cli/install> · keys <https://docs.stripe.com/stripe-cli/keys>
 

@@ -14,6 +14,7 @@ Connection doc for **HeyGen** — AI avatar-video generation — in the Sturdy A
 |---|---|
 | **Install** | `curl -fsSL https://static.heygen.ai/cli/install.sh | bash` |
 | **Installs to** | `~/.local/bin` (ensure it's on your `PATH`) |
+| **Install (cloud)** | the same curl line, in `os/cloud-env/setup.sh` (`os/references/cloud-readiness.md`) |
 | **Binary** | Single static binary, no runtime required |
 | **Platforms** | macOS, Linux, and Windows (via WSL) |
 | **Verify install** | `heygen --version` |

@@ -1,10 +1,29 @@
 #!/bin/bash
 # Cloud environment setup script (paste into the environment's "Setup script" box).
+# This file is the source of truth: change it here first, then paste, so the repo and the live environment never drift.
 # Plain text: NO secrets in here, and never write a secret to disk (the cache snapshots the disk).
-# Runs as root on Ubuntu before Claude starts; must exit 0 and finish inside ~5 minutes.
+# Keys live in the environment as network secrets; a CLI gets only a placeholder key and the proxy swaps in the real one.
+# Runs as root on Ubuntu before Claude starts; must exit 0 and finish inside ~5 minutes. Every step tolerates failure.
+# Every install a cloud job needs goes here, never `brew` (Mac only). Rule: os/references/cloud-readiness.md
 # Reference: os/references/cloud-environment.md
 
-# CLIs chosen at setup (npm globals). Node is on PATH by default.
+# 1. Node CLIs chosen at setup (npm globals). Node is on PATH by default.
 {{CLOUD_NPM_PACKAGES_LINE}}
+
+# 2. Node ignores the session's proxy unless NODE_USE_ENV_PROXY=1, so each Node CLI that calls the
+#    internet gets a one-line wrapper in ~/.local/bin (which comes first on PATH). Names, space-separated:
+NODE_CLIS="{{CLOUD_NODE_CLIS}}"
+NPMBIN="$(npm prefix -g 2>/dev/null)/bin"; mkdir -p /root/.local/bin
+for c in $NODE_CLIS; do
+  [ -x "$NPMBIN/$c" ] || continue
+  printf '#!/bin/sh\nNODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1 exec %s/%s "$@"\n' "$NPMBIN" "$c" > "/root/.local/bin/$c"
+  chmod +x "/root/.local/bin/$c"
+done
+
+# 3. Python tools (add as needed), e.g.:
+# pip install -q weasyprint >>/tmp/setup-pip.log 2>&1 || echo "setup: pip failed (session continues)"
+
+# 4. System packages (add as needed), e.g.:
+# (apt-get update -q && apt-get install -y -q pandoc) >>/tmp/setup-apt.log 2>&1 || echo "setup: apt failed (session continues)"
 
 exit 0

@@ -19,7 +19,7 @@ Official docs: <https://elevenlabs.io/docs/eleven-agents/operate/cli> · Repo: <
 |---|---|
 | **Package** | `@elevenlabs/cli` (npm), also `brew install elevenlabs/tap/elevenlabs` |
 | **Binary** | `elevenlabs` |
-| **Install** | `npm i -g @elevenlabs/cli@latest` (or run any command as `npx -y @elevenlabs/cli@latest …`) |
+| **Install** | `npm i -g @elevenlabs/cli@latest` (or run any command as `npx -y @elevenlabs/cli@latest …`). Mac and cloud alike; in the cloud it goes in `os/cloud-env/setup.sh` |
 | **Version check** | `elevenlabs --version` (want 1.17 or later) |
 | **Auth** | `elevenlabs auth login` (browser OAuth, or paste a key) |
 | **Check login** | `elevenlabs auth status` (every credential source it can see) |

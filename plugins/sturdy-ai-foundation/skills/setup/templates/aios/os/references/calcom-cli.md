@@ -36,6 +36,7 @@ Cal.com bookings create **real calendar events and email real attendees**. Treat
 |---|---|
 | **Install** (npm) | `npm install -g @calcom/cli` |
 | **Install** (curl) | `curl -fsSL https://cal.com/install.sh \| bash` |
+| **Install** (cloud) | the npm line in `os/cloud-env/setup.sh`, with `calcom` in its `NODE_CLIS` list: it is a Node CLI, and Node ignores the cloud proxy without the `NODE_USE_ENV_PROXY=1` wrapper |
 | **Verify install** | `calcom --help` |
 | **Discover any command** | `calcom <command> --help` — e.g. `calcom bookings --help`, `calcom slots --help` (the CLI is self-documenting) |
 | **Auth** | Provide the API key via env var (`CALCOM_API_KEY`) or the CLI's config; the CLI attaches the `Authorization: Bearer` + `cal-api-version` headers for you |
