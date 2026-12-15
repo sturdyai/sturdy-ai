@@ -84,6 +84,14 @@ One writer per thing: two routes never post, send or edit the same item. Overrid
 - **What goes where:** each rule or fact has one home (hook, brain, plugin skill, Instructions for Claude, this file, project instructions or memory, `os/references/`). Before adding an instruction anywhere, run the test in `os/references/what-goes-where.md`.
 - Keep every vault `.md` Obsidian-valid: `[[wikilinks]]`, YAML frontmatter (`created`, `type`, `tags`, `status`) on every brain page.
 
+## Scheduled tasks
+
+This repo owns its own tasks: they run here and in this repo's cloud environment only. Bolt a new job onto an existing task here when the environment and cadence match; otherwise a new task here is fine, with {{FIRST_NAME}}'s OK first and a row below. Names follow `<what it does> · <area>`. Only the Daily Brief (if set up) messages {{FIRST_NAME}}: other tasks stay quiet and log in this repo (`os/maintenance-log.md`). Full rule: `os/references/cadence-and-routines.md`.
+
+| Task | When | Prompt |
+|---|---|---|
+| Weekly AIOS check · _set by setup_ | Mon 07:00 | `os/ROUTINES.md` § 3 |
+
 ## Claude projects and chats
 
 Work runs in **this repo's Claude project** (one project per AIOS repo, paired with its cloud environment): each task is a thread titled by its goal, resolved when done. For a plain desktop chat outside a project, the HQ and Missions pattern still applies: one **HQ** chat orchestrates the day; each task becomes a **Mission** chat started from it. Titles: `🏢 HQ · <summary>` and `🎯 Mission · <task> · <company>`. Rename at the end, when you know what was done. Every HQ and its Missions are filed in their company's sidebar section; system work goes in `AIOS`, private life in `Personal`.

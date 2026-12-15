@@ -41,7 +41,7 @@ Scheduled tasks are Claude agents that run on a timetable. Three ship with every
 
 ## 3. Weekly AIOS check — maintenance, keeps the system on the current standard
 
-**Schedule:** weekly, Monday 07:00. Exactly one per AIOS repo, named `Weekly AIOS check · <repo>`, in that repo's cloud environment. If it already exists, don't make another.
+**Schedule:** weekly, Monday 07:00. Exactly one per AIOS repo, named `Weekly AIOS check · <area>` (the company's name, or `Personal`), in that repo's cloud environment. If it already exists (an older setup named it `· <repo>`: rename it), don't make another. Who owns a task and how it is named: `os/references/cadence-and-routines.md`.
 
 **What it does:** plugin updates already happen by themselves, so this is maintenance: it confirms auto-update is still on, runs the setup checks and `/sturdy-ai-foundation:audit` against the plugin's current standard, fixes structural drift itself (settings, missing standard files, plugin-owned reference docs) and logs every change in `os/maintenance-log.md`. It never edits your brains or `CLAUDE.md`: changes there are listed as suggestions for you. Sturdy Ai never needs access to your repos for this.
 
