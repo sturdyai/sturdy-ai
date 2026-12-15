@@ -85,6 +85,8 @@ Then the **setup questions** (these are logistics, not intake):
 
 - **G. Who else works in each company?** Each co-founder or colleague gets **their own setup on their own Claude account** (their own paid plan, personal AIOS and projects), never a shared login. The first person to run setup creates the company org and `<company>-aios`; each colleague is added to the org as a member with their own GitHub login (`gh api -X PUT orgs/<org>/memberships/<login> -f role=member`, run by an org owner, with their yes). When a colleague later runs setup, the company repo already exists: they follow its `CLAUDE.md` § New here and setup runs in **Join mode** for them. On a Team or Enterprise plan, offer the Owner setup in `os/references/team-rollout.md` (managed settings push the plugins to everyone; one shared cloud environment) once the company repo exists (Step 8).
 
+- **H. Design system per area.** Every repo is paired with exactly one design system, which every artifact made there follows. Ask per area: "Do you already have a brand: a design system, a brand guide or logo files, or a website whose look we should copy?" Note the source for Step 8b: an existing Design System artifact, a brand folder, a website URL, or none (then Step 8b builds a plain starter they approve). Personal areas usually take a general, neutral system. A dormant venture kept as a brain in the personal repo, with its own site, gets its own system, named in that brain's `CLAUDE.md`.
+
 Compute `slug` = their first name, lower-case kebab.
 
 ## Step 2: write the answers files
@@ -113,6 +115,7 @@ Write **one `answers-<repo>.json` per repo** (outside every repo: use the sessio
 | `CLOUD_NODE_CLIS` | the command names of those Node CLIs that call the internet, space-separated (e.g. `calcom clay apify`), or empty. Each gets a `NODE_USE_ENV_PROXY=1` wrapper, because Node ignores the cloud proxy otherwise |
 | `AIOS_PATH` | per repo: absolute path of that repo's folder |
 | `PLIST_LABEL` | per repo: `uk.sturdyai.aios-raw-watch.<repo>` |
+| `DESIGN_SYSTEM` | per repo, the paired design system's name from H, `Design System · <AREA_NAME>` unless they already have one with another name. Step 8b adds its artifact link to the line once it exists |
 | `PARTNER_EMAIL` | the partner's email for admin invites (question F). Default `team@sturdyai.uk` (Sturdy Ai). |
 
 Validate each before writing anything real: `python3 "${CLAUDE_PLUGIN_ROOT}/skills/setup/scripts/scaffold.py" aios answers-<repo>.json <repo> --check` must report no UNRESOLVED placeholders.
@@ -245,14 +248,18 @@ The owner does the clicks (their account; creating a project may ask them to ver
 
 Read them the one limit that matters: in cloud project threads repo hooks may not run, so cloud connectors stay read or draft scoped, and a "send an email" request must be refused before go-live (test it once).
 
-## Step 8b (optional): publish their design system
+## Step 8b: pair each repo with its design system
 
-Only if a brain has a `design-system/` folder (e.g. `brains/<name>/design-system/` holding tokens, fonts, logos, colours and a README). If none, skip silently. Never invent a design system from taste: build only from what is in that folder.
+Every repo names exactly one design system in its `CLAUDE.md` (`**Design system: <name> (<link>), applies to every artifact.**`), so every artifact follows it in every session, cloud and scheduled tasks included, without the owner asking. Do this for each repo; never skip it.
 
-1. Ask: "You have a design system in `<brain>/design-system/`. Publish it as your own artifact, a page you and your tools can open?" Wait for a yes (publishing is outward-facing; artifacts start private).
-2. Read the folder's README first, then the tokens and assets. Load the `artifact-design` skill, then build one HTML page titled `Design System · <Company>` that shows the colours, type, spacing, logo rules and a few components, using their real values. Keep assets inline or published as supporting files.
-3. Publish with the Artifact tool from the owner's own session. Record the artifact URL in the brain's `wiki/` (a `design-system` page), in the brain's `index.md`, and in a one-line pointer in that repo's `CLAUDE.md`, so later artifacts start from it.
-4. Say it is private to them until they choose to share it.
+1. **Find the source** (from question H), first match wins:
+   - an existing Design System artifact on their account (`list_artifacts` with type `Design System`): use it as it is;
+   - a brand folder in a brain (`design-system/`, a brand guide, logo files): build from it;
+   - the area's website: build from the live site, with colours, fonts and logo lifted exactly from its CSS and images (Apify if the page won't load);
+   - nothing: a plain starter built from the Design System type's defaults, with one accent colour and one typeface the owner picks. Never invent a brand from taste beyond that.
+2. **Build it** as an artifact from the **Design System** type (`create_from_type`), titled `Design System · <AREA_NAME>`, following the type's own instructions (README as the brand book, `tokens.json`, a few component previews, the logo as an asset). Keep the source in `brains/<brain>/outputs/design-system/` so it can be rebuilt. Artifacts start private; say so.
+3. **Record it** in three places (for a brain-level system, the brain's own `CLAUDE.md` takes the line instead of the repo's): the `Design system:` line in that repo's `CLAUDE.md` (name plus link), a `design-system` page in the brain's `wiki/`, and the brain's `index.md`.
+4. **Check** by making one small artifact in that repo's project (a one-slide title card will do) and confirm it picked the system up without being told.
 
 ## Step 8c: chats outside projects (Claude desktop app, optional)
 

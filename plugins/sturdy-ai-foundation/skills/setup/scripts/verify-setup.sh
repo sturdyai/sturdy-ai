@@ -30,6 +30,10 @@ left=$(grep -rlE '\{\{[A-Z][A-Z0-9_]*\}\}' --include='*.md' --include='*.json' -
        CLAUDE.md BRAINS.md index.md Home.md README.md .claude os brains/*/README.md brains/*/CLAUDE.md brains/*/index.md 2>/dev/null | head -5)
 [ -z "$left" ] && ok "no unresolved {{PLACEHOLDERS}}" || bad "unresolved placeholders in: $left"
 
+# ── CLAUDE.md names its paired design system (setup Step 8b) ──
+check "CLAUDE.md names its design system" "grep -q '^\*\*Design system: .*applies to every artifact' CLAUDE.md"
+grep -q '^\*\*Design system: .*claude\.ai/' CLAUDE.md 2>/dev/null || echo "NOTE  design system line has no artifact link yet (setup Step 8b)"
+
 # ── connections.md carries the routing rule and the partner-access section ──
 check "connections.md has the routing rule" "grep -q 'Use the first route' os/connections.md"
 check "connections.md has a Partner access section" "grep -q '^## Partner access' os/connections.md"
