@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Fresh-install wizard for a new Sturdy Ai AIOS. Use on "run setup", "set me up", "onboard me", "let's get started", or right after installing the sturdy-ai-foundation plugin in an empty folder. Interviews the owner, creates one private AIOS repo per area (personal, each company) in their own GitHub accounts, writes CLAUDE.md and deny rules, connects tools and partner admin access, and pairs each repo with a Claude project and cloud environment. Fresh installs only; for wiring tools later use connect.
+description: Fresh-install wizard for a new Sturdy Ai AIOS, and the personal side for a new team member who has cloned their company's AIOS. Use on "run setup", "set me up", "onboard me", "let's get started", "I've joined the team", or right after installing the sturdy-ai-foundation plugin in an empty folder. Interviews the owner, creates one private AIOS repo per area (personal, each company) in their own GitHub accounts, writes CLAUDE.md and deny rules, connects tools and partner admin access, and pairs each repo with a Claude project and cloud environment. Fresh installs only; for wiring tools later use connect.
 ---
 
 # Setup: build a fresh AIOS (done with the owner, beside them)
@@ -19,7 +19,8 @@ Outcome: a working AIOS in this folder, every repo created **in the owner's own 
 
 ## Rules (non-negotiable)
 
-- **Fresh only.** If `BRAINS.md` or a `brains/` folder already exists here or in any repo folder under here, stop: "This folder already has an AIOS. Setup is for fresh installs."
+- **Fresh only, or join.** If `BRAINS.md` or a `brains/` folder already exists here or in any repo folder under here, look first: a company repo the owner was **given** (cloned, in an org they are a member of, no personal AIOS of theirs here) means **Join mode** (below). Anything else: stop: "This folder already has an AIOS. Setup is for fresh installs."
+- **The repo stands alone.** Every rule a person needs to work in an area goes in that repo (`CLAUDE.md`, `os/`), so a new hire with only the repo and its plugins can work. Account instructions and Claude Desktop settings hold only one person's own preferences, never an area's rule. Each person keeps their own seat, connectors, logins, Claude project and personal AIOS (`templates/aios/os/references/team-rollout.md`).
 - **Confirm before creating any repo or system service.** Show the plan table (Step 3), wait for a clear yes. Repos are outward-facing.
 - **Owner's accounts only.** Use `gh` as it is logged in. Never ask for a password or token; never touch Sturdy Ai's or anyone else's account. Never invite Sturdy Ai to anything. Never make a repo public except the website, and only if the owner says so.
 - **Separate accounts, always** (`os/references/accounts-and-sign-in.md`). One account per business and one for personal life on every platform (Google Workspace, Cloudflare, ElevenLabs, Stripe and the rest), and one per person: co-founders and colleagues each have their own paid Claude account, their own personal AIOS and their own logins, never a shared one. If an existing tool is shared or on the wrong account, say so in one line and offer to move it later; never block setup on it.
@@ -27,6 +28,18 @@ Outcome: a working AIOS in this folder, every repo created **in the owner's own 
 - **Never `git add -A`, pull, rebase, stash or force-push.** Initial commits in a brand-new repo list their paths: `git add -- .`  is acceptable only there, because the repo holds nothing else.
 - The owner types their own Mac password and `gh auth login`; you run everything else. If a step needs a terminal prompt, print `NEEDS-TERMINAL <command>` and wait.
 - Short, plain English. One question at a time. If the owner is dyslexic or tired of reading, keep replies to a few bullets.
+
+## Join mode: a new team member
+
+For someone joining a company that already has its AIOS. They cloned the company repo and installed its plugins (or their Team or Enterprise organisation pushed them); setup now builds only their personal side. Say it plainly: "You're joining <Company>'s AIOS. I'll set up your personal side and your own project for <Company>. I won't change the company repo."
+
+1. **Check the company repo:** its `CLAUDE.md` has § New here (older repos: carry on, and tell them to ask the owner to add it); `gh api repos/<org>/<repo> --jq .permissions.push` shows they are a member. Read its `CLAUDE.md`, `os/connections.md` and `.claude/settings.json` (`enabledPlugins`).
+2. **Step 0** as usual, except the folder holds the company repo (`~/AIOS/<company>-aios`): that is fine. The accounts question is about **them**: their own work Google account on the company domain, their own Claude seat on it, their own Chrome profile, their own GitHub login.
+3. **Step 1, personal only:** Q1 to Q7 about them; setup questions A (personal, any employer or work brain; the company area already exists), B for the personal repo only, D and E. Skip C, F and G.
+4. **Steps 2 to 5 for the personal repo only.** Its `FLEET_ROWS` and `BRAINS_MANIFEST_ROWS` add one row for the company repo they joined. Never commit to the company repo in Join mode: a gap there (no § New here, a missing tool row) is a suggestion for the owner, in one line.
+5. **Step 6, their own logins:** for each tool in the company's `os/connections.md` that their job needs, they sign in with **their own** named login (the owner invites them first; least access). Connectors go on their own account. Keys they create go in their own local key file, named as that register says. Skip Step 6b.
+6. **Step 8:** a personal project and environment as usual. For the company: their **own** Claude project named after the company, attached to the company repo; environment: the organisation's shared one if it exists (it shows under **Organization** in the environment picker), else their own made from the company repo's `os/cloud-env/setup.sh`; paste the company repo's `os/context/claude-project-instructions.md`. Weekly AIOS check: only for their personal repo; the company's tasks already run, so never make a second.
+7. **Step 9** on the personal repo; then run `verify-setup.sh` read-only in the company repo and report only. Close with: "Open your <Company> project and ask: read CLAUDE.md, index.md and os/handoff.md, then tell me what's in flight."
 
 ## Step 0: preflight
 
@@ -70,7 +83,7 @@ Then the **setup questions** (these are logistics, not intake):
 
 - **F. Partner admin access.** "Do you want Sturdy Ai to help you run your business tools? If yes, you invite `team@sturdyai.uk` as an admin on each one (Step 6b); your passwords never change hands." Default yes with `team@sturdyai.uk`; they may give another email or say no (then skip Step 6b and set `PARTNER_EMAIL` to `none`).
 
-- **G. Who else works in each company?** Each co-founder or colleague gets **their own setup on their own Claude account** (their own paid plan, personal AIOS and projects), never a shared login. The first person to run setup creates the company org and `<company>-aios`; each colleague is added to the org as a member with their own GitHub login (`gh api -X PUT orgs/<org>/memberships/<login> -f role=member`, run by an org owner, with their yes). When a colleague later runs setup, the company repo already exists: clone it beside their personal repo (Step 5) instead of building it.
+- **G. Who else works in each company?** Each co-founder or colleague gets **their own setup on their own Claude account** (their own paid plan, personal AIOS and projects), never a shared login. The first person to run setup creates the company org and `<company>-aios`; each colleague is added to the org as a member with their own GitHub login (`gh api -X PUT orgs/<org>/memberships/<login> -f role=member`, run by an org owner, with their yes). When a colleague later runs setup, the company repo already exists: they follow its `CLAUDE.md` § New here and setup runs in **Join mode** for them. On a Team or Enterprise plan, offer the Owner setup in `os/references/team-rollout.md` (managed settings push the plugins to everyone; one shared cloud environment) once the company repo exists (Step 8).
 
 Compute `slug` = their first name, lower-case kebab.
 
@@ -83,14 +96,15 @@ Write **one `answers-<repo>.json` per repo** (outside every repo: use the sessio
 | `FULL_NAME`, `FIRST_NAME`, `GH_USER` | from Q1 and the checks |
 | `AIOS_REPO`, `REPO_SLUG` | per repo: the repo name, and `<owner>/<repo>` |
 | `AIOS_TITLE` | per repo, e.g. `Jane Smith's personal AIOS` or `Smith Studio's AIOS` |
+| `AREA_NAME` | per repo, the area's plain name, used for its Claude project, cloud environment and task names: `Personal`, or the company's name (e.g. `Smith Studio`) |
 | `REPO_SCOPE` | per repo, one line, e.g. `Jane's private life` or `Smith Studio: clients, delivery and money` |
 | `KEY_PREFIX` | per repo, three letters, no underscore (from B) |
-| `FLEET_ROWS` | the same in every repo: one row per AIOS repo, `\| \`<owner>/<repo>\` \| <brains it holds> \| <project> · <environment> \|` |
-| `ABOUT_ME` | 2 to 4 sentences from Q1 and Q7 |
+| `FLEET_ROWS` | personal repo: one row per AIOS repo, `\| \`<owner>/<repo>\` \| <brains it holds> \| <project> · <environment> \|`. Company repo: only the company's own repos, never the personal repo (a new hire reads it and can't open it) |
+| `ABOUT_ME` | per repo, 2 to 4 sentences. Personal repo: who they are (Q1, Q7). Company repo: what the business does and sells, to whom, who owns it and who works there, written so a new hire understands it |
 | `PRIORITIES` | numbered list from Q3 |
-| `REPLY_STYLE` | one or two bullets from D, e.g. `- Short replies by default: bullets, plain English. Full detail only when asked or for a finished document.` |
+| `REPLY_STYLE` | one or two bullets from D. In a company repo this is the house default for everyone; the owner's own needs (an accessibility format, say) go in their account instructions (Step 4.4) too. E.g. `- Short replies by default: bullets, plain English. Full detail only when asked or for a finished document.` |
 | `BRAINS_TABLE` | per repo, only the brains in that repo: `\| Name \| \`brains/<name>/\` \| <owner>/<repo> \| scope \|` |
-| `BRAINS_MANIFEST_ROWS` | per repo, **every** brain in every repo; folder relative to that repo: `\| Name \| \`brains/<name>/\` or \`../<repo>/brains/<name>/\` \| <owner>/<repo> \| private \| scope \|` |
+| `BRAINS_MANIFEST_ROWS` | personal repo: **every** brain in every repo. Company repo: only the company's brains (its own and any sibling company repo), never the personal brain. Folder relative to that repo: `\| Name \| \`brains/<name>/\` or \`../<repo>/brains/<name>/\` \| <owner>/<repo> \| private \| scope \|` |
 | `INDEX_BRAIN_LINKS` | per repo: `- [[brains/<name>/index\|<name>]]: scope` per brain in that repo |
 | `OWN_SKILLS_SECTION` | empty string (a place for the owner's own skills later) |
 | `INTAKE_ANSWERS` | Q1, Q3 to Q7 and A to E as `## Qn` sections. **Skip Q2**: voice samples go only in `os/references/voice.md` |
@@ -116,7 +130,7 @@ Print one table and ask "OK to create these?":
 | Partner admin invites (if yes) | your business tools, invited by you in each one | in your tools |
 | In-tray watcher | a macOS LaunchAgent, notification only | local |
 
-Say: "These are all in your accounts. Sturdy Ai gets no access. Colleagues each run their own setup on their own Claude account." Stop until they say yes.
+Say: "These are all in your accounts. Sturdy Ai gets no access. Colleagues each run their own setup on their own Claude account: they clone the company repo, install its plugins and say run setup." Stop until they say yes.
 
 ## Step 4: build each repo (personal first, then each company)
 
@@ -136,8 +150,8 @@ For each repo, from the parent folder, with `R=<repo-folder>`:
    - Both repos: `os/context/about-me.md` (Q1, Q7) and `os/references/voice.md` from `${CLAUDE_PLUGIN_ROOT}/skills/voice/references/profile-template.md` (owner, identity and today's date filled in; any Q2 sample under `Examples`, verbatim). Step 8e fills in the rest. Company repo also: `os/context/about-business.md` (Q1, Q4) and `os/context/priorities.md` (Q3, the business ones). Personal repo: `os/context/priorities.md` (Q3, the personal ones).
    - `os/connections.md` (already has the routing rule at the top): **one account, one register.** Each repo's file lists only the tools on *that* area's accounts: business tools in the company repo, personal ones in the personal repo. A repo that borrows another's account writes "uses `<repo>`'s account" instead of a second row. Fill the 7 job rows with the tool name in Route 1 for now (Q4 → Revenue/financials; Q5 → Customer interactions, Calendar, Communication; Q6 → Meeting intelligence, Knowledge/files; Q7 → Project/task tracking). Say "not decided" where they have no tool. Step 6 fills every route and the status.
    - `os/aios-intake.md` is written by the scaffold from `INTAKE_ANSWERS`; check it reads well.
-4. Personal repo only: draft **`os/context/claude-account-instructions.md`**: a block of at most about 1,500 characters for claude.ai → Settings → Profile ("What personal preferences should Claude consider?"). It carries: who they are in two sentences, reply style, voice rules, "never send, post, pay or delete without my yes", "my knowledge lives in my AIOS repos; read the repo's CLAUDE.md and index.md first". The file holds paste-ready text only, no heading line. Tell the owner **they** paste it (account settings are theirs to change); do not try to automate it.
-4b. Every repo: draft **`os/context/claude-project-instructions.md`**, the paste-ready instructions for this repo's Claude project (Step 8.3), at most about 3,000 characters, no heading line. It carries: what the project is for (working IN this area) and what belongs in another area's project; the repo and its brains, and the routing rule (each fact in one brain); reply style and voice; "never send, post, pay or delete without my yes"; shipping ("verified means pushed to main; land only the files you touched"); and how to work here (one thread per task, titled by its goal). End it with this section, word for word, with their first name in place of `<owner>`:
+4. Personal repo only: draft **`os/context/claude-account-instructions.md`**: a block of at most about 1,500 characters for claude.ai → Settings → Profile ("What personal preferences should Claude consider?"). It carries: who they are in two sentences, reply style, voice rules, "never send, post, pay or delete without my yes", "my knowledge lives in my AIOS repos; read the repo's CLAUDE.md and index.md first". The file holds paste-ready text only, no heading line. Tell the owner **they** paste it (account settings are theirs to change); do not try to automate it. It is **personal only**: nothing a colleague would also need goes here, because a new hire never sees it. A rule for an area goes in that repo's `CLAUDE.md`.
+4b. Every repo: draft **`os/context/claude-project-instructions.md`**, the paste-ready instructions for this repo's Claude project (Step 8.3), at most about 3,000 characters, no heading line. It carries: what the project is for (working IN this area) and what belongs in another area's project; the repo and its brains, and the routing rule (each fact in one brain); reply style and voice; "never send, post, pay or delete without my yes"; shipping ("verified means pushed to main; land only the files you touched"); and how to work here (one thread per task, titled by its goal). Everyone who works in this area pastes the same file into their own project, so nothing personal to one person goes in it. End it with this section, word for word, with their first name in place of `<owner>`:
 
    ```
    ## Closing threads
@@ -213,7 +227,7 @@ The owner does the clicks (their account; creating a project may ask them to ver
 
 
 1. **Plugin in the cloud:** claude.ai/customize/plugins → Add marketplace → the plain `sturdyai/sturdy-ai` (the box rejects `#stable`; `stable` is the default branch, so this gives `sturdyai-stable`) then press **Install** on every plugin from Step 4.1b's lists, one by one, by name (Foundation, Business, Personal, Work, the sector plugin: whichever their repos use). In the Add marketplace dialog, leave **Sync automatically** on, so cloud sessions get each release too. A cloud session does not add a marketplace that is only listed in the repo's settings, so without this the shared skills are missing in the cloud. The claude.ai install covers the Claude app's chat (Cowork merged into it in September 2026), cloud sessions and the desktop app's Code tab: the desktop app hands every account plugin to each new Code tab session and uses it in place of a Mac copy (checked on a Mac 11 Dec 2026). The Step 4.1b project-scope install is for Claude Code in a terminal. A Mac install never goes up to claude.ai.
-2. **One cloud environment per repo**, named after the area (`Personal`, the company name): paste that repo's `os/cloud-env/setup.sh` as the Setup script; secrets only under that repo's prefix, as variables or network secrets, never in the script.
+2. **One cloud environment per repo**, named `AREA_NAME` (`Personal`, the company name). On a Team or Enterprise plan the company's can be an organisation-shared environment an Owner makes instead (`os/references/team-rollout.md`), so colleagues don't each rebuild it: paste that repo's `os/cloud-env/setup.sh` as the Setup script; secrets only under that repo's prefix, as variables or network secrets, never in the script.
 3. **One Claude project per repo: this is where they work from now on.** Walk it one repo at a time, waiting for "done" after each line:
    - claude.ai → Code → **New project**, named after the area (`Personal`, the company name). Pin it.
    - **Environment tab:** attach this repo, select this repo's environment, and under **Your computer** add this repo's folder on the Mac (`<this folder>/<repo>`). The personal project may also attach the company repos for cross-area work (a morning brief).
@@ -222,7 +236,8 @@ The owner does the clicks (their account; creating a project may ask them to ver
    - **Notifications:** needs-input and the project chat on, thread replies off.
    - Then tell them how it works, in three bullets: ask in the project chat and Claude starts a thread for each task, titled by its goal; check the thread for results and decisions; finished threads get resolved. Plain chats outside a project are for one-off questions only (Step 8c).
 4. Fill the project and environment names into the `FLEET_ROWS` table if they differ from the plan, in every repo, and push.
-5. **Weekly AIOS check, one cloud scheduled task per repo.** First look in the desktop app's **Scheduled** list: if a task named `Weekly AIOS check · <area>` (or the older `· <repo>`) already exists, leave it and skip this step (never make a second). Otherwise create it (Scheduled → New task → **Cloud**, or `/schedule`), named `Weekly AIOS check · <area>` (the company's plain name, or `Personal`; naming rule in `os/references/cadence-and-routines.md`), and add its row to the `## Scheduled tasks` register in that repo's `CLAUDE.md`: every Monday 07:00 their time, that repo attached, that repo's environment, the prompt from the repo's `os/ROUTINES.md` § "Weekly AIOS check". Ask them to press **Run now** once and check it writes a line to `os/maintenance-log.md`. This is how the AIOS stays on the current Sturdy Ai standard without Sturdy Ai ever having access.
+5. **Weekly AIOS check, one cloud scheduled task per repo.** First look in the desktop app's **Scheduled** list: if a task named `Weekly AIOS check · <area>` (or the older `· <repo>`) already exists, leave it and skip this step (never make a second). Otherwise create it (Scheduled → New task → **Cloud**, or `/schedule`), named `Weekly AIOS check · <area>` (the company's plain name, or `Personal`; naming rule in `os/references/cadence-and-routines.md`), and check its row in the `## Scheduled tasks` register in that repo's `CLAUDE.md` (the scaffold wrote it): every Monday 07:00 their time, that repo attached, that repo's environment, the prompt from the repo's `os/ROUTINES.md` § "Weekly AIOS check". Ask them to press **Run now** once and check it writes a line to `os/maintenance-log.md`. This is how the AIOS stays on the current Sturdy Ai standard without Sturdy Ai ever having access.
+5b. **Team or Enterprise plan with colleagues (company repo only, optional).** Ask once: "Will others work in <Company> on your Claude organisation?" On a yes and if they are an Owner, walk `os/references/team-rollout.md` § Owner setup one step at a time (managed settings for the plugins, one shared environment, then the default environment). Their clicks. On Pro or Max, skip: each colleague follows § New here in the company repo's `CLAUDE.md`.
 6. **Offer the Daily Brief (optional, never pushed).** Ask once: "Want a Daily Brief each weekday morning, made from your own email, calendar and news, with an optional spoken version?" On a yes, walk them through `os/ROUTINES.md` § 1 one step at a time, waiting for "done" after each (connectors on claude.ai are their clicks). On a no or "later", say they can ask "set up my daily brief" any time, and move on.
 
 Read them the one limit that matters: in cloud project threads repo hooks may not run, so cloud connectors stay read or draft scoped, and a "send an email" request must be refused before go-live (test it once).
@@ -238,7 +253,7 @@ Only if a brain has a `design-system/` folder (e.g. `brains/<name>/design-system
 
 ## Step 8c: chats outside projects (Claude desktop app, optional)
 
-Project threads are the default place for work (Step 8). Only if the owner also works in plain desktop chats: offer the HQ and Missions pattern (`/sturdy-ai-foundation:hq-and-missions`) with one sidebar section per repo's area, and write the section names into the personal repo's `CLAUDE.md` under "Claude projects and chats". Skip in terminal Claude Code.
+Project threads are the default place for work (Step 8). Only if the owner also works in plain desktop chats: offer the HQ and Missions pattern (`/sturdy-ai-foundation:hq-and-missions`) with one sidebar section per repo's area, and add one line `Sidebar sections: <names>` to the personal repo's `CLAUDE.md` under "Claude projects and chats" (personal repo only: desktop habits never go in a company repo). Skip in terminal Claude Code.
 
 ## Step 8d: vertical add-on
 
