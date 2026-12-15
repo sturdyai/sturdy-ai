@@ -77,5 +77,16 @@ missing=$(echo "$folders" | grep -v '^\.\./' | while read -r p; do [ -z "$p" ] |
 sib=$(echo "$folders" | grep '^\.\./' | while read -r p; do [ -d "$p" ] || echo "$p"; done)
 [ -z "$sib" ] || echo "NOTE  sibling repo not cloned beside this one (fine in a single-repo cloud session): $sib"
 
+# ── Cloud readiness (os/references/cloud-readiness.md): a NOTE, never a FAIL ──
+# Scripts, hooks and skills that name a machine path break in cloud sessions. Files marked "Mac only:" are skipped.
+MACPATH='/Users/[A-Za-z0-9._-]+/|/opt/homebrew/|/Applications/'
+mp=$(grep -rlE "$MACPATH" --include='*.sh' --include='*.py' --include='*.md' --include='*.json' \
+     os/bin os/cloud-env .claude brains/*/.claude 2>/dev/null | grep -v 'settings.local.json' \
+     | while read -r f; do
+         grep -q 'Mac only:' "$f" && continue
+         grep -v '/Users/you/' "$f" | grep -qE "$MACPATH" && echo "$f"
+       done | head -5)
+[ -z "$mp" ] && ok "cloud-ready: no machine paths in scripts, hooks or skills" || echo "NOTE  machine paths (fix or mark 'Mac only: <reason>', see os/references/cloud-readiness.md): $(echo $mp)"
+
 echo "----"
 [ "$fails" -eq 0 ] && { echo "ALL CHECKS PASSED"; exit 0; } || { echo "$fails CHECK(S) FAILED"; exit 1; }
