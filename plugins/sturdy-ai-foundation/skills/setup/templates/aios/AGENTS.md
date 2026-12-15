@@ -9,4 +9,4 @@ Any engine (Claude, Codex, Gemini, ChatGPT…) starts here:
 Rules that never break:
 - Knowledge lives in the brains, never in the operating layer. Each fact goes in exactly one brain.
 - Never commit secrets (the dotenv file, `*.key`, `*.pem`, tokens).
-- Nothing is sent, posted, paid or deleted without the owner's yes.
+- Nothing is sent, posted, paid or deleted without a yes from the person you are working with (money and anything in the owner's name: the owner's yes).

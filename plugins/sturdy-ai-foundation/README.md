@@ -2,7 +2,7 @@
 
 > **In plain words:** The base every Sturdy Ai pack sits on. It sets up your AIOS, a Claude Code workspace of "brains" (organised notes) and skills, and keeps it in sync and tidy. Guard hooks stop secrets being read by accident, and reviewer agents check a draft before you see it. Install it first, then say "run setup".
 
-**Tier:** Foundation · **ID:** `sturdy-ai-foundation` · **Version:** 0.3.4
+**Tier:** Foundation · **ID:** `sturdy-ai-foundation` · **Version:** 0.3.52
 
 ## What it contains
 
@@ -12,11 +12,18 @@ Skills, guard hooks and reviewer agents for a Sturdy Ai AIOS. Say **"run setup"*
 
 | Part | What it is |
 |---|---|
-| `skills/setup` | Fresh-install wizard: interview, one private AIOS repo per area (personal, each company) with its brains inside, CLAUDE.md and settings, tools, in-tray watcher, one Claude project and cloud environment per repo |
+| `skills/setup` | Fresh-install wizard: interview, one private AIOS repo per area (personal, each company) with its brains inside, CLAUDE.md and settings, tools, in-tray watcher, one Claude project and cloud environment per repo. **Join mode** for a new team member: builds only their personal side beside the company repo they cloned |
 | `skills/` | `sync` `save` `ingest` `push` `session-handoff` `connect` `update` `audit` `level-up` `insights` `lint` `brain-compact` `model-picker` `browser-pick` `hq-and-missions` `panel-review` `voice` `laptop-tidy` `weekly-tidy` and the Obsidian trio |
 | `hooks/` | SessionStart catch-up of the AIOS and every brain (`safe-ff.py`) and handoff load; PreToolUse guard that blocks reading secrets files through Bash |
 | `agents/` | `reviewer-beginner`, `reviewer-skeptic`, `reviewer-audience`, `evidence-checker` |
 | `scripts/` | The hook scripts, `push-paths.sh`, `safe-ff.py` |
+
+## Rolling out to a team
+
+Each company repo's `CLAUDE.md` stands alone: it is the whole briefing for a new hire (the business, brains, tools, environment and keys, scheduled tasks, rules, how to ship) and ends with a short **New here** path. A new team member clones the company repo, installs its plugins and says "run setup"; setup builds only their personal side. Everyone keeps their own Claude seat, connectors, logins and project; account instructions stay personal.
+
+- **Pro or Max:** each person adds the marketplace on their own account and makes their own cloud environment from the repo's setup script.
+- **Team or Enterprise:** an Owner can push the plugins to everyone's Claude Code with server-managed settings and make one organisation-shared cloud environment. Steps and the managed-settings JSON: `skills/setup/templates/aios/os/references/team-rollout.md` (copied into every AIOS as `os/references/team-rollout.md`).
 
 ## Add-ons per vertical
 
