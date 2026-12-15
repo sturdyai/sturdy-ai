@@ -12,7 +12,7 @@ An owner has one AIOS repo per area (personal, each company), side by side in on
 1. **Catch up each repo safely.** For this repo's root, every sibling AIOS repo listed in `BRAINS.md` that is on disk (`../<repo>/`), and every `brains/<name>/` that has its own `.git`:
    `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/safe-ff.py" <repo>`
    Verdicts: `UP-TO-DATE`, `FAST-FORWARDED`, `BLOCKED` (names one file that has local changes main also changed: ask the owner), `ERROR`. Never `git pull`, rebase, stash or reset.
-2. **New laptop or missing repo?** Read `BRAINS.md`. For each row whose folder is missing: a sibling (`../<repo>/brains/<name>/`) → `gh repo clone <owner>/<repo> ../<repo>`; an older own-repo brain (`brains/<name>/` with its own Repo) → `gh repo clone <repo> brains/<name>`. A brain folder of this repo that is missing is a problem to report, not to clone. For each repo under `os/workspace/` listed in `CLAUDE.md`, the same. Never clone into a non-empty folder.
+2. **New laptop or missing repo?** Read `BRAINS.md`. For each row whose folder is missing: a sibling (`../<repo>/brains/<name>/`) → `gh repo clone <owner>/<repo> ../<repo>`; an older own-repo brain (`brains/<name>/` with its own Repo) → `gh repo clone <repo> brains/<name>`. A brain folder of this repo that is missing is a problem to report, not to clone. For each repo under `os/workspace/` listed in `CLAUDE.md`, the same. Never clone into a non-empty folder. A repo you can't reach (no access, as for a colleague's personal repo) is skipped with one `NOTE` line, never treated as a failure.
 3. **Read `os/handoff.md`** (the hook usually loaded it already), then the `index.md` of the brain the task touches.
 
 ## Ending a session

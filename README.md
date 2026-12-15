@@ -49,6 +49,24 @@ claude plugin install sturdy-ai-artist@sturdyai-stable --scope project
 
 On claude.ai: Customize › Plugins › Add › Add marketplace › `sturdyai/sturdy-ai` (the default branch is `stable`, so this is the stable channel too). That account install also reaches the Claude desktop app's Code tab, so the commands above are only needed for Claude Code in a terminal.
 
+### A whole team
+
+Each person installs on their own account; nobody shares a login. A new team member clones the company's AIOS repo, installs the plugins its `.claude/settings.json` lists and says **"run setup"**: Foundation sets up only their personal side. On a Team or Enterprise plan an Owner can push the plugins to everyone's Claude Code with one managed-settings entry instead:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "sturdyai-stable": {
+      "source": { "source": "github", "repo": "sturdyai/sturdy-ai", "ref": "stable" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": { "sturdy-ai-foundation@sturdyai-stable": true, "sturdy-ai-business@sturdyai-stable": true }
+}
+```
+
+Paste it at claude.ai › Organization settings › Claude Code › Managed settings. Full guide, including a shared cloud environment: [team rollout](plugins/sturdy-ai-foundation/skills/setup/templates/aios/os/references/team-rollout.md).
+
 ### Two channels: stable and latest
 
 The same marketplace, two branches, exactly as in [Anthropic's release-channel guide](https://code.claude.com/docs/en/plugins/host-marketplace#run-release-channels):
