@@ -25,6 +25,7 @@ GitHub needs **no key to paste** — it's a quick browser login.
 | | |
 |---|---|
 | **Install (macOS)** | `brew install gh` |
+| **Install (Linux / cloud)** | Cloud sessions already have `gh`. Other Ubuntu or Debian: `sudo apt install gh` after adding GitHub's apt repository (<https://github.com/cli/cli/blob/trunk/docs/install_linux.md>) |
 | **Verify** | `gh --version` |
 | **Auth (interactive)** | `gh auth login` — web browser flow by default; token is stored securely in the system keyring |
 | **Auth (paste a token)** | `gh auth login --with-token < mytoken.txt` |
@@ -190,7 +191,7 @@ gh api graphql -F owner='{owner}' -F name='{repo}' -f query='
 - **See the real HTTP traffic:** `GH_DEBUG=api gh <command>` prints requests, responses, and headers — the fastest way to learn why a call failed.
 - **Rate-limit headroom:** `gh api rate_limit --jq '.rate'`.
 - **Which identity / scopes am I?** `gh auth status` (add `-t` to show the token).
-- **A flag "doesn't exist":** you're likely on an old binary — `brew upgrade gh` and re-check `gh <command> --help`. The manual is the authority.
+- **A flag "doesn't exist":** you're likely on an old binary — `brew upgrade gh` (Linux: `sudo apt install --only-upgrade gh`) and re-check `gh <command> --help`. The manual is the authority.
 - **Enterprise host:** if commands hit the wrong server, set `GH_HOST` or pass `--hostname` / `-R host/owner/repo`.
 
 <!-- Append fixes here as you hit and solve real errors. This doc should get smarter every time the AIOS stumbles. -->

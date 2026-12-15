@@ -24,13 +24,13 @@ Twilio needs **two** things: your **Account SID** and your **Auth Token**.
 | | |
 |---|---|
 | **Install (macOS)** | `brew tap twilio/brew && brew install twilio` (Homebrew is the suggested method on macOS, incl. Apple Silicon) |
-| **Install (npm, fallback)** | `npm install -g twilio-cli` — discouraged: no auto-update, uses system Node. Requires **Node.js 20+** (CLI v6.0.0+) |
+| **Install (Linux / cloud, npm)** | `npm install -g twilio-cli` (Node.js 20+; CLI 7 wants 22+). The route for Linux and the cloud: put the line in `os/cloud-env/setup.sh` (`os/references/cloud-readiness.md`). On a Mac prefer Homebrew: npm has no `twilio update` |
 | **Verify** | `twilio version` (or `twilio --version` / `twilio -v`) → e.g. `twilio-cli/6.0.1 darwin-arm64 node-v20.x` |
 | **Update** | `twilio update` (Homebrew installs only; npm installs use `npm install -g twilio-cli@latest`) |
 | **Log in** | `twilio login` — prompts for **Account SID** + **Auth Token**, mints an API Key, stores it as a local **profile**. The Auth Token is used once and **not stored** |
 | **Autocomplete** | `twilio autocomplete zsh` (then restart shell; re-run after installing any plugin) |
 
-Don't mix install methods (e.g. Homebrew *and* npm) — it causes `PATH` conflicts.
+Don't mix install methods on one machine (e.g. Homebrew *and* npm on the Mac) — it causes `PATH` conflicts. The Mac on Homebrew and the cloud on npm is fine.
 
 **Profiles** (multiple accounts / sub-accounts on one machine):
 ```bash
