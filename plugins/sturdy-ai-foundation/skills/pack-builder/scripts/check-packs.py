@@ -14,7 +14,7 @@ errors, warns = [], []
 def err(m): errors.append(m)
 def warn(m): warns.append(m)
 
-ALLOWED_EMAILS = {"team@sturdyai.uk", "noreply@anthropic.com"}
+ALLOWED_EMAILS = {"team@sturdyai.uk", "feedback@sturdyai.uk", "noreply@anthropic.com"}
 TIER_PREFIX = {"Business": "Business add-on:", "Work": "Work add-on:", "Personal": "Personal add-on:"}
 AREAS = {"sturdy-ai-business": "Business", "sturdy-ai-work": "Work", "sturdy-ai-personal": "Personal"}
 BANNED = [r"consultan", r"Personal OS", r"Life OS", r"sturdy-storage"]

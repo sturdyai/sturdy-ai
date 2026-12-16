@@ -42,6 +42,10 @@ Then restart Claude Code, or run `/reload-plugins`. Those commands update Claude
 - It cannot ship `CLAUDE.md` or deny rules as live config. Setup wrote those into your repo once; they are yours to edit.
 - Cloud sessions (claude.ai/code) do not load plugins from your Mac or from a repo's settings. Skills turned on in your claude.ai account do load there. See `os/references/cloud-environment.md`.
 
+## Feedback: tell Sturdy Ai what to fix or improve
+
+When a plugin skill fails, needs a workaround or could do more, your Claude offers once to flag it. Say yes and `/sturdy-ai-foundation:feedback` writes a short summary (plugin, skill, version, what happened, what you expected), strips out names, contact details, amounts, file contents and secrets, shows you the exact email, and sends it to `feedback@sturdyai.uk` from your own mailbox only after your yes. That inbox is private to Sturdy Ai, never a public tracker. Sturdy Ai's Claude reads it every week and the fix reaches you through the normal update. Scheduled tasks never send: they note the idea in `os/maintenance-log.md` for your next session.
+
 ## If something breaks after an update
 
-Run `claude plugin list` to see the installed version. Tell Sturdy Ai the version and what broke, with a shared session link or a screenshot (that is how support works: never by giving access to your repos). Sturdy Ai can roll stable back to the last good release; then run the hand update above. You can also hold a version by asking Sturdy Ai to pin your marketplace to a tag.
+Run `claude plugin list` to see the installed version. Send it through `/sturdy-ai-foundation:feedback`, and if it blocks work today, also message your Sturdy Ai contact with a shared session link or a screenshot (that is how support works: never by giving access to your repos). Sturdy Ai can roll stable back to the last good release; then run the hand update above. You can also hold a version by asking Sturdy Ai to pin your marketplace to a tag.
