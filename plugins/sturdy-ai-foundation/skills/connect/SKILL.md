@@ -46,6 +46,8 @@ Why (checked 11 Dec 2026): Claude Code's tool search defers MCP tool definitions
 
 **Paid tiers on trial.** If a route needs a paid tier the owner has only on trial, connect it during the trial anyway (reference doc, key-file line, read test), so it is ready if they subscribe. When the trial ends, mark it `paused: plan` in `os/connections.md`; nothing may depend on it, and the free route stays first.
 
+While there, check the tool's two-step sign-in is on (passkey first) and note where its data processing agreement (DPA) lives, per `os/references/security-and-data-hygiene.md` § 1 and § 2.
+
 Record the access granted in the **Permissions** table in `os/connections.md`. When a later solution needs more, widen it then, say what and why, and update the table. Never grant broad access "to save time later".
 
 Why: Claude Code's tool search (on by default) loads only MCP tool names until a tool is used, so MCPs no longer cost context up front. MCP's real limits (often a slice of the API; results vary run to run) are why fixed jobs go to CLI or API. Don't migrate working MCPs to CLI. If a server forces its tools to load up front, set it to stay deferred. One writer per thing: two routes never post, send or edit the same item.
