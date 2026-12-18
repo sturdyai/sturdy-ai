@@ -11,6 +11,7 @@ Plugin-owned: the weekly check replaces this file with the plugin's current copy
 - **Pay the ICO data protection fee** (most small firms: tier 1) unless an exemption applies, and keep the registration number in your brain.
 - **Privacy notice** on your website: what you collect, why (the lawful basis), where it comes from (including public sources), who you share it with (your tools), how long you keep it, and people's rights.
 - **A list of your suppliers that touch personal data** (your email, CRM, AI, call recording and payment tools) with each one's data processing agreement (DPA) and where it stores data. Claude keeps it in `os/connections.md`.
+- **Personal data never goes in git.** No customer, contact or order records in any repo, private or not. If some lands there, tell the owner the same day and purge it from history with their OK. A business that holds customer data follows the Sturdy Ai · Business plugin's customer-data rule for where it may live.
 - **Keep only what you need, only as long as you need it.** Set a retention period for recordings, transcripts and old leads, and delete on schedule.
 - **Recording calls or screens:** tell people first and get written OK from the business owner; avoid capturing customers' personal data where you can.
 - **Requests from people:** a subject access request is answered within one month; an objection to marketing means stop at once.
