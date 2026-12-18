@@ -18,3 +18,4 @@ Open the summary alone: could the client act on it without reading further? Ever
 - One fact, one brain: write only to the brain this pack owns (found in `BRAINS.md`); ask if unsure.
 - Draft, never send: leave emails and documents as drafts or files for the owner to approve.
 - Never invent a figure, date, name or quote; mark gaps `[to confirm]`.
+- Customer, contact and order data never goes in git; exports live only in an approved store: follow `references/customer-data.md` at this plugin's root (`${CLAUDE_PLUGIN_ROOT}/references/customer-data.md`, two folders up from this skill).
