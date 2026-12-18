@@ -2,7 +2,7 @@
 
 > **In plain words:** For people who run a business and sell to clients. It raises invoices and keeps the register, turns a brief into a priced proposal, writes client reports and prepares you for client calls and their follow-ups, wins back customers who have gone quiet, all kept in your own business brain. It drafts and never sends.
 
-**Tier:** Area · **ID:** `sturdy-ai-business` · **Version:** 0.1.10
+**Tier:** Area · **ID:** `sturdy-ai-business` · **Version:** 0.1.11
 
 ## What it does
 
@@ -15,6 +15,8 @@
 | `customer-winback` | Find customers who have gone quiet against their usual rhythm, rank them by value and draft a personal win-back for each. |
 
 **Customer data rule:** every skill here follows [`references/customer-data.md`](references/customer-data.md): customer, contact and order data never goes in git, and lives only in an approved cloud store (Cloudflare R2 in the EU jurisdiction, or Google Drive with the Europe data region) with a DPA, a narrow per-venture token, encryption at rest, a set retention period (6 years for orders) and a register of what is stored where.
+
+**Chrome baseline:** a business on Google Workspace applies [`references/chrome-security-baseline.md`](references/chrome-security-baseline.md) once in the Admin console: Enhanced Safe Browsing, HTTPS-Only with a local-development allowlist, third-party cookies off, ad and metrics features off and a forced relaunch within 7 days, set by hand behind a passkey, never by an admin token in the cloud.
 
 ## Needs
 
