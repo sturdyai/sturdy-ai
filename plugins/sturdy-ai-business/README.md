@@ -2,7 +2,7 @@
 
 > **In plain words:** For people who run a business and sell to clients. It raises invoices and keeps the register, turns a brief into a priced proposal, writes client reports and prepares you for client calls and their follow-ups, wins back customers who have gone quiet, all kept in your own business brain. It drafts and never sends.
 
-**Tier:** Area · **ID:** `sturdy-ai-business` · **Version:** 0.1.8
+**Tier:** Area · **ID:** `sturdy-ai-business` · **Version:** 0.1.9
 
 ## What it does
 
