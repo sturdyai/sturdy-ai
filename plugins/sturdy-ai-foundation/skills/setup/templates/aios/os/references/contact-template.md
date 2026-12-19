@@ -8,7 +8,7 @@ One format for every card, in every address book the owner keeps, business and p
 |---|---|---|
 | Photo | Always. Their LinkedIn photo for business, a recent one for friends. | — |
 | Name | The first name they go by (Tom, not Thomas), then surname. No nicknames field. | — |
-| Company | Every business they run or work for, main one first, on one line separated by ` \| `: `Brooks Interiors \| Brooks Lettings`. | — |
+| Company | Every business they work for or run, on one line separated by ` \| `: their employer first, then their own companies, main one first (`Example Ltd \| Hale Studio`). | — |
 | Job title | One title that covers everything they run (`Founder`) where possible, otherwise their title at the main business. | — |
 | Phone | Their own mobile, plus a number for each business they gave one for. | `Personal` · business name |
 | Email | The ones they actually use. | `Personal` · business name |
@@ -40,19 +40,35 @@ One format for every card, in every address book the owner keeps, business and p
 | Holiday home | Place plus type | `Verbier Chalet`, `Mallorca Villa` |
 | Social profiles | Platform name, under Website (Google has no social field) | `LinkedIn`, `Instagram`, `X`, `TikTok`, `YouTube`, `Linktree` |
 
-Several businesses share the one Company field, main one first, separated by ` | `. Never a second Company entry: Google saves it, but the iPhone shows only the first. Each business also labels its own phone, email, website and address.
+Several businesses share the one Company field, separated by ` | `: employer first, then their own companies, main one first. Never a second Company entry: Google saves it, but the iPhone shows only the first. Each business also labels its own phone, email, website and address.
 
 Add only what they've shared, or what's public and useful. LinkedIn is the default social; other platforms only when they matter. A link-in-bio page or personal site that links to everything replaces the individual socials: add it as `Personal` (or `Linktree`) and skip the rest.
 
 ## Field order
 
-Inside every field, entries go in the same order: `Personal` (and `Home Address`) first, then businesses (main one first), then booking links, then `Home Landline`, `Family Home`, holiday homes, and socials last.
+Within every field group (phones, emails, addresses, websites), entries run in this order:
+
+1. **Personal first:** `Personal`, then `Home Landline` / `Home Address`, then any personal booking link (`Book a catch-up · Personal`).
+2. **Then Work:** the employer's exact name (the Mac template's `Work` placeholder), with its booking link straight after.
+3. **Then Business:** their own companies, main one first, each followed by its own booking link (`Book a 1-to-1 · <Business>`).
+4. **Then** `Family Home`, then holiday homes, then socials (LinkedIn etc.) last.
 
 ## Changes over time
 
 - **Job change:** update Company, Job title and that business's labels. No note about the old job.
 - **Landlines:** don't add new ones. An existing one stays, as `Home Landline` or `Family Home`.
 - **Never delete data to fit the template:** relabel it.
+
+## Sharing your own card
+
+On the iPhone every field starts ticked. **Contacts › My Card › Share Contact › Filter Fields** (also reached when you AirDrop your card) lets you untick fields before it goes. Label your own card this way and the choice is easy:
+
+| Sharing with | Untick | Keep |
+|---|---|---|
+| **Business** (a client, prospect, partner) | Everything labelled `Personal` that you keep private (personal email, personal links, personal booking link), `Home Address`, `Home Landline`, `Family Home`, holiday homes, Birthday, Related people | Name, photo, Company, Job title, every field labelled with a business name, business booking links, LinkedIn, Notes if they hold your public bio. Your `Personal` mobile only if it's the number you answer for work. |
+| **Personal** (a friend, family) | Nothing | Everything |
+
+**NameDrop** (holding two iPhones together) shares only your name, photo or poster and the phone number and email you pick; it never sends your address or birthday. When it asks, pick the business number and email for business, your `Personal` ones for friends. Your pick is remembered for next time, so check it each time.
 
 ## Basics only
 
@@ -71,9 +87,9 @@ The phone card holds the basics above. Business detail (deals, history, status) 
 **Friend with a side business: Tom Hale**
 - Company: Example Ltd | Hale Studio · Job title: Analyst
 - Phone: `Personal UK` +44 7700 900456 · `Personal Swiss` +41 79 000 00 00 · `Family Home` the existing landline
-- Email: `Personal` name@example.com · `Hale Studio` tom@example.com
+- Email: `Personal` name@example.com · `Example Ltd` tom@example.com · `Hale Studio` hello@example.com
 - Address: `Bath Home` · `London Home` · `Family Home` · `Verbier Chalet`
-- Website: `Hale Studio` · `LinkedIn` · `Instagram` · `Linktree`
+- Website: `Hale Studio` · `Book a call · Hale Studio` · `LinkedIn` · `Instagram` · `Linktree`
 - Group labels: Friends, Clients
 
 If Tom moves to another employer: new Company and title, his old business labels renamed to the new name. No note about the old job.
