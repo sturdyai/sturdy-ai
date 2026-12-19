@@ -2,7 +2,7 @@
 
 > **In plain words:** The base every Sturdy Ai pack sits on. It sets up your AIOS, a Claude Code workspace of "brains" (organised notes) and skills, and keeps it in sync and tidy. Guard hooks stop secrets being read by accident, and reviewer agents check a draft before you see it. Install it first, then say "run setup".
 
-**Tier:** Foundation · **ID:** `sturdy-ai-foundation` · **Version:** 0.3.57
+**Tier:** Foundation · **ID:** `sturdy-ai-foundation` · **Version:** 0.3.59
 
 ## What it contains
 
@@ -13,7 +13,7 @@ Skills, guard hooks and reviewer agents for a Sturdy Ai AIOS. Say **"run setup"*
 | Part | What it is |
 |---|---|
 | `skills/setup` | Fresh-install wizard: interview, one private AIOS repo per area (personal, each company) with its brains inside, CLAUDE.md and settings, tools, in-tray watcher, one Claude project and cloud environment per repo. **Join mode** for a new team member: builds only their personal side beside the company repo they cloned |
-| `skills/` | `sync` `save` `ingest` `push` `session-handoff` `connect` `update` `audit` `level-up` `insights` `lint` `brain-compact` `model-picker` `browser-pick` `hq-and-missions` `panel-review` `voice` `laptop-tidy` `weekly-tidy` and the Obsidian trio |
+| `skills/` | `sync` `save` `ingest` `push` `session-handoff` `connect` `update` `audit` `level-up` `insights` `lint` `brain-compact` `model-picker` `browser-pick` `hq-and-missions` `panel-review` `voice` `laptop-tidy` `weekly-tidy` `contact-format` and the Obsidian trio |
 | `hooks/` | SessionStart catch-up of the AIOS and every brain (`safe-ff.py`) and handoff load; PreToolUse guard that blocks reading secrets files through Bash |
 | `agents/` | `reviewer-beginner`, `reviewer-skeptic`, `reviewer-audience`, `evidence-checker` |
 | `scripts/` | The hook scripts, `push-paths.sh`, `safe-ff.py` |
