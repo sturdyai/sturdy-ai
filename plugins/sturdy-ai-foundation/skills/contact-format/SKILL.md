@@ -5,7 +5,7 @@ description: Use when the owner says "format my contacts", "contact template", "
 
 # Contact format
 
-One template for every contact card, so every book the owner keeps (business and personal, Google, Mac and iPhone) reads the same. The full rule, with made-up examples and the sharing guide, is `os/references/contact-template.md` in the AIOS (the plugin's copy: `$T/../setup/templates/aios/os/references/contact-template.md`). Read it before you touch a card. In short:
+One template for every contact card, so every book the owner keeps (business and personal, Google, Mac and iPhone) reads the same. The full rule, with made-up examples and the sharing guide, is `os/references/contact-template.md` in the AIOS (the plugin's copy: `$T/../setup/templates/aios/os/references/contact-template.md`). Read it before you touch a card. To show the owner, send the visual version: **Contact template · Sturdy Ai**, https://claude.ai/artifact/GPVANrBwNUNuJYoBB1ketW (example cards drawn as the iPhone shows them, plus the sharing guide). In short:
 
 - **Labels are `Personal` or the exact business name**, never `Work`, `Mobile` or `Home`. Title Case, no symbols or emoji, 25 characters at most. Places: `Home Address`, `Home Landline`, `Family Home`, `<Place> Home`, `<Place> <Chalet|Villa…>`. Socials: the platform name. Booking links: `<Action> · <Who>`.
 - **Company is one line**, main business first: `Example Ltd | Hale Studio`.
