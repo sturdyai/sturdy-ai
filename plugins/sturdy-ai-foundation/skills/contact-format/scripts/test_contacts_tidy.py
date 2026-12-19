@@ -70,7 +70,7 @@ def test_unsure_goes_to_review_never_guessed():
              urls=[{"value": "https://calendly.com/tom", "type": "work"}])
     changes, company, review = t.plan_card(p)
     whys = " ".join(r["why"] for r in review)
-    assert "several or no businesses" in whys and "booking link" in whys and "which business" in whys
+    assert "no single company" in whys and "booking link" in whys
     assert company == {"from": ["Example Ltd", "Hale Studio"], "to": "Example Ltd | Hale Studio"}
 
 
@@ -88,6 +88,28 @@ def test_custom_labels_title_case_and_profile_values_untouched():
     assert labels(p, "urls")[0] == ["Book a call · Example Ltd", "Business Card"]
     changes, _, _ = t.plan_card(p)
     assert "emailAddresses" not in changes
+
+
+def test_brief_rules():
+    p = card(organizations=[{"name": "Example Ltd"}],
+             emailAddresses=[{"value": GMAIL, "type": "work"}, {"value": "name" + "@" + "other.example", "type": "work"}],
+             phoneNumbers=[{"value": "+44 7700 900111", "type": "other"}],
+             addresses=[{"streetAddress": "1 High St", "type": "home"}, {"streetAddress": "2 Low St", "type": "home"}])
+    changes, _, review = t.plan_card(p)
+    assert changes["emailAddresses"]["labels"][0] == "Personal"       # free-mail is Personal whatever its label
+    whys = " ".join(r["why"] for r in review)
+    assert "domain doesn't match" in whys and "labelled 'other'" in whys and "two home addresses" in whys
+
+
+def test_vcard_backup_holds_every_value():
+    p = card(organizations=[{"name": "Example Ltd", "title": "Founder"}],
+             phoneNumbers=[{"value": "+44 7700 900123", "type": "Personal"}],
+             emailAddresses=[{"value": "name" + "@" + "example.com", "type": "Example Ltd"}],
+             addresses=[{"streetAddress": "Flat 1, 2 High St", "city": "Bath", "postalCode": "BA1 1AA", "type": "Home Address"}],
+             urls=[{"value": "https://example.com/a;b", "type": "Example Ltd"}])
+    vcf = t.to_vcard(p)
+    assert "X-ABLabel:Home Address" in vcf and t.check_vcard({"people/c1": p}, vcf) == []
+    assert t.check_vcard({"people/c1": p, "people/c2": p}, vcf)  # count mismatch is caught
 
 
 if __name__ == "__main__":

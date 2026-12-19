@@ -54,6 +54,17 @@ Inside every field, entries go in the same order: `Personal` (and `Home Address`
 - **Landlines:** don't add new ones. An existing one stays, as `Home Landline` or `Family Home`.
 - **Never delete data to fit the template:** relabel it.
 
+## Sharing your own card
+
+On the iPhone every field starts ticked. **Contacts › My Card › Share Contact › Filter Fields** (also reached when you AirDrop your card) lets you untick fields before it goes. Label your own card this way and the choice is easy:
+
+| Sharing with | Untick | Keep |
+|---|---|---|
+| **Business** (a client, prospect, partner) | Everything labelled `Personal` that you keep private (personal email, personal links, personal booking link), `Home Address`, `Home Landline`, `Family Home`, holiday homes, Birthday, Related people | Name, photo, Company, Job title, every field labelled with a business name, business booking links, LinkedIn, Notes if they hold your public bio. Your `Personal` mobile only if it's the number you answer for work. |
+| **Personal** (a friend, family) | Nothing | Everything |
+
+**NameDrop** (holding two iPhones together) shares only your name, photo or poster and the phone number and email you pick; it never sends your address or birthday. When it asks, pick the business number and email for business, your `Personal` ones for friends. Your pick is remembered for next time, so check it each time.
+
 ## Basics only
 
 The phone card holds the basics above. Business detail (deals, history, status) lives in the business's own records, usually its CRM.

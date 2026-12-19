@@ -2,11 +2,12 @@
 """Bring a Google Contacts book in line with the contact template: relabel and reorder only.
 
 Usage (run each step in order; nothing writes until `apply ... --run`):
-  contacts_tidy.py backup  <out_dir>                         full dump of every card -> <out_dir>/contacts-backup-<time>.json
+  contacts_tidy.py backup  <out_dir>                         every card as JSON + vCard, and the groups, checked against each other
   contacts_tidy.py plan    <backup.json> <plan.json> [--answers answers.json]
                                                              what would change, plus a review list for the owner
   contacts_tidy.py show    <plan.json> [--batch N] [--size S] one batch as a table, to show the owner
   contacts_tidy.py apply   <plan.json> <backup.json> --batch N [--size S] [--run]
+  contacts_tidy.py verify  <backup.json>                      re-read the book: same cards, same values in every field
   contacts_tidy.py restore <backup.json> <resourceName,...> [--run]   put cards back exactly as backed up
 
 answers.json holds the owner's answers to the review list, then plan is run again:
@@ -270,6 +271,9 @@ def tidy_custom(label, businesses):
 
 # ---------------------------------------------------------------- label rules
 
+GENERIC = ("", "home", "work", "other", "mobile", "main", "pref", "homepage", "profile", "blog", "personal")
+
+
 def propose(field, item, businesses, card):
     """(new_label, reason_for_review). new_label None with a reason = ask the owner."""
     t = item.get("type") or ""
@@ -293,37 +297,36 @@ def propose(field, item, businesses, card):
             return (biz, None) if biz else (None, "unlabelled website")
     elif field == "emailAddresses":
         h = v.split("@")[-1].lower()
-        biz = match_business(h, businesses)
-        if h in WEBMAIL and tl in ("", "home", "other", "personal"):
-            return "Personal", None
+        if tl in GENERIC and h in WEBMAIL:
+            return "Personal", None  # a free-mail address is personal whatever it was labelled
         if tl == "home":
             return "Personal", None
         if tl in ("work", "", "other"):
-            if biz:
-                return biz, None
-            if tl == "work" and one and h not in WEBMAIL:
-                return one, None
-            return None, "can't tell which business this email belongs to"
+            biz = match_business(h, businesses)
+            return (biz, None) if biz else (None, "email domain doesn't match a company on the card")
     elif field == "phoneNumbers":
-        if tl == "mobile":
+        if tl in ("mobile", "pref"):
             return "Personal", None
         if tl == "home":
             return ("Personal", None) if uk_mobile(v) else ("Home Landline", None)
         if tl in ("work", "workmobile", "main"):
-            return (one, None) if one else (None, "work number but several or no businesses")
+            return (one, None) if one else (None, "work number but no single company on the card")
         if tl in ("homefax", "workfax", "otherfax", "pager", "workpager"):
             return None, "fax or pager: relabel or keep, owner's call (never deleted)"
-        if tl in ("", "other", "googlevoice"):
+        if tl == "":
             others = [x for x in own(card.get("phoneNumbers")) if x is not item]
-            has_personal = any((x.get("type") or "").lower() in ("mobile", "personal") for x in others)
+            has_personal = any((x.get("type") or "").lower() in ("mobile", "pref", "personal") for x in others)
             if uk_mobile(v) and not has_personal and not any(uk_mobile(x.get("value")) for x in others):
                 return "Personal", None
             return None, "unlabelled number"
+        if tl in ("other", "googlevoice"):
+            return None, "number labelled 'other'"
     elif field == "addresses":
         if tl == "home":
-            return "Home Address", None
+            homes = [x for x in own(card.get("addresses")) if (x.get("type") or "").lower() == "home"]
+            return ("Home Address", None) if len(homes) == 1 else (None, "two home addresses: name each by place")
         if tl == "work":
-            return (one, None) if one else (None, "work address but several or no businesses")
+            return (one, None) if one else (None, "work address but no single company on the card")
         if tl in ("", "other"):
             return None, "unlabelled address"
 
@@ -353,6 +356,116 @@ def rank(field, label, businesses):
     if label in PLATFORMS.values():
         return 90  # socials last, in their own order
     return 50
+
+
+# ---------------------------------------------------------------- backup copies and checks
+
+def vesc(x):
+    return str(x).replace("\\", "\\\\").replace("\n", "\\n").replace(",", "\\,").replace(";", "\\;")
+
+
+def to_vcard(p):
+    """A vCard 3.0 copy of one card, custom labels kept as X-ABLabel (what Apple and Google read)."""
+    out, n = ["BEGIN:VCARD", "VERSION:3.0"], 0
+    nm = (p.get("names") or [{}])[0]
+    out.append("N:" + ";".join(vesc(nm.get(k, "")) for k in ("familyName", "givenName", "middleName", "honorificPrefix", "honorificSuffix")))
+    out.append("FN:" + vesc(name_of(p)))
+    for o in own(p.get("organizations")):
+        out.append("ORG:" + vesc(o.get("name", "")))
+        if o.get("title"):
+            out.append("TITLE:" + vesc(o["title"]))
+    for field, tag in (("phoneNumbers", "TEL"), ("emailAddresses", "EMAIL"), ("urls", "URL"), ("addresses", "ADR")):
+        for it in own(p.get(field)):
+            n += 1
+            if field == "addresses":
+                val = ";".join(vesc(it.get(k, "")) for k in ("poBox", "extendedAddress", "streetAddress", "city", "region", "postalCode", "country"))
+                if not val.strip(";"):
+                    val = ";;" + vesc(it.get("formattedValue", "")) + ";;;;"
+            else:
+                val = vesc(it.get("value", ""))
+            out += [f"item{n}.{tag}:{val}", f"item{n}.X-ABLabel:{vesc(it.get('type', ''))}"]
+    for b in own(p.get("birthdays")):
+        d = b.get("date") or {}
+        if d.get("month") and d.get("day"):
+            out.append(f"BDAY:{d.get('year', 1604):04d}-{d['month']:02d}-{d['day']:02d}")
+    for b in own(p.get("biographies")):
+        out.append("NOTE:" + vesc(b.get("value", "")))
+    out += ["X-GOOGLE-RESOURCE:" + p["resourceName"], "END:VCARD"]
+    return "\r\n".join(out)
+
+
+def values(p):
+    """Every value on a card, per field, without labels: what must survive a clean-up untouched."""
+    v = {f: sorted(value_key(f, x) for x in own(p.get(f))) for f in LABELLED}
+    v["company"] = sorted(part.strip() for o in own(p.get("organizations")) for part in (o.get("name") or "").split("|") if part.strip())
+    return v
+
+
+def plain(field, item):
+    if field == "addresses":
+        return " ".join(str(item.get(k, "")) for k in ("streetAddress", "city", "postalCode") if item.get(k)) or item.get("formattedValue", "")
+    return item.get("value", "")
+
+
+def check_vcard(people, vcf):
+    """Every card, phone, email, address and URL from the JSON is in the vCard file."""
+    text = vcf.replace("\\,", ",").replace("\\;", ";").replace("\\n", "\n").replace("\\\\", "\\")
+    if text.count("BEGIN:VCARD") != len(people):
+        return [f"vCard has {text.count('BEGIN:VCARD')} cards, JSON has {len(people)}"]
+    missing = []
+    for p in people.values():
+        for f in LABELLED:
+            for it in own(p.get(f)):
+                for word in plain(f, it).split():
+                    if word not in text:
+                        missing.append(f"{name_of(p)}: {f} '{plain(f, it)}'")
+                        break
+    return missing
+
+
+def cmd_backup(out_dir, cfg):
+    os.makedirs(out_dir, exist_ok=True)
+    os.chmod(out_dir, 0o700)
+    people = dump(cfg)
+    code, out, err = gws("people", "contactGroups", "list", "--params", json.dumps({"pageSize": 1000, "groupFields": "name,groupType,memberCount"}), cfg=cfg)
+    groups = json.loads(out).get("contactGroups", []) if out.strip().startswith("{") else []
+    if code or not groups:
+        sys.exit(f"Could not read the contact groups: {err}")
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    base = os.path.join(out_dir, f"contacts-backup-{stamp}")
+    vcf = "\r\n".join(to_vcard(p) for p in people.values()) + "\r\n"
+    json.dump({"taken": time.strftime("%Y-%m-%dT%H:%M:%S"), "count": len(people), "people": people, "groups": groups},
+              open(base + ".json", "w"), ensure_ascii=False)
+    open(base + ".vcf", "w").write(vcf)
+    for f in (base + ".json", base + ".vcf"):
+        os.chmod(f, 0o600)
+    problems = check_vcard(people, vcf)
+    if problems:
+        print("BACKUP CHECK FAILED:\n  " + "\n  ".join(problems[:20]))
+        sys.exit(2)
+    print(f"Backed up {len(people)} cards and {len(groups)} groups: {base}.json and .vcf. "
+          f"Check: same {len(people)} cards in both, every phone, email, address and URL in both.")
+
+
+def cmd_verify(backup_path, cfg):
+    old = json.load(open(backup_path))["people"]
+    live = dump(cfg)
+    diffs = []
+    for rn in sorted(set(old) | set(live)):
+        if rn not in live:
+            diffs.append(f"{name_of(old[rn])}: card missing")
+        elif rn not in old:
+            diffs.append(f"{name_of(live[rn])}: new card since the backup (not a problem, just new)")
+        else:
+            a, b = values(old[rn]), values(live[rn])
+            for f in a:
+                if a[f] != b[f]:
+                    diffs.append(f"{name_of(old[rn])}: {f} values differ")
+    real = [d for d in diffs if "new card" not in d]
+    print(f"Backup {len(old)} cards, live {len(live)} cards. {len(real)} differences.")
+    for d in diffs:
+        print("  " + d)
+    sys.exit(2 if real else 0)
 
 
 # ---------------------------------------------------------------- plan
@@ -614,13 +727,9 @@ def main(argv):
         sys.exit(__doc__)
     cmd = argv[1]
     if cmd == "backup" and len(argv) == 3:
-        os.makedirs(argv[2], exist_ok=True)
-        people = dump(cfg)
-        path = os.path.join(argv[2], f"contacts-backup-{time.strftime('%Y%m%d-%H%M%S')}.json")
-        json.dump({"taken": time.strftime("%Y-%m-%dT%H:%M:%S"), "count": len(people), "people": people},
-                  open(path, "w"), ensure_ascii=False)
-        os.chmod(path, 0o600)
-        print(f"Backed up {len(people)} cards to {path}")
+        cmd_backup(argv[2], cfg)
+    elif cmd == "verify" and len(argv) == 3:
+        cmd_verify(argv[2], cfg)
     elif cmd == "plan" and len(argv) == 4:
         cmd_plan(argv[2], argv[3], answers)
     elif cmd == "show" and len(argv) == 3:
