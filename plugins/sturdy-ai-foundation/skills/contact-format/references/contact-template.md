@@ -1,0 +1,79 @@
+# The contact template
+
+One format for every card, in every address book the owner keeps, business and personal alike. The examples are made up.
+
+## Fields
+
+| Field | What goes in | Label |
+|---|---|---|
+| Photo | Always. Their LinkedIn photo for business, a recent one for friends. | — |
+| Name | The first name they go by (Tom, not Thomas), then surname. No nicknames field. | — |
+| Company | Every business they run or work for, main one first, on one line separated by ` \| `: `Brooks Interiors \| Brooks Lettings`. | — |
+| Job title | One title that covers everything they run (`Founder`) where possible, otherwise their title at the main business. | — |
+| Phone | Their own mobile, plus a number for each business they gave one for. | `Personal` · business name |
+| Email | The ones they actually use. | `Personal` · business name |
+| Address | Only the ones the owner has. | `Home Address` · `Family Home` · business name |
+| Website | Their sites, socials and link-in-bio page. | `Personal` · business name · platform |
+| Birthday | Day and month (year if known). | — |
+| Group labels | Every part of the owner's life or work they belong to, from the book's existing labels. Can stack (Friends and Clients). | — |
+| Notes | Two prompt lines, answered briefly: `Met: <where>, <Mon YYYY>` and `Talked about: <topics>`. Nothing else: LinkedIn holds job history, the CRM holds business history. | — |
+
+**Only sometimes:** Related people for close contacts (partner, parents, children). Anniversary only for the owner's partner.
+
+**Skip:** nicknames, fax, pager, unused extra emails, job-history notes.
+
+## Label rules
+
+1. **`Personal` or the exact business name.** Never `Work`, `Mobile` or another generic label. Spell a company the way it spells itself (`Example Ltd`, `Hale Studio`).
+2. **Title Case, no symbols, no apostrophes, no emoji**, under 26 characters so it fits an iPhone row. A business name that's too long drops its legal ending in the label only (`Asia Zen Willwriting Limited` → `Asia Zen Willwriting`); if it's still too long, the owner picks a short name once and it's used everywhere.
+3. **Places:** `Home Address` and `Home Landline` are where they live now, even if that's their parents' house. Never a bare `Home`: Google turns it into its built-in label, which the iPhone shows in lowercase. `Family Home` is their parents' place only once they've moved out (phone or address).
+4. **Websites: the name only** (`Personal`, `Hale Studio`), no prefix. **Booking links:** `<Action> · <Who>`, for example `Book a call · Example Ltd`. The middle dot is the one symbol allowed.
+
+## When there's more than one
+
+| Case | Label | Example |
+|---|---|---|
+| Two personal numbers | `Personal` plus country | `Personal UK`, `Personal Swiss` |
+| Several businesses | Each business's exact name | `Brooks Interiors`, `Hale Studio` |
+| A business with several sites | Business name plus place | `Brooks Interiors London` |
+| Two homes | Place plus Home | `Bath Home`, `London Home` |
+| Holiday home | Place plus type | `Verbier Chalet`, `Mallorca Villa` |
+| Social profiles | Platform name, under Website (Google has no social field) | `LinkedIn`, `Instagram`, `X`, `TikTok`, `YouTube`, `Linktree` |
+
+Several businesses share the one Company field, main one first, separated by ` | `. Never a second Company entry: Google saves it, but the iPhone shows only the first. Each business also labels its own phone, email, website and address.
+
+Add only what they've shared, or what's public and useful. LinkedIn is the default social; other platforms only when they matter. A link-in-bio page or personal site that links to everything replaces the individual socials: add it as `Personal` (or `Linktree`) and skip the rest.
+
+## Field order
+
+Inside every field, entries go in the same order: `Personal` (and `Home Address`) first, then businesses (main one first), then booking links, then `Home Landline`, `Family Home`, holiday homes, and socials last.
+
+## Changes over time
+
+- **Job change:** update Company, Job title and that business's labels. No note about the old job.
+- **Landlines:** don't add new ones. An existing one stays, as `Home Landline` or `Family Home`.
+- **Never delete data to fit the template:** relabel it.
+
+## Basics only
+
+The phone card holds the basics above. Business detail (deals, history, status) lives in the business's own records, usually its CRM.
+
+## Examples
+
+**Business contact: Priya Shah**
+- Company: Halden Dental · Job title: Practice Manager
+- Phone: `Personal` +44 7700 900123 · `Halden Dental` 020 7946 0123
+- Email: `Halden Dental` priya@example.com
+- Website: `Halden Dental` example.com · `LinkedIn` linkedin.com/in/example
+- Group labels: Prospects
+- Notes: `Met: Example Expo London, Dec 2026` / `Talked about: an AI receptionist for the practice`
+
+**Friend with a side business: Tom Hale**
+- Company: Example Ltd | Hale Studio · Job title: Analyst
+- Phone: `Personal UK` +44 7700 900456 · `Personal Swiss` +41 79 000 00 00 · `Family Home` the existing landline
+- Email: `Personal` name@example.com · `Hale Studio` tom@example.com
+- Address: `Bath Home` · `London Home` · `Family Home` · `Verbier Chalet`
+- Website: `Hale Studio` · `LinkedIn` · `Instagram` · `Linktree`
+- Group labels: Friends, Clients
+
+If Tom moves to another employer: new Company and title, his old business labels renamed to the new name. No note about the old job.
