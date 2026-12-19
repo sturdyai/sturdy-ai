@@ -336,19 +336,25 @@ def propose(field, item, businesses, card):
 
 
 def rank(field, label, businesses):
+    """Personal (Personal, Home Landline/Address, personal booking link), then Work and Business in
+    Company order (employer first, then own companies), each followed by its booking link, then
+    Family Home, holiday homes, socials."""
     if label is None:
         return 50
     if label.startswith("Personal"):
         return 0
-    if field == "addresses" and (label == "Home Address" or label.endswith(" Home")) and label != "Family Home":
+    if label == "Home Landline" or (label == "Home Address" or label.endswith(" Home")) and label != "Family Home":
         return 1
+    if "·" in label and label.split("·")[-1].strip() == "Personal":
+        return 2
     for i, b in enumerate(businesses):
-        if label in (b, fit(b)) or label.startswith(b + " ") or (fit(b) and label.startswith(fit(b) + " ")):
-            return 10 + i
+        names = {b, fit(b)} - {None}
+        if "·" in label and label.split("·")[-1].strip() in names:
+            return 11 + 2 * i  # its booking link straight after the business
+        if label in names or any(label.startswith(n + " ") for n in names):
+            return 10 + 2 * i
     if "·" in label:
-        return 40
-    if label == "Home Landline":
-        return 60
+        return 45
     if label == "Family Home":
         return 70
     if any(label.endswith(" " + w) for w in HOLIDAY_WORDS):

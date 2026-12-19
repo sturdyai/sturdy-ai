@@ -112,6 +112,20 @@ def test_vcard_backup_holds_every_value():
     assert t.check_vcard({"people/c1": p, "people/c2": p}, vcf)  # count mismatch is caught
 
 
+def test_order_personal_work_business():
+    p = card(organizations=[{"name": "Example Ltd | Hale Studio"}],
+             phoneNumbers=[{"value": "020 7946 0123", "type": "Hale Studio"}, {"value": "01632 960000", "type": "Home Landline"},
+                           {"value": "020 7946 0999", "type": "Example Ltd"}, {"value": "+44 7700 900123", "type": "Personal"},
+                           {"value": "01632 960111", "type": "Family Home"}],
+             urls=[{"value": "https://www.linkedin.com/in/example", "type": "LinkedIn"},
+                   {"value": "https://example.com/book", "type": "Book a 1-to-1 · Hale Studio"},
+                   {"value": "https://example.com/catch-up", "type": "Book a catch-up · Personal"},
+                   {"value": "https://example.com", "type": "Hale Studio"},
+                   {"value": "https://example.com/me", "type": "Personal"}])
+    assert labels(p, "phoneNumbers")[0] == ["Personal", "Home Landline", "Example Ltd", "Hale Studio", "Family Home"]
+    assert labels(p, "urls")[0] == ["Personal", "Book a catch-up · Personal", "Hale Studio", "Book a 1-to-1 · Hale Studio", "LinkedIn"]
+
+
 if __name__ == "__main__":
     n = 0
     for name, fn in list(globals().items()):

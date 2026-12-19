@@ -8,8 +8,8 @@ description: Use when the owner says "format my contacts", "contact template", "
 One template for every contact card, so every book the owner keeps (business and personal, Google, Mac and iPhone) reads the same. The full rule, with made-up examples and the sharing guide, is `os/references/contact-template.md` in the AIOS (the plugin's copy: `$T/../setup/templates/aios/os/references/contact-template.md`). Read it before you touch a card. To show the owner, send the visual version: **Contact template · Sturdy Ai**, https://claude.ai/artifact/GPVANrBwNUNuJYoBB1ketW (example cards drawn as the iPhone shows them, plus the sharing guide). In short:
 
 - **Labels are `Personal` or the exact business name**, never `Work`, `Mobile` or `Home`. Title Case, no symbols or emoji, 25 characters at most. Places: `Home Address`, `Home Landline`, `Family Home`, `<Place> Home`, `<Place> <Chalet|Villa…>`. Socials: the platform name. Booking links: `<Action> · <Who>`.
-- **Company is one line**, main business first: `Example Ltd | Hale Studio`.
-- **Order inside every field:** Personal, businesses, booking links, Home Landline, Family Home, holiday homes, socials.
+- **Company is one line**: employer first, then their own companies, main one first: `Example Ltd | Hale Studio`.
+- **Order inside every field:** Personal (`Personal`, `Home Landline` / `Home Address`, the personal booking link), then Work (the employer, its booking link straight after), then Business (their own companies, main one first, each followed by its booking link), then `Family Home`, holiday homes, socials last.
 - **Notes hold two lines only:** `Met: <where>, <Mon YYYY>` and `Talked about: <topics>`.
 - **Never delete to fit the template:** relabel.
 
@@ -54,7 +54,8 @@ Google Contacts through the owner's `gws` login (`--config-dir <dir>` for a seco
    - One `updateContact` per card, never `batchUpdateContacts`: a batch's `updateMask` covers every card in it, so a card sent without one of the masked fields has that field wiped. Each card is sent whole for every field it touches.
    - Output-only parts (`metadata`, `formattedType`, `canonicalForm`) are stripped; values from a person's own Google profile are never written.
    - Each card is re-read for a fresh etag just before writing; a card edited since the plan is skipped (re-run backup and plan).
-   - Order: Google always lists the primary entry first. Setting `metadata.primary` is ignored, but `metadata.sourcePrimary: true` on the new first entry moves it (tested Dec 2026).
+   - Order: Google keeps the primary entry first and ignores `metadata.primary` on update. The script sends the field in the new order with `metadata.sourcePrimary: true` on the new first entry, which moves it in one write (tested live, Dec 2026), and the guard re-reads the card to confirm the order and every value.
+   - Fallback, only if a card's order still won't change: back the card up, update it with that field set to an empty list, then update again with the entries in the new order (`metadata.primary: true` and `sourcePrimary: true` on the first), and re-read to check every value survived. Use it card by card, never in bulk: between the two writes the field is empty, so an interrupted run loses data until `restore` puts it back.
    - Guard: every card is read back; a lost value, a wrong label or a change outside the plan stops the run (exit 2) with the restore command.
 6. **Carry on** batch by batch once the owner has seen batch 1 and said go. Report each batch in one line.
 7. **Verify:** `verify "$W/contacts-backup-<time>.json"` re-reads the whole book and compares it with the backup: same card count and the same set of values in every field of every card. It must say `0 differences`.
