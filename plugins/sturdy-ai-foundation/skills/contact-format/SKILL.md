@@ -12,6 +12,7 @@ One template for every contact card, so every book the owner keeps (business and
 - **Order inside every field:** Personal (`Personal`, `Home Landline` / `Home Address`, the personal booking link), then Work (the employer, its booking link straight after), then Business (their own companies, main one first, each followed by its booking link), then `Family Home`, holiday homes, socials last.
 - **Notes hold two lines only:** `Met: <where>, <Mon YYYY>` and `Talked about: <topics>`.
 - **Never delete to fit the template:** relabel.
+- **One home book per person:** friends and family in the personal book with full cards; each business book holds only that business's contacts and details; dual-role people get a card in each, linked on the iPhone; the owner's own card lives only in the personal book as My Card. Full rule: the template's "Which book a card lives in".
 
 Scripts: `T="${CLAUDE_SKILL_DIR:-$(ls -d ~/.claude/plugins/cache/sturdyai/sturdy-ai-foundation/*/ | sort -V | tail -1)/skills/contact-format}"`.
 
