@@ -70,6 +70,17 @@ On the iPhone every field starts ticked. **Contacts › My Card › Share Contac
 
 **NameDrop** (holding two iPhones together) shares only your name, photo or poster and the phone number and email you pick; it never sends your address or birthday. When it asks, pick the business number and email for business, your `Personal` ones for friends. Your pick is remembered for next time, so check it each time.
 
+## Which book a card lives in
+
+When the owner keeps more than one address book (a personal account and one per business), each person has **one home book**, so the phone never shows them twice.
+
+- **Personal book:** friends and family, with the full card. It is also the one personal book on the phone: if two personal books sync the same people (iCloud and a personal Google account, say), keep one, copy in anyone only the other has, then switch the other's Contacts sync off on every device. Switching sync off deletes nothing.
+- **Each business book:** that business's contacts only, with that business's details only. Anyone the owner onboards to the business can see this book, so it never holds private mobiles, personal emails, home addresses or landlines, birthdays or related people.
+- **Business-use test:** a detail goes on a business card if the person uses it for that business (a sole trader's mobile counts), not because of whose phone it is. When enriched data offers a choice, prefer the business details.
+- **Dual-role people** (a parent who is also a client, a friend whose business the owner helps): a full card in the personal book plus a business-only card in that business's book. The iPhone links the two into one person (it usually links same-name cards across accounts itself; otherwise open one card › Edit › Link Contacts).
+- **The owner's own card:** one full card in the personal book, set as **My Card** on the iPhone (Contacts › My Card). No copies in the business books.
+- **Cleaning up duplicates:** back up every book first (section 4 of the contact-format skill), remove a duplicate from a business book only when the personal book already holds everything it has, and trim a dual-role card rather than delete it.
+
 ## Basics only
 
 The phone card holds the basics above. Business detail (deals, history, status) lives in the business's own records, usually its CRM.
