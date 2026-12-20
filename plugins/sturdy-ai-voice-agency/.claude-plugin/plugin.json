@@ -1,8 +1,8 @@
 {
   "name": "sturdy-ai-voice-agency",
   "displayName": "Sturdy Ai · Voice agency",
-  "version": "0.3.1",
-  "description": "Business add-on: agencies that build and run ElevenLabs voice agents for small businesses, on the current platform (hosted MCP, CLI 1.17+, branches, tests, guardrails): a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. Works alongside ElevenLabs' own plugin. Needs Business (installed with it).",
+  "version": "0.3.2",
+  "description": "Business add-on: agencies that build and run ElevenLabs voice agents for small businesses, on the current platform (hosted MCP, CLI 1.17+, branches, tests, guardrails): a docs-first build, a paid test loop with a spend guard, a go-live checklist, client onboarding and change control. Works alongside ElevenLabs' own plugin. Needs Business (installed with it). Client work needs a Sturdy Ai partner agreement.",
   "author": {
     "name": "Sturdy Ai",
     "url": "https://sturdyai.uk"
