@@ -20,7 +20,8 @@ Last checked: 2026-12-22, from Anthropic's models overview, choosing-a-model, ef
 | Edit a skill, write brain pages, draft a doc | Sonnet | `medium` |
 | Scheduled task with a written prompt | Sonnet | `medium` |
 | Bug in existing code, anything with edge cases | Sonnet, then Opus | `high` |
-| Proposal, pricing, strategy, financial model | Opus | `medium` → `high` |
+| Client deliverable, proposal, pricing, contract, financial model, release | Opus | `high` |
+| Research, planning, strategy, design | Opus | `medium` |
 | File and tag a pile of documents | Haiku | `low` / `medium` |
 | Read-only search, log or test-output reader | Haiku sub-agent | `low` |
 | Big refactor, migration, many-agent build | Opus | `high` → `xhigh`, then Fable `high` |
@@ -33,7 +34,7 @@ Set in **Project settings › General**. Use the same pair in every project, so 
 | Role | Model | Effort | Why |
 |---|---|---|---|
 | **Coordinator** (the project chat) | Opus | No effort setting: the docs list a model only | It routes work and relays results; the threads do the hard thinking. |
-| **Threads** | Opus | `medium` | Anthropic's recommended start. Ask for `high`, or for Sonnet, in the task when one job needs it. |
+| **Threads** | Opus | `medium` | Anthropic's recommended start. Ask for `high` in the task for client, money and release work, or anything hard to undo; ask for Sonnet when a job is well-scoped and easy to check. |
 
 - **Fable as coordinator is overkill.** In Anthropic's own test, Fable 5.2 leading sub-agents instead of Opus 5.5 cost 19% more for about the same score, and Opus 5.6 is stronger than Opus 5.5. A coordinator that gets things wrong usually lacks context: fix the project instructions and memory first.
 - **On Pro, or when limits bite:** run threads on Sonnet at `medium` and keep the coordinator on Opus.
